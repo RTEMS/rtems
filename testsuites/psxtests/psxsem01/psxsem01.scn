@@ -1,8 +1,10 @@
 *** BEGIN OF TEST PSXSEM 1 ***
+Init: sem_init - SUCCESSFUL
+Init: sem_destroy - SUCCESSFUL
 Init: sem_init - UNSUCCESSFUL (EINVAL)
 Init: sem_init - SUCCESSFUL
-Init: sem_init - UNSUCCESSFUL (ENOSPC)
-Init: sem_init - UNSUCCESSFUL (ENOSYS -- pshared not supported)
+Init: sem_init - SUCCESSFUL
+Init: sem_destroy - SUCCESSFUL
 Init: sem_getvalue - SUCCESSFUL 
 Init: sem_getvalue - UNSUCCESSFUL 
 Init: sem_destroy - SUCCESSFUL
@@ -17,6 +19,12 @@ Init: sem_trywait - UNSUCCESSFUL (EINVAL)
 Init: sem_timedwait - SUCCESSFUL
 Init: sem_timedwait - UNSUCCESSFUL (ETIMEDOUT)
 Init: sem_timedwait - UNSUCCESSFUL (EINVAL) -- skipping
+Init: sem_post - SUCCESSFUL
+Init: sem_clockwait CLOCK_MONOTONIC - SUCCESSFUL
+Init: sem_clockwait CLOCK_MONOTONIC - UNSUCCESSFUL (ETIMEDOUT)
+Init: sem_post - SUCCESSFUL
+Init: sem_clockwait CLOCK_REALTIME - SUCCESSFUL
+Init: sem_clockwait CLOCK_REALTIME - UNSUCCESSFUL (ETIMEDOUT)
 Init: sem_post - UNSUCCESSFUL (EINVAL)
 Init: sem_destroy - SUCCESSFUL
 Init: sem_open - UNSUCCESSFUL (ENAMETOOLONG)

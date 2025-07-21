@@ -213,6 +213,7 @@ static void test_sem_null( void )
   int             rv;
   int             val;
   struct timespec to;
+  clockid_t clock_id;
 
   /* This equality is important for POSIX_SEMAPHORE_VALIDATE_OBJECT() */
   rtems_test_assert( NULL == SEM_FAILED );
@@ -249,6 +250,14 @@ static void test_sem_null( void )
   rtems_test_assert( rv == -1 );
   rtems_test_assert( errno == EINVAL );
 
+  to.tv_sec = 1;
+  to.tv_nsec = 1;
+  errno = 0;
+  clock_id = CLOCK_REALTIME;
+  rv = sem_clockwait( NULL, clock_id, &to );
+  rtems_test_assert( rv == -1 );
+  rtems_test_assert( errno == EINVAL );
+
   errno = 0;
   rv = sem_getvalue( NULL, &val );
   rtems_test_assert( rv == -1 );
@@ -271,6 +280,7 @@ static void test_sem_not_initialized( void )
   int             rv;
   int             val;
   struct timespec to;
+  clockid_t clock_id;
 
   memset( &sem, 0xff, sizeof( sem ) );
 
@@ -298,6 +308,14 @@ static void test_sem_not_initialized( void )
   to.tv_nsec = 1;
   errno = 0;
   rv = sem_timedwait( &sem, &to );
+  rtems_test_assert( rv == -1 );
+  rtems_test_assert( errno == EINVAL );
+
+  to.tv_sec = 1;
+  to.tv_nsec = 1;
+  errno = 0;
+  clock_id = CLOCK_REALTIME;
+  rv = sem_clockwait( NULL, clock_id, &to );
   rtems_test_assert( rv == -1 );
   rtems_test_assert( errno == EINVAL );
 
@@ -361,6 +379,7 @@ void *POSIX_Init( void *argument )
   sem_t          *n_sem2;
   struct timespec waittime;
   char            failure_msg[ 80 ];
+  clockid_t       clock_id;
 
   TEST_BEGIN();
 
@@ -496,6 +515,46 @@ void *POSIX_Init( void *argument )
   );
   fatal_posix_service_status( errno, EINVAL, "sem_init errno EINVAL" );
 #endif
+
+  puts( "Init: sem_post - SUCCESSFUL" );
+  status = sem_post(&sems[2]);
+  fatal_posix_service_status( status, 0, "sem_post semaphore 2");
+  /* sem[2].count = 1 */
+
+  puts( "Init: sem_clockwait CLOCK_MONOTONIC - SUCCESSFUL" );
+  clock_id = CLOCK_MONOTONIC;
+  clock_gettime(clock_id, &waittime);
+  waittime.tv_sec += 1;
+  waittime.tv_nsec = 100;
+  status = sem_clockwait(&sems[2], clock_id, &waittime);
+  fatal_posix_service_status( status, 0, "sem_clockwait CLOCK_MONOTONIC semaphore 2");
+  /* sem[2].count = 0 */
+
+  puts( "Init: sem_clockwait CLOCK_MONOTONIC - UNSUCCESSFUL (ETIMEDOUT)" );
+  status = sem_clockwait(&sems[2], clock_id, &waittime);
+  fatal_posix_service_status( status, -1, "sem_clockwait CLOCK_MONOTONIC error return status");
+  fatal_posix_service_status(
+  errno, ETIMEDOUT, "sem_clockwait CLOCK_MONOTONIC errno ETIMEDOUT");
+
+  puts( "Init: sem_post - SUCCESSFUL" );
+  status = sem_post(&sems[2]);
+  fatal_posix_service_status( status, 0, "sem_post semaphore 2");
+  /* sem[2].count = 1 */
+
+  puts( "Init: sem_clockwait CLOCK_REALTIME - SUCCESSFUL" );
+  clock_id = CLOCK_REALTIME;
+  clock_gettime(clock_id, &waittime);
+  waittime.tv_sec += 1;
+  waittime.tv_nsec = 100;
+  status = sem_clockwait(&sems[2], clock_id, &waittime);
+  fatal_posix_service_status( status, 0, "sem_clockwait CLOCK_REALTIME semaphore 2");
+  /* sem[2].count = 0 */
+
+  puts( "Init: sem_clockwait CLOCK_REALTIME - UNSUCCESSFUL (ETIMEDOUT)" );
+  status = sem_clockwait(&sems[2], clock_id, &waittime);
+  fatal_posix_service_status( status, -1, "sem_clockwait CLOCK_REALTIME error return status");
+  fatal_posix_service_status(
+  errno, ETIMEDOUT, "sem_clockwait CLOCK_REALTIME errno ETIMEDOUT");
 
   puts( "Init: sem_post - UNSUCCESSFUL (EINVAL)" );
   status = sem_post( SEM_FAILED );

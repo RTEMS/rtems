@@ -95,10 +95,41 @@ void _Semaphore_Wait( struct _Semaphore_Control *_sem )
   }
 }
 
-int _Semaphore_Wait_timed_ticks(
+int _Semaphore_Wait_timed_clock(
   struct _Semaphore_Control *_sem,
-  uint32_t                   ticks
+  const struct timespec     *abstime,
+  clockid_t                  clock_id
 )
+{
+  Sem_Control         *sem;
+  Thread_queue_Context queue_context;
+  ISR_Level            level;
+
+  sem = _Sem_Get( _sem );
+  _Thread_queue_Context_initialize( &queue_context );
+  _Thread_queue_Context_ISR_disable( &queue_context, level );
+
+  _Thread_queue_Context_set_thread_state(
+    &queue_context,
+    STATES_WAITING_FOR_SEMAPHORE
+  );
+  _Thread_queue_Context_set_enqueue_timeout_by_clock_id_timespec(
+    &queue_context,
+    abstime,
+    true,
+    clock_id
+  );
+  _Thread_queue_Context_set_ISR_level( &queue_context, level );
+  _Thread_queue_Enqueue(
+    &sem->Queue.Queue,
+    SEMAPHORE_TQ_OPERATIONS,
+    _Thread_Executing,
+    &queue_context
+  );
+  return _Thread_Wait_get_status( _Thread_Executing );
+}
+
+int _Semaphore_Wait_timed_ticks( struct _Semaphore_Control *_sem, uint32_t ticks )
 {
   Sem_Control         *sem;
   ISR_Level            level;

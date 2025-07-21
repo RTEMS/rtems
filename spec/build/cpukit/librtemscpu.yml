@@ -1167,6 +1167,7 @@ source:
   - cpukit/posix/src/sched_setscheduler.c
   - cpukit/posix/src/sched_yield.c
   - cpukit/posix/src/semaphoredeletesupp.c
+  - cpukit/posix/src/semclockwait.c
   - cpukit/posix/src/semclose.c
   - cpukit/posix/src/semdestroy.c
   - cpukit/posix/src/semgetvalue.c
