@@ -236,6 +236,13 @@ static uint16_t *rtems_fdisk_crc16_factor;
     ( ( ( _c ) >> 8 ) & 0xff )
 
 /**
+ * helper function for memory cleanup
+ */
+
+static void rtems_fdisk_cleanup_helper( rtems_flashdisk *fd );
+static void rtems_fdisk_cleanup( rtems_flashdisk *base, uint32_t count );
+
+/**
  * Generate the CRC table.
  *
  * @param pattern The seed pattern for the table of factors.
@@ -2757,8 +2764,6 @@ static int rtems_fdisk_ioctl( rtems_disk_device *dd, uint32_t req, void *argp )
 /**
  * Flash disk device driver initialization.
  *
- * @todo Memory clean up on error is really badly handled.
- *
  * @param major Flash disk major device number.
  * @param minor Minor device number, not applicable.
  * @param arg Initialization argument, not applicable.
@@ -2771,6 +2776,7 @@ rtems_device_driver rtems_fdisk_initialize(
 {
   const rtems_flashdisk_config *c = rtems_flashdisk_configuration;
   rtems_flashdisk              *fd;
+  rtems_flashdisk              *base_fd;
   rtems_status_code             sc;
 
   sc = rtems_fdisk_crc16_gen_factors( 0x8408 );
@@ -2783,6 +2789,7 @@ rtems_device_driver rtems_fdisk_initialize(
     return RTEMS_NO_MEMORY;
   }
 
+  base_fd = fd;
   for (
     minor = 0; minor < rtems_flashdisk_configuration_size; minor++, c++, fd++
   ) {
@@ -2801,6 +2808,7 @@ rtems_device_driver rtems_fdisk_initialize(
     fd->block_size = c->block_size;
     fd->unavail_blocks = c->unavail_blocks;
     fd->info_level = c->info_level;
+    fd->device_count = c->device_count;
 
     for ( device = 0; device < c->device_count; device++ ) {
       blocks += rtems_fdisk_blocks_in_device(
@@ -2812,20 +2820,22 @@ rtems_device_driver rtems_fdisk_initialize(
     /*
      * One copy buffer of a page size.
      */
+
     fd->copy_buffer = malloc( c->block_size );
     if ( !fd->copy_buffer ) {
+      rtems_fdisk_cleanup( base_fd, minor );
       return RTEMS_NO_MEMORY;
     }
 
     fd->blocks = calloc( blocks, sizeof( rtems_fdisk_block_ctl ) );
     if ( !fd->blocks ) {
+      rtems_fdisk_cleanup( base_fd, minor );
       return RTEMS_NO_MEMORY;
     }
 
-    fd->block_count = blocks;
-
     fd->devices = calloc( c->device_count, sizeof( rtems_fdisk_device_ctl ) );
     if ( !fd->devices ) {
+      rtems_fdisk_cleanup( base_fd, minor );
       return RTEMS_NO_MEMORY;
     }
 
@@ -2839,10 +2849,7 @@ rtems_device_driver rtems_fdisk_initialize(
       fd
     );
     if ( sc != RTEMS_SUCCESSFUL ) {
-      rtems_mutex_destroy( &fd->lock );
-      free( fd->copy_buffer );
-      free( fd->blocks );
-      free( fd->devices );
+      rtems_fdisk_cleanup( base_fd, minor );
       rtems_fdisk_error( "disk create phy failed" );
       return sc;
     }
@@ -2860,10 +2867,7 @@ rtems_device_driver rtems_fdisk_initialize(
       );
       if ( !fd->devices[ device ].segments ) {
         unlink( name );
-        rtems_mutex_destroy( &fd->lock );
-        free( fd->copy_buffer );
-        free( fd->blocks );
-        free( fd->devices );
+        rtems_fdisk_cleanup( base_fd, minor );
         return RTEMS_NO_MEMORY;
       }
 
@@ -2894,10 +2898,7 @@ rtems_device_driver rtems_fdisk_initialize(
     ret = rtems_fdisk_recover_block_mappings( fd );
     if ( ret ) {
       unlink( name );
-      rtems_mutex_destroy( &fd->lock );
-      free( fd->copy_buffer );
-      free( fd->blocks );
-      free( fd->devices );
+      rtems_fdisk_cleanup( base_fd, minor );
       rtems_fdisk_error(
         "recovery of disk failed: %s (%d)",
         strerror( ret ),
@@ -2909,10 +2910,7 @@ rtems_device_driver rtems_fdisk_initialize(
     ret = rtems_fdisk_compact( fd );
     if ( ret ) {
       unlink( name );
-      rtems_mutex_destroy( &fd->lock );
-      free( fd->copy_buffer );
-      free( fd->blocks );
-      free( fd->devices );
+      rtems_fdisk_cleanup( base_fd, minor );
       rtems_fdisk_error(
         "compacting of disk failed: %s (%d)",
         strerror( ret ),
@@ -2923,4 +2921,39 @@ rtems_device_driver rtems_fdisk_initialize(
   }
 
   return RTEMS_SUCCESSFUL;
+}
+
+static void rtems_fdisk_cleanup_helper( rtems_flashdisk *fd )
+{
+  uint32_t device;
+
+  if ( fd == NULL ) {
+    return;
+  }
+  rtems_mutex_destroy( &fd->lock );
+
+  if ( fd->devices ) {
+    for ( device = 0; device < fd->device_count; device++ ) {
+      free( fd->devices[ device ].segments );
+      fd->devices[ device ].segments = NULL;
+    }
+
+    free( fd->devices );
+    fd->devices = NULL;
+  }
+
+  free( fd->blocks );
+  fd->blocks = NULL;
+
+  free( fd->copy_buffer );
+  fd->copy_buffer = NULL;
+}
+
+static void rtems_fdisk_cleanup( rtems_flashdisk *base, uint32_t count )
+{
+  rtems_flashdisk *base_fd = base;
+  for ( int i = count; i >= 0; i-- ) {
+    rtems_fdisk_cleanup_helper( &base[ i ] );
+  }
+  free( base_fd );
 }
