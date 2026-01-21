@@ -9,9 +9,11 @@ enabled-by:
 - sparc
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}/pci
+- destination: ${BSP_INCLUDEDIR}
   source:
   - cpukit/include/pci.h
+- destination: ${BSP_INCLUDEDIR}/pci
+  source:
   - cpukit/include/pci/access.h
   - cpukit/include/pci/cfg.h
   - cpukit/include/pci/cfg_auto.h
