@@ -69,7 +69,6 @@ static void apbuart_write_support(
 )
 {
   struct apbuart_context *uart = (struct apbuart_context *) base;
-  int                     sending;
   uint32_t                ctrl;
 
   ctrl = grlib_load_32( &uart->regs->ctrl );
@@ -77,21 +76,19 @@ static void apbuart_write_support(
   if ( len > 0 ) {
     /* Enable TX interrupt (interrupt is edge-triggered) */
     ctrl |= APBUART_CTRL_TI;
+    grlib_store_32( &uart->regs->ctrl, ctrl );
 
     /* start UART TX, this will result in an interrupt when done */
+    uart->sending = 1;
     grlib_store_32( &uart->regs->data, (uint8_t) *buf );
-
-    sending = 1;
   } else {
     /* No more to send, disable TX interrupts */
     ctrl &= ~APBUART_CTRL_TI;
+    grlib_store_32( &uart->regs->ctrl, ctrl );
 
     /* Tell close that we sent everything */
-    sending = 0;
+    uart->sending = 0;
   }
-
-  grlib_store_32( &uart->regs->ctrl, ctrl );
-  uart->sending = sending;
 }
 
 static void apbuart_write_polled(
