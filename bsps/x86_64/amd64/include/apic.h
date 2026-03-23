@@ -156,15 +156,17 @@ RTEMS_STATIC_ASSERT(
   } while(0);                                                            \
 
 /**
- * @brief Initializes the Local APIC by hardware and software enabling it.
+ * @brief Initializes the IO APIC and Local APIC by hardware and software enabling it.
  *
  * Initializes the Local APIC by hardware and software enabling it, and sets
  * up the bsp_lapic_base pointer that can be used as a 32-bit addressable array to
  * access Local APIC registers.
  *
+ * Initializes all the IOAPIC found during MADT parsing.
+ *
  * @return true if successful.
  */
-bool lapic_initialize(void);
+bool apic_initialize(void);
 
 /**
  * @brief Calculates the number of Local APIC timer ticks which can be used

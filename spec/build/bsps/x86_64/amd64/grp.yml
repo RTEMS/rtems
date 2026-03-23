@@ -13,6 +13,8 @@ links:
   - role: build-dependency
     uid: ../grp
   - role: build-dependency
+    uid: ../../dev/irq/objx86ioapic
+  - role: build-dependency
     uid: abi
   - role: build-dependency
     uid: obj

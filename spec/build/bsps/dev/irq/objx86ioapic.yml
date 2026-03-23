@@ -1,0 +1,19 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+build-type: objects
+cflags: []
+copyrights:
+  - Copyright (C) 2026 Mohammed Anees
+cppflags: []
+cxxflags: []
+enabled-by:
+  - i386
+  - x86_64
+includes: []
+install:
+  - destination: ${BSP_INCLUDEDIR}/dev/irq
+    source:
+      - bsps/include/dev/irq/x86-ioapic.h
+links: []
+source:
+  - bsps/shared/dev/irq/x86-ioapic.c
+type: build

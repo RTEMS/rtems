@@ -1,0 +1,177 @@
+/* SPDX-License-Identifier: BSD-2-Clause */
+
+/**
+ * @file
+ *
+ * @brief I/O APIC implementation shared by x86 BSPs.
+ *
+ * This file implements the IOAPIC helper functions used to create, register
+ * and configure I/O APICs for x86-based BSPs.
+ */
+
+#include <dev/irq/x86-ioapic.h>
+#include <rtems.h>
+#include <rtems/score/cpu.h>
+#include <stdlib.h>
+
+static uint32_t ioapic_read(volatile uint32_t *ioapic_base, uint32_t reg)
+{
+    ioapic_base[IOAPIC_IOREGSEL] = reg;
+    return ioapic_base[IOAPIC_IOWIN];
+}
+
+static void ioapic_write(volatile uint32_t *ioapic_base, uint32_t reg, uint32_t value)
+{
+    ioapic_base[IOAPIC_IOREGSEL] = reg;
+    ioapic_base[IOAPIC_IOWIN] = value;
+}
+
+ioapic_t ioapic_create(uint32_t addr, uint8_t cpu_id ,uint8_t apic_id, uint32_t intbase)
+{
+    struct ioapic *ioapic;
+    struct ioapic_intsrc *intpin;
+    uint32_t value;
+    uint32_t i, numintr;
+    size_t intsrc_size;
+
+    value = ioapic_read((volatile uint32_t *)(uintptr_t)addr, IOAPIC_VER);
+
+    if (value == 0xFFFFFFFF) {
+        return NULL;
+    }
+
+    numintr = ((value & IOAPIC_VER_MAXREDIR) >> IOAPIC_VER_SHIFT) + 1;
+    intsrc_size = sizeof(struct ioapic_intsrc) * numintr;
+    ioapic = calloc(1, sizeof(struct ioapic) + intsrc_size);
+    if (ioapic == NULL) {
+        return NULL;
+    }
+    ioapic->base_addr = (volatile uint32_t *)(uintptr_t)addr;
+    ioapic->apic_id = apic_id;
+    ioapic->intbase = intbase;
+    ioapic->numintr = numintr;
+    ioapic->haseoi = (value & IOAPIC_VER_VERSION) >= 0x20;
+
+    for (intpin = ioapic->io_pins, i = 0; i < numintr; intpin++, i++) {
+        intpin->intpin = i;
+        intpin->irq = intbase + i;
+        intpin->vector = intbase + i + BSP_IRQ_VECTOR_BASE;
+        intpin->cpu = cpu_id;
+	intpin->masked = true;
+
+        if (intpin->irq < IOAPIC_ISA_INTS) {
+            intpin->active_high = true;
+            intpin->edge_triggered = true;
+        } else {
+            intpin->active_high = false;
+            intpin->edge_triggered = false;
+        }
+
+        value = ioapic_read(ioapic->base_addr, IOAPIC_REDTBL_LO(i));
+        ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_LO(i),
+                     value | IOAPIC_REDTBL_INTMSET);
+    }
+
+    rtems_interrupt_lock_initialize(&ioapic->lock, "IOAPIC");
+    return ioapic;
+}
+
+void ioapic_register(ioapic_t ioapic)
+{
+    struct ioapic_intsrc *intpin;
+    uint32_t low, high;
+    uint32_t i;
+
+    if (ioapic == NULL)
+        return;
+    
+    rtems_interrupt_lock_context lock_context;
+    rtems_interrupt_lock_acquire(&ioapic->lock, &lock_context);
+    for (intpin = ioapic->io_pins, i = 0; i < ioapic->numintr; intpin++, i++) {
+
+
+        /*
+         * Skip disabled pins and pins with no vector assigned.
+         * Ensure they are masked in hardware.
+         */
+        if (intpin->disabled || intpin->vector == 0) {
+            low = ioapic_read(ioapic->base_addr, IOAPIC_REDTBL_LO(intpin->intpin));
+            if ((low & IOAPIC_REDTBL_INTMASK) == IOAPIC_REDTBL_INTMCLR)
+                ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_LO(intpin->intpin),
+                             low | IOAPIC_REDTBL_INTMSET);
+            continue;
+        }
+
+        low = IOAPIC_REDTBL_DESTPHY;
+        high = (uint32_t)intpin->cpu << APIC_ID_SHIFT;
+
+        /* Program trigger mode */
+        if (intpin->edge_triggered)
+            low |= IOAPIC_REDTBL_TRGREDG;
+        else
+            low |= IOAPIC_REDTBL_TRGRLVL;
+
+        /* Program polarity */
+        if (intpin->active_high)
+            low |= IOAPIC_REDTBL_INTAHI;
+        else
+            low |= IOAPIC_REDTBL_INTALO;
+
+        /* Mask state */
+        if (intpin->masked)
+            low |= IOAPIC_REDTBL_INTMSET;
+
+        /* Fixed delivery with the assigned vector */
+        low |= IOAPIC_REDTBL_DELFIXED | intpin->vector;
+
+        /* Write the values to the I/O APIC */
+        ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_HI(intpin->intpin), high);
+        ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_LO(intpin->intpin), low);
+
+    }
+    rtems_interrupt_lock_release(&ioapic->lock, &lock_context);
+}
+
+int ioapic_remap_irq(ioapic_t ioapic, uint8_t intpin, uint32_t irq)
+{
+    if (intpin >= ioapic->numintr) {
+        return -1;
+    }
+    ioapic->io_pins[intpin].irq = irq;
+    return 0;
+}
+
+int ioapic_get_irq(ioapic_t ioapic, uint8_t intpin)
+{
+    if (intpin >= ioapic->numintr) {
+        return -1;
+    }
+    return ioapic->io_pins[intpin].irq;
+}
+
+int ioapic_disable_vector(ioapic_t ioapic, uint8_t intpin)
+{
+    if (intpin >= ioapic->numintr) {
+        return -1;
+    }
+    ioapic->io_pins[intpin].disabled = true;
+    return 0;
+}
+
+int ioapic_set_triggermode(ioapic_t ioapic, uint8_t intpin, bool edge_triggered)
+{
+    if (intpin >= ioapic->numintr) {
+        return -1;
+    }
+    ioapic->io_pins[intpin].edge_triggered = edge_triggered;
+    return 0;
+} 
+
+int ioapic_set_polarity(ioapic_t ioapic, uint8_t intpin, bool active_high)
+{
+    if (intpin >= ioapic->numintr) {
+        return -1;
+    }
+    ioapic->io_pins[intpin].active_high = active_high;
+    return 0;
+}

@@ -197,7 +197,7 @@ void bsp_interrupt_facility_initialize(void)
 
   lidt(&amd64_idtr);
 
-  if (lapic_initialize() == false) {
+  if (apic_initialize() == false) {
     bsp_fatal(BSP_FATAL_INTERRUPT_INITIALIZATION);
   }
 }
