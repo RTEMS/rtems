@@ -388,9 +388,12 @@ static int stm32h7_spi_txrx(
   int ret;
 
 #ifdef STM32H7_SPI_USE_INTERRUPTS
+  /* Reset error status before starting a new transfer */
+  ctx->error = STM32H7_SPI_COMPLETE;
+
 #ifdef STM32H7_SPI_USE_DMA
   /* DMA rx requires a 32-byte aligned buffer */
-  if (((uintptr_t) pRxData) % 32 != 0) {
+  if (pRxData != NULL && ((uintptr_t)pRxData) % 32 != 0) {
     return -EINVAL;
   }
   /* SPI6 only supports BDMA, not HDMA */
@@ -464,6 +467,9 @@ static int stm32h7_spi_tx(
   ctx->spi.hdmatx = NULL;
 
 #ifdef STM32H7_SPI_USE_INTERRUPTS
+  // Reset error status before starting a new transfer
+  ctx->error = STM32H7_SPI_COMPLETE;
+
 #ifdef STM32H7_SPI_USE_DMA
   /* SPI6 only supports BDMA, not HDMA */
   if ((uintptr_t) ctx->spi.Instance != SPI6_BASE) {
@@ -513,6 +519,9 @@ static int stm32h7_spi_rx(
   ctx->spi.hdmarx = NULL;
 
 #ifdef STM32H7_SPI_USE_INTERRUPTS
+  // Reset error status before starting a new transfer
+  ctx->error = STM32H7_SPI_COMPLETE;
+
 #ifdef STM32H7_SPI_USE_DMA
   /* DMA rx requires a 32-byte aligned buffer */
   if (((uintptr_t) pData) % 32 != 0) {
