@@ -155,7 +155,7 @@ static int stm32h7_spi_set_prescaler(stm32h7_spi_context *ctx, uint32_t speed_hz
       prescaler_value++;
     }
     if (prescaler_value > SPI_BAUDRATEPRESCALER_256 >> 24) {
-      /* not able to divide enough to accomodate clock rate request */
+      /* not able to divide enough to accommodate clock rate request */
       return 1;
     }
     prescaler_value <<= 28;
