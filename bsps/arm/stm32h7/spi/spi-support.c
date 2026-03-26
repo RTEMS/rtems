@@ -596,7 +596,7 @@ static int stm32h7_spi_transfer(
       }
     }
     /* set final to true on last iteration */
-    stm32h7_spi_apply_postmessage_settings(ctx, msg, i == msg_count);
+    stm32h7_spi_apply_postmessage_settings(ctx, msg, i == (msg_count - 1));
   }
 
   return 0;
