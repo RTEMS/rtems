@@ -134,10 +134,6 @@ static int stm32h7_spi_set_prescaler(stm32h7_spi_context *ctx, uint32_t speed_hz
     ctx->spi.Instance->CFG1 &= ~prescaler_mask;
     ctx->spi.Instance->CFG1 |= SPI_BAUDRATEPRESCALER_2;
   } else {
-    if (speed_hz == 0) {
-      return 1;
-    }
-
     uint32_t divider = 2 * ctx->bus.max_speed_hz / speed_hz;
     uint32_t remainder = (2 * ctx->bus.max_speed_hz) % speed_hz;
     uint32_t prescaler_value;
@@ -467,7 +463,7 @@ static int stm32h7_spi_tx(
   ctx->spi.hdmatx = NULL;
 
 #ifdef STM32H7_SPI_USE_INTERRUPTS
-  // Reset error status before starting a new transfer
+  /* Reset error status before starting a new transfer */
   ctx->error = STM32H7_SPI_COMPLETE;
 
 #ifdef STM32H7_SPI_USE_DMA
@@ -519,7 +515,7 @@ static int stm32h7_spi_rx(
   ctx->spi.hdmarx = NULL;
 
 #ifdef STM32H7_SPI_USE_INTERRUPTS
-  // Reset error status before starting a new transfer
+  /* Reset error status before starting a new transfer */
   ctx->error = STM32H7_SPI_COMPLETE;
 
 #ifdef STM32H7_SPI_USE_DMA
@@ -719,7 +715,7 @@ static int stm32h7_register_spi_device(
     &ctx->spi_irq_entry
   );
   if (sc != RTEMS_SUCCESSFUL) {
-    return false;
+    return -1;
   }
   rtems_binary_semaphore_init(&ctx->sem, "STM32H7 SPI");
 #endif
