@@ -144,6 +144,7 @@ rtems_task Init( rtems_task_argument argument )
     RTEMS_INVALID_ID,
     "rtems_port_external_to_internal with illegal id"
   );
+  puts( "TA1 - rtems_port_external_to_internal - RTEMS_INVALID_ID" );
 
   status = rtems_port_external_to_internal( 100, Internal_port_area, NULL );
   fatal_directive_status(
@@ -171,7 +172,7 @@ rtems_task Init( rtems_task_argument argument )
     RTEMS_INVALID_ADDRESS,
     "rtems_port_internal_to_external with NULL param"
   );
-  puts( "TA1 - rtems_port_external_to_internal - RTEMS_INVALID_ADDRESS" );
+  puts( "TA1 - rtems_port_internal_to_external - RTEMS_INVALID_ADDRESS" );
 
   TEST_END();
 }
