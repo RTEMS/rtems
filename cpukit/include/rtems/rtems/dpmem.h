@@ -106,6 +106,8 @@ extern "C" {
  *
  * @retval ::RTEMS_INVALID_ADDRESS The ``id`` parameter was NULL.
  *
+ * @retval ::RTEMS_INVALID_SIZE The ``length`` parameter was zero.
+ *
  * @retval ::RTEMS_INVALID_ADDRESS The ``internal_start`` parameter was not
  *   properly aligned.
  *

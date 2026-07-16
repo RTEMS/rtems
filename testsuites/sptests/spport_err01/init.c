@@ -94,6 +94,20 @@ rtems_task Init( rtems_task_argument argument )
     Port_name[ 1 ],
     Internal_port_area,
     External_port_area,
+    0,
+    &Junk_id
+  );
+  fatal_directive_status(
+    status,
+    RTEMS_INVALID_SIZE,
+    "rtems_port_create with zero length"
+  );
+  puts( "TA1 - rtems_port_create - zero length - RTEMS_INVALID_SIZE" );
+
+  status = rtems_port_create(
+    Port_name[ 1 ],
+    Internal_port_area,
+    External_port_area,
     sizeof( Internal_port_area ),
     &Junk_id
   );

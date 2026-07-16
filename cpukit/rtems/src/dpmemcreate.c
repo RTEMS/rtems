@@ -65,6 +65,10 @@ rtems_status_code rtems_port_create(
     return RTEMS_INVALID_ADDRESS;
   }
 
+  if ( length == 0 ) {
+    return RTEMS_INVALID_SIZE;
+  }
+
   if (
     !_Addresses_Is_aligned( internal_start ) ||
     !_Addresses_Is_aligned( external_start )
