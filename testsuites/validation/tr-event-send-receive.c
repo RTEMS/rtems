@@ -396,7 +396,7 @@ static bool IsSatisfiedFlags( Context *ctx )
 {
   return IsReady(
     ctx,
-    _Thread_Wait_flags_get( ctx->runner_thread )
+    _Thread_Wait_flags_get( ctx->runner_thread ) & THREAD_WAIT_MASK
   );
 }
 
@@ -555,7 +555,7 @@ static T_interrupt_test_state Interrupt( void *arg )
   T_interrupt_test_state  previous_state;
 
   ctx = arg;
-  flags = _Thread_Wait_flags_get( ctx->runner_thread );
+  flags = _Thread_Wait_flags_get( ctx->runner_thread ) & THREAD_WAIT_MASK;
 
   if ( IntendsToBlockForEvent( ctx, flags ) ) {
     next_state = T_INTERRUPT_TEST_DONE;
