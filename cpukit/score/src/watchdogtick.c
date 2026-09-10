@@ -83,6 +83,63 @@ void _Watchdog_Do_tickle(
   } while ( first != NULL );
 }
 
+/*
+ * At most one tickle phase of a processor runs at a time.  The Clock Driver
+ * meets this, because it calls _Watchdog_Tick() for a processor only from a
+ * clock interrupt which does not nest.  The begin hands its value to the end,
+ * so the store of the end needs no read modify write operation.
+ */
+static unsigned int _Watchdog_Begin_tick( Per_CPU_Control *cpu )
+{
+#if defined( RTEMS_SMP )
+  unsigned int generation;
+
+  generation = _Atomic_Load_uint(
+    &cpu->Watchdog.generation,
+    ATOMIC_ORDER_RELAXED
+  );
+
+  /*
+   * A count which is odd at the begin shows a Clock Driver which breaks the
+   * invariant.  Without RTEMS_DEBUG, the mask keeps the count odd for the time
+   * of the phase, and the end stores an even count.
+   */
+  _Assert( ( generation & 1U ) == 0U );
+  generation &= ~1U;
+  _Atomic_Store_uint(
+    &cpu->Watchdog.generation,
+    generation + 1U,
+    ATOMIC_ORDER_RELAXED
+  );
+
+  return generation;
+#else
+  (void) cpu;
+
+  return 0;
+#endif
+}
+
+/*
+ * The store releases every write of a service routine of the phase to a party
+ * which reads the count with an acquire load.  The value of the begin carries
+ * no least significant bit, so the store leaves none either.
+ */
+static void _Watchdog_End_tick( Per_CPU_Control *cpu, unsigned int generation )
+{
+#if defined( RTEMS_SMP )
+  _Assert( ( generation & 1U ) == 0U );
+  _Atomic_Store_uint(
+    &cpu->Watchdog.generation,
+    generation + 2U,
+    ATOMIC_ORDER_RELEASE
+  );
+#else
+  (void) cpu;
+  (void) generation;
+#endif
+}
+
 void _Watchdog_Tick( Per_CPU_Control *cpu )
 {
   ISR_lock_Context                    lock_context;
@@ -92,6 +149,7 @@ void _Watchdog_Tick( Per_CPU_Control *cpu )
   struct timespec                     now;
   Thread_Control                     *executing;
   const Thread_CPU_budget_operations *cpu_budget_operations;
+  unsigned int                        generation;
 
 #ifdef RTEMS_SMP
   if ( _Per_CPU_Is_boot_processor( cpu ) ) {
@@ -102,6 +160,7 @@ void _Watchdog_Tick( Per_CPU_Control *cpu )
 #endif
 
   _ISR_lock_ISR_disable_and_acquire( &cpu->Watchdog.Lock, &lock_context );
+  generation = _Watchdog_Begin_tick( cpu );
 
   ticks = cpu->Watchdog.ticks;
   _Assert( ticks < UINT64_MAX );
@@ -149,6 +208,7 @@ void _Watchdog_Tick( Per_CPU_Control *cpu )
     );
   }
 
+  _Watchdog_End_tick( cpu, generation );
   _ISR_lock_Release_and_ISR_enable( &cpu->Watchdog.Lock, &lock_context );
 
   /*
