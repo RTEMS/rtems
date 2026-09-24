@@ -159,11 +159,11 @@ static int print_time(
                    TOD_NANOSECONDS_PER_MICROSECOND;
   int      len = 0;
 
-  if ( secs > 60 ) {
+  if ( secs >= 60 ) {
     uint32_t mins = secs / 60;
-    if ( mins > 60 ) {
+    if ( mins >= 60 ) {
       uint32_t hours = mins / 60;
-      if ( hours > 24 ) {
+      if ( hours >= 24 ) {
         len += rtems_printf( data->printer, "%" PRIu32 "d", hours / 24 );
         hours %= 24;
       }
