@@ -67,12 +67,14 @@ int getentropy(void *ptr, size_t n)
 static void getentropy_init(void)
 {
   struct bintime bt;
+  uint64_t sec;
 
   rtems_bsd_bintime(&bt);
+  sec = (uint64_t) bt.sec;
   state = (uint32_t) bt.frac;
   state ^= (uint32_t) (bt.frac >> 32);
-  state ^= (uint32_t) bt.sec;
-  state ^= (uint32_t) (bt.sec >> 32);
+  state ^= (uint32_t) sec;
+  state ^= (uint32_t) (sec >> 32);
 }
 
 RTEMS_SYSINIT_ITEM(
