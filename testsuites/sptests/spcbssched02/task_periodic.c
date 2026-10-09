@@ -100,9 +100,9 @@ rtems_task Task_Periodic( rtems_task_argument argument )
     }
     params.deadline = Period * 2;
     params.budget = Execution * 2 + 1;
-    if ( rtems_cbs_set_parameters( server_id, &params ) ) {
-      printf( "ERROR: SET PARAMS FAILED\n" );
-    }
+    rtems_test_assert(
+      rtems_cbs_set_parameters( server_id, &params ) == SCHEDULER_CBS_OK
+    );
     if ( rtems_cbs_get_parameters( server_id, &tparams ) ) {
       printf( "ERROR: GET PARAMS FAILED\n" );
     }
@@ -113,9 +113,9 @@ rtems_task Task_Periodic( rtems_task_argument argument )
     }
     params.deadline = Period;
     params.budget = Execution + 1;
-    if ( rtems_cbs_set_parameters( server_id, &params ) ) {
-      printf( "ERROR: SET PARAMS FAILED\n" );
-    }
+    rtems_test_assert(
+      rtems_cbs_set_parameters( server_id, &params ) == SCHEDULER_CBS_OK
+    );
     if ( rtems_cbs_get_approved_budget( server_id, &approved_budget ) ) {
       printf( "ERROR: GET APPROVED BUDGET FAILED\n" );
     }

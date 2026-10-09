@@ -40,7 +40,6 @@
 #endif
 
 #include <rtems/score/schedulercbs.h>
-#include <rtems/score/scheduleredfimpl.h>
 
 int _Scheduler_CBS_Set_parameters(
   Scheduler_CBS_Server_id   server_id,
@@ -51,11 +50,7 @@ int _Scheduler_CBS_Set_parameters(
     return SCHEDULER_CBS_ERROR_INVALID_PARAMETER;
   }
 
-  if (
-    params->budget <= 0 || params->deadline <= 0 ||
-    params->budget >= (time_t) SCHEDULER_EDF_PRIO_MSB ||
-    params->deadline >= (time_t) SCHEDULER_EDF_PRIO_MSB
-  ) {
+  if ( params->budget <= 0 || params->deadline <= 0 ) {
     return SCHEDULER_CBS_ERROR_INVALID_PARAMETER;
   }
 
