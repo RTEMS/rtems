@@ -51,6 +51,29 @@ extern "C" {
  */
 
 /**
+ * @brief Checks if the CBS server parameters are valid.
+ *
+ * @param params The parameters to check.
+ *
+ * @retval SCHEDULER_CBS_OK The parameters are valid.
+ * @retval SCHEDULER_CBS_ERROR_INVALID_PARAMETER The parameters are invalid.
+ */
+static inline int _Scheduler_CBS_Check_parameters(
+  const Scheduler_CBS_Parameters *params
+)
+{
+  if (
+    params->budget <= 0 ||
+    params->budget > (time_t) UINT32_MAX ||
+    params->deadline <= 0
+  ) {
+    return SCHEDULER_CBS_ERROR_INVALID_PARAMETER;
+  }
+
+  return SCHEDULER_CBS_OK;
+}
+
+/**
  * @brief Gets the CBS node of the thread.
  *
  * @param the_thread The thread to get the CBS node of.

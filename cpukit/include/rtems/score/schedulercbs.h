@@ -117,9 +117,17 @@ typedef void ( *Scheduler_CBS_Budget_overrun )(
  * This structure handles server parameters.
  */
 typedef struct {
-  /** Relative deadline of the server. */
+  /**
+   * @brief Relative deadline of the server.
+   *
+   * Must be greater than zero.
+   */
   time_t deadline;
-  /** Budget (computation time) of the server. */
+  /**
+   * @brief Budget (computation time) of the server.
+   *
+   * Must be greater than zero and at most UINT32_MAX.
+   */
   time_t budget;
 } Scheduler_CBS_Parameters;
 

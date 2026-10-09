@@ -39,19 +39,22 @@
 #include "config.h"
 #endif
 
-#include <rtems/score/schedulercbs.h>
+#include <rtems/score/schedulercbsimpl.h>
 
 int _Scheduler_CBS_Set_parameters(
   Scheduler_CBS_Server_id   server_id,
   Scheduler_CBS_Parameters *params
 )
 {
+  int error;
+
   if ( server_id >= _Scheduler_CBS_Maximum_servers ) {
     return SCHEDULER_CBS_ERROR_INVALID_PARAMETER;
   }
 
-  if ( params->budget <= 0 || params->deadline <= 0 ) {
-    return SCHEDULER_CBS_ERROR_INVALID_PARAMETER;
+  error = _Scheduler_CBS_Check_parameters( params );
+  if ( error != SCHEDULER_CBS_OK ) {
+    return error;
   }
 
   if ( !_Scheduler_CBS_Server_list[ server_id ].initialized ) {

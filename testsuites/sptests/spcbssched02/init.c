@@ -43,7 +43,7 @@ rtems_task Init( rtems_task_argument argument )
   rtems_status_code    status;
   rtems_cbs_server_id  server_id, server_id2;
   time_t               approved_budget, exec_time, abs_time, remaining_budget;
-  rtems_cbs_parameters params, params1, params3;
+  rtems_cbs_parameters params, params1, params3, params4;
 
   Priority = 30;
   Period = 30;
@@ -53,9 +53,10 @@ rtems_task Init( rtems_task_argument argument )
   params.deadline = 1;
   params.budget = 1;
 
-  params1 = params3 = params;
+  params1 = params3 = params4 = params;
   params1.budget = -1;
   params3.deadline = -1;
+  params4.budget = ( (time_t) UINT32_MAX ) + 1;
 
   TEST_BEGIN();
 
@@ -102,18 +103,18 @@ rtems_task Init( rtems_task_argument argument )
   if ( rtems_cbs_destroy_server( 0 ) != SCHEDULER_CBS_ERROR_NOSERVER ) {
     printf( "ERROR: DESTROY SERVER PASSED UNEXPECTEDLY\n" );
   }
-  if (
-    rtems_cbs_create_server( &params1, NULL, &server_id ) !=
+  rtems_test_assert(
+    rtems_cbs_create_server( &params1, NULL, &server_id ) ==
     SCHEDULER_CBS_ERROR_INVALID_PARAMETER
-  ) {
-    printf( "ERROR: CREATE SERVER PASSED UNEXPECTEDLY\n" );
-  }
-  if (
-    rtems_cbs_create_server( &params3, NULL, &server_id ) !=
+  );
+  rtems_test_assert(
+    rtems_cbs_create_server( &params3, NULL, &server_id ) ==
     SCHEDULER_CBS_ERROR_INVALID_PARAMETER
-  ) {
-    printf( "ERROR: CREATE SERVER PASSED UNEXPECTEDLY\n" );
-  }
+  );
+  rtems_test_assert(
+    rtems_cbs_create_server( &params4, NULL, &server_id ) ==
+    SCHEDULER_CBS_ERROR_INVALID_PARAMETER
+  );
   if ( rtems_cbs_create_server( &params, NULL, &server_id2 ) ) {
     printf( "ERROR: CREATE SERVER FAILED\n" );
   }
@@ -241,18 +242,18 @@ rtems_task Init( rtems_task_argument argument )
     printf( "ERROR: GET PARAMETERS PASSED UNEXPECTEDLY\n" );
   }
 
-  if (
-    rtems_cbs_set_parameters( server_id, &params1 ) !=
+  rtems_test_assert(
+    rtems_cbs_set_parameters( server_id, &params1 ) ==
     SCHEDULER_CBS_ERROR_INVALID_PARAMETER
-  ) {
-    printf( "ERROR: SET PARAMETERS PASSED UNEXPECTEDLY\n" );
-  }
-  if (
-    rtems_cbs_set_parameters( server_id, &params3 ) !=
+  );
+  rtems_test_assert(
+    rtems_cbs_set_parameters( server_id, &params3 ) ==
     SCHEDULER_CBS_ERROR_INVALID_PARAMETER
-  ) {
-    printf( "ERROR: SET PARAMETERS PASSED UNEXPECTEDLY\n" );
-  }
+  );
+  rtems_test_assert(
+    rtems_cbs_set_parameters( server_id, &params4 ) ==
+    SCHEDULER_CBS_ERROR_INVALID_PARAMETER
+  );
 
   /* Error checks for Get server id */
   printf( "Init: Get server id\n" );
