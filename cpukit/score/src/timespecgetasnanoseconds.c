@@ -43,5 +43,6 @@
 
 uint64_t _Timespec_Get_as_nanoseconds( const struct timespec *time )
 {
-  return ( ( (uint64_t) time->tv_sec ) * 1000000000ULL ) + time->tv_nsec;
+  return ( ( (uint64_t) time->tv_sec ) *
+          (uint64_t) TOD_NANOSECONDS_PER_SECOND ) + time->tv_nsec;
 }
