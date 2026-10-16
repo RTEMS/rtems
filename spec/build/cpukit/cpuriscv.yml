@@ -26,6 +26,8 @@ install:
   - cpukit/score/cpu/riscv/include/rtems/score/riscv.h
 links:
 - role: build-dependency
+  uid: cpuriscvcounter
+- role: build-dependency
   uid: cpuriscvsmrnmi
 source:
 - cpukit/score/cpu/riscv/cpu.c
@@ -34,7 +36,6 @@ source:
 - cpukit/score/cpu/riscv/riscv-context-switch.S
 - cpukit/score/cpu/riscv/riscv-context-validate.S
 - cpukit/score/cpu/riscv/riscv-context-volatile-clobber.S
-- cpukit/score/cpu/riscv/riscv-counter.S
 - cpukit/score/cpu/riscv/riscv-exception-frame-print.c
 - cpukit/score/cpu/riscv/riscv-exception-handler.S
 type: build
