@@ -11,6 +11,14 @@ install: []
 install-path: null
 links: []
 source:
+  - testsuites/psxtests/psxhdrs/aio/aio_cancel.c
+  - testsuites/psxtests/psxhdrs/aio/aio_error.c
+  - testsuites/psxtests/psxhdrs/aio/aio_fsync.c
+  - testsuites/psxtests/psxhdrs/aio/aio_read.c
+  - testsuites/psxtests/psxhdrs/aio/aio_return.c
+  - testsuites/psxtests/psxhdrs/aio/aio_suspend.c
+  - testsuites/psxtests/psxhdrs/aio/aio_write.c
+  - testsuites/psxtests/psxhdrs/aio/lio_listio.c
   - testsuites/psxtests/psxhdrs/arpa/inet/inet_addr.c
   - testsuites/psxtests/psxhdrs/arpa/inet/inet_ntoa.c
   - testsuites/psxtests/psxhdrs/arpa/inet/inet_ntop.c
