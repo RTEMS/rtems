@@ -43,15 +43,6 @@
 
 __BEGIN_DECLS
 
-/* Temporarily defined, will be shipped with a Newlib update */
-int _Semaphore_Wait_timed_ticks(struct _Semaphore_Control *, __uint32_t);
-
-/* Temporarily defined, will be shipped with a Newlib update */
-int _Semaphore_Try_wait(struct _Semaphore_Control *);
-
-/* Temporarily defined, will be shipped with a Newlib update */
-void _Semaphore_Post_binary(struct _Semaphore_Control *);
-
 typedef struct _Mutex_Control rtems_mutex;
 
 /**
