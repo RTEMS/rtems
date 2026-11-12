@@ -81,10 +81,11 @@ extern "C" {
 #endif /* __cplusplus */
 
 /**
- * Hack to work around machine size. This needs to be cleaned up
- * to better support 64bit targets.
+ * Machine-word type used to store architecture-dependent values,
+ * including addresses and relocation data.
+ * uintptr_t ensures compatibility with both 32-bit and 64-bit targets.
  */
-typedef uint32_t rtems_rtl_word;
+typedef uintptr_t rtems_rtl_word;
 
 /**
  * The types of records in the blocks.
