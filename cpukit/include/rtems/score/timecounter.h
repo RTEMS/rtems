@@ -58,131 +58,11 @@ extern "C" {
  */
 
 /**
- * @brief Returns the wall clock time in the bintime format.
- *
- * @param[out] bt Returns the wall clock time.
- */
-void _Timecounter_Bintime( struct bintime *bt );
-
-/**
- * @brief Returns the wall clock time in the timespec format.
- *
- * @param[out] ts Returns the wall clock time.
- */
-void _Timecounter_Nanotime( struct timespec *ts );
-
-/**
- * @brief Returns the wall clock time in the timeval format.
- *
- * @param[out] tv Returns the wall clock time.
- */
-void _Timecounter_Microtime( struct timeval *tv );
-
-/**
- * @brief Returns the uptime in the bintime format.
- *
- * @param[out] bt Returns the uptime.
- */
-void _Timecounter_Binuptime( struct bintime *bt );
-
-/**
  * @brief Returns the uptime in the sbintime_t format.
  *
  * @return Returns the uptime.
  */
 int64_t _Timecounter_Sbinuptime( void );
-
-/**
- * @brief Returns the uptime in the timespec format.
- *
- * @param[out] ts Returns the uptime.
- */
-void _Timecounter_Nanouptime( struct timespec *ts );
-
-/**
- * @brief Returns the uptime in the timeval format.
- *
- * @param[out] tv Returns the uptime.
- */
-void _Timecounter_Microuptime( struct timeval *tv );
-
-/**
- * @brief Returns the wall clock time in the bintime format.
- *
- * This function obtains the time with a lower overhead and lower accuracy
- * compared to the _Timecounter_Bintime() variant.
- *
- * @param[out] ts Returns the wall clock time.
- */
-void _Timecounter_Getbintime( struct bintime *bt );
-
-/**
- * @brief Returns the wall clock time in the timespec format.
- *
- * This function obtains the time with a lower overhead and lower accuracy
- * compared to the _Timecounter_Nanotime() variant.
- *
- * @param[out] ts Returns the wall clock time.
- *
- * @see _Timecounter_Getbintime().
- */
-void _Timecounter_Getnanotime( struct timespec *ts );
-
-/**
- * @brief Returns the wall clock time in the timeval format.
- *
- * This function obtains the time with a lower overhead and lower accuracy
- * compared to the _Timecounter_Microtime() variant.
- *
- * @param[out] tv Returns the wall clock time.
- *
- * @see _Timecounter_Getbintime().
- */
-void _Timecounter_Getmicrotime( struct timeval *tv );
-
-/**
- * @brief Returns the uptime in the bintime format.
- *
- * This function obtains the time with a lower overhead and lower accuracy
- * compared to the _Timecounter_Binuptime() variant.
- *
- * @param[out] ts Returns the uptime.
- */
-void _Timecounter_Getbinuptime( struct bintime *bt );
-
-/**
- * @brief Returns the uptime in the timespec format.
- *
- * This function obtains the time with a lower overhead and lower accuracy
- * compared to the _Timecounter_Nanouptime() variant.
- *
- * @param[out] ts Returns the uptime.
- */
-void _Timecounter_Getnanouptime( struct timespec *ts );
-
-/**
- * @brief Returns the uptime in the timeval format.
- *
- * This function obtains the time with a lower overhead and lower accuracy
- * compared to the _Timecounter_Microuptime() variant.
- *
- * @param[out] tv Returns the uptime.
- */
-void _Timecounter_Getmicrouptime( struct timeval *tv );
-
-/**
- * @brief Returns the boot time in the timeval format.
- *
- * @param[out] tv Returns the boot time.
- */
-void _Timecounter_Getboottime( struct timeval *tv );
-
-/**
- * @brief Returns the boot time in the bintime format.
- *
- * @param[out] tv Returns the boot time.
- */
-void _Timecounter_Getboottimebin( struct bintime *bt );
 
 /**
  * @brief Installs the timecounter.
@@ -246,24 +126,6 @@ void _Timecounter_Tick_simple(
 );
 
 /**
- * @brief The wall clock time in seconds.
- */
-extern volatile time_t _Timecounter_Time_second;
-
-/**
- * @brief The uptime in seconds.
- *
- * For compatibility with the FreeBSD network stack the initial value is one
- * second.
- */
-extern volatile time_t _Timecounter_Time_uptime;
-
-/**
- * @brief The current timecounter.
- */
-extern struct timecounter *_Timecounter;
-
-/**
  * @brief Handler doing the NTP update second processing shall have this type.
  *
  * @param[in, out] adjustment is the NTP time adjustment.
@@ -293,31 +155,6 @@ void _Timecounter_Set_NTP_update_second(
  * @param[in, out] newsec is the number of seconds since Unix epoch.
  */
 void _Timecounter_NTP_update_second( int64_t *adjustment, time_t *newsec );
-
-/**
- * @brief Gets the frequency in Hz of the current timecounter at some time
- *   point during the call.
- *
- * @return Returns the frequency in Hz.
- */
-uint64_t _Timecounter_Get_frequency( void );
-
-/**
- * @brief Updates the timecounter frequency adjustment used by
- * _Timecounter_Set_NTP_update_second().
- *
- * This function is part of the time synchronization using a PPS
- * (Pulse Per Second) signal.
- *
- * When an event (a rising or falling edge of the PPS signal) occurs, the
- * functions pps_capture() and pps_event() are executed. Only if the kernel
- * consumer is configured to be PPS_KC_HARDPPS, the timecounter is disciplined.
- *
- * @param[in] tsp is the time at PPS event
- *
- * @param[i] nsec is the time in nanoseconds from the last PPS event
- */
-void _Timecounter_Discipline( struct timespec *tsp, long nsec );
 
 /** @} */
 

@@ -107,7 +107,9 @@ extern int tc_min_ticktock_freq; /*
 				  */
 
 u_int64_t tc_getfrequency(void);
+#ifndef __rtems__
 void	tc_init(struct timecounter *tc);
+#endif
 void	tc_setclock(struct timespec *ts);
 void	tc_ticktock(int cnt);
 void	cpu_tick_calibration(void);
