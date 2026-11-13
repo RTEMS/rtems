@@ -309,6 +309,8 @@ void _CPU_Context_Initialize(
 
     if ( is_fp )
       tmp_psr |= SPARC_PSR_EF_MASK;
+#else
+    (void) is_fp;
 #endif
     the_context->psr = tmp_psr;
 
