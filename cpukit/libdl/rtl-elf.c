@@ -152,7 +152,7 @@ static const char* rtems_rtl_elf_separated_section(const char* name) {
 static bool rtems_rtl_elf_find_symbol(rtems_rtl_obj* obj, const Elf_Sym* sym,
                                       const char* symname,
                                       rtems_rtl_obj_sym** symbol,
-                                      Elf_Word* value) {
+                                      Elf_Addr* value) {
   rtems_rtl_obj_sect* sect;
 
   /*
@@ -199,7 +199,7 @@ static bool rtems_rtl_elf_find_symbol(rtems_rtl_obj* obj, const Elf_Sym* sym,
 typedef bool (*rtems_rtl_elf_reloc_handler)(
     rtems_rtl_obj* obj, bool is_rela, void* relbuf,
     rtems_rtl_obj_sect* targetsect, rtems_rtl_obj_sym* symbol, Elf_Sym* sym,
-    const char* symname, Elf_Word symvalue, bool resolved, void* data);
+    const char* symname, Elf_Addr symvalue, bool resolved, void* data);
 
 /**
  * Relocation parser data.
@@ -213,7 +213,7 @@ static bool rtems_rtl_elf_reloc_parser(rtems_rtl_obj* obj, bool is_rela,
                                        void* relbuf,
                                        rtems_rtl_obj_sect* targetsect,
                                        rtems_rtl_obj_sym* symbol, Elf_Sym* sym,
-                                       const char* symname, Elf_Word symvalue,
+                                       const char* symname, Elf_Addr symvalue,
                                        bool resolved, void* data) {
   rtems_rtl_elf_reloc_data* rd = (rtems_rtl_elf_reloc_data*)data;
   rtems_rtl_word rel_words[3];
@@ -307,7 +307,7 @@ static bool rtems_rtl_elf_reloc_parser(rtems_rtl_obj* obj, bool is_rela,
 static bool rtems_rtl_elf_reloc_relocator(
     rtems_rtl_obj* obj, bool is_rela, void* relbuf,
     rtems_rtl_obj_sect* targetsect, rtems_rtl_obj_sym* symbol, Elf_Sym* sym,
-    const char* symname, Elf_Word symvalue, bool resolved, void* data) {
+    const char* symname, Elf_Addr symvalue, bool resolved, void* data) {
   (void)data;
 
   const Elf_Rela* rela = (const Elf_Rela*)relbuf;
@@ -450,7 +450,7 @@ static bool rtems_rtl_elf_relocate_worker(rtems_rtl_obj* obj, int fd,
     const char* symname = NULL;
     off_t off;
     Elf_Word rel_type;
-    Elf_Word symvalue = 0;
+    Elf_Addr symvalue = 0;
     bool resolved;
 
     off = obj->ooffset + sect->offset + (reloc * reloc_size);
@@ -547,7 +547,7 @@ bool rtems_rtl_obj_relocate_unresolved(rtems_rtl_unresolv_reloc* reloc,
                                        rtems_rtl_obj_sym* sym) {
   rtems_rtl_obj_sect* sect;
   bool is_rela;
-  Elf_Word symvalue;
+  Elf_Addr symvalue;
   rtems_rtl_obj* sobj;
   rtems_rtl_elf_rel_status rs;
 
@@ -559,7 +559,7 @@ bool rtems_rtl_obj_relocate_unresolved(rtems_rtl_unresolv_reloc* reloc,
     return false;
   }
 
-  symvalue = (Elf_Word)(intptr_t)sym->value;
+  symvalue = (Elf_Addr)(uintptr_t)sym->value;
   if (is_rela) {
     Elf_Rela rela;
     rela.r_offset = reloc->rel[REL_R_OFFSET];
@@ -694,7 +694,7 @@ static bool rtems_rtl_elf_tramp_resolve_reloc(rtems_rtl_unresolv_rec* rec,
     if (tramp->obj == td->obj) {
       const rtems_rtl_obj_sect* targetsect;
       Elf_Byte st_info;
-      Elf_Word symvalue;
+      Elf_Addr symvalue;
       rtems_rtl_elf_rel_status rs;
       bool* failure = (bool*)data;
       const bool is_rela = (tramp->flags & 1) == 1;
@@ -1018,7 +1018,7 @@ static bool rtems_rtl_elf_symbols_load(rtems_rtl_obj* obj, int fd,
       if (symsect != NULL) {
         rtems_rtl_obj_sym* osym;
         char* string;
-        Elf_Word value;
+        Elf_Addr value;
         const char* name;
 
         off = obj->ooffset + strtab->offset + symbol.st_name;

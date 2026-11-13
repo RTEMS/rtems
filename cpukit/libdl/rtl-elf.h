@@ -184,7 +184,7 @@ size_t rtems_rtl_elf_relocate_tramp_max_size(void);
  */
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rel_tramp(
     rtems_rtl_obj* obj, const Elf_Rel* rel, const rtems_rtl_obj_sect* sect,
-    const char* symname, const Elf_Byte syminfo, const Elf_Word symvalue);
+    const char* symname, const Elf_Byte syminfo, const Elf_Addr symvalue);
 
 /**
  * Architecture specific relocation handler compiled in for a specific
@@ -201,7 +201,7 @@ rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rel_tramp(
  */
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rela_tramp(
     rtems_rtl_obj* obj, const Elf_Rela* rela, const rtems_rtl_obj_sect* sect,
-    const char* symname, const Elf_Byte syminfo, const Elf_Word symvalue);
+    const char* symname, const Elf_Byte syminfo, const Elf_Addr symvalue);
 
 /**
  * Architecture specific relocation handler compiled in for a specific
@@ -219,7 +219,7 @@ rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rela_tramp(
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_relocate_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
                            const rtems_rtl_obj_sect* sect, const char* symname,
-                           const Elf_Byte syminfo, const Elf_Word symvalue);
+                           const Elf_Byte syminfo, const Elf_Addr symvalue);
 
 /**
  * Architecture specific relocation handler compiled in for a specific
@@ -237,7 +237,7 @@ rtems_rtl_elf_relocate_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_relocate_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
                             const rtems_rtl_obj_sect* sect, const char* symname,
-                            const Elf_Byte syminfo, const Elf_Word symvalue);
+                            const Elf_Byte syminfo, const Elf_Addr symvalue);
 
 /**
  * The ELF format check handler.
