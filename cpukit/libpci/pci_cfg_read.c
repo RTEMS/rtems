@@ -61,9 +61,6 @@
 #define DBG( args... )
 #endif
 
-/* The Host Bridge bus is initialized here */
-extern struct pci_bus pci_hb;
-
 static struct pci_dev *pci_dev_create( int isbus )
 {
   void *ptr;
