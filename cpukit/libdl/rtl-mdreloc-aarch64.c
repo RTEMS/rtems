@@ -100,7 +100,7 @@ struct tls_data {
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
                          const rtems_rtl_obj_sect* sect, const char* symname,
-                         const Elf_Byte syminfo, const Elf_Word symvalue,
+                         const Elf_Byte syminfo, const Elf_Addr symvalue,
                          const bool parsing);
 
 #define __BITS(hi, lo)                                                         \
@@ -213,7 +213,7 @@ bool rtems_rtl_elf_rel_resolve_sym(Elf_Word type) {
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
                          const rtems_rtl_obj_sect* sect, const char* symname,
-                         const Elf_Byte syminfo, const Elf_Word symvalue,
+                         const Elf_Byte syminfo, const Elf_Addr symvalue,
                          const bool parsing) {
   (void)symname;
   (void)syminfo;
@@ -422,7 +422,7 @@ rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
     target = (intptr_t)target >> 2;
 
     if (((Elf_Sword)target > 0x1FFFFFF) || ((Elf_Sword)target < -0x2000000)) {
-      Elf_Word tramp_addr;
+      Elf_Addr tramp_addr;
       size_t tramp_size = get_veneer_size(ELF_R_TYPE(rela->r_info));
 
       if (parsing) {
@@ -503,7 +503,7 @@ rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
 
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rela_tramp(
     rtems_rtl_obj* obj, const Elf_Rela* rela, const rtems_rtl_obj_sect* sect,
-    const char* symname, const Elf_Byte syminfo, const Elf_Word symvalue) {
+    const char* symname, const Elf_Byte syminfo, const Elf_Addr symvalue) {
   return rtems_rtl_elf_reloc_rela(obj, rela, sect, symname, syminfo, symvalue,
                                   true);
 }
@@ -511,14 +511,14 @@ rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rela_tramp(
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_relocate_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
                             const rtems_rtl_obj_sect* sect, const char* symname,
-                            const Elf_Byte syminfo, const Elf_Word symvalue) {
+                            const Elf_Byte syminfo, const Elf_Addr symvalue) {
   return rtems_rtl_elf_reloc_rela(obj, rela, sect, symname, syminfo, symvalue,
                                   false);
 }
 
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rel_tramp(
     rtems_rtl_obj* obj, const Elf_Rel* rel, const rtems_rtl_obj_sect* sect,
-    const char* symname, const Elf_Byte syminfo, const Elf_Word symvalue) {
+    const char* symname, const Elf_Byte syminfo, const Elf_Addr symvalue) {
   (void)obj;
   (void)rel;
   (void)sect;
@@ -533,7 +533,7 @@ rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rel_tramp(
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_relocate_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
                            const rtems_rtl_obj_sect* sect, const char* symname,
-                           const Elf_Byte syminfo, const Elf_Word symvalue) {
+                           const Elf_Byte syminfo, const Elf_Addr symvalue) {
   (void)obj;
   (void)rel;
   (void)sect;

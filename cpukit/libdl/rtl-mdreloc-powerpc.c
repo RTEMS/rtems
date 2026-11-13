@@ -257,7 +257,7 @@ static size_t get_veneer_size(int type) {
 static rtems_rtl_elf_rel_status
 rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
                          const rtems_rtl_obj_sect* sect, const char* symname,
-                         const Elf_Byte syminfo, const Elf_Word symvalue,
+                         const Elf_Byte syminfo, const Elf_Addr symvalue,
                          const bool parsing) {
   (void)symname;
   (void)syminfo;
@@ -516,7 +516,7 @@ rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
 
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rela_tramp(
     rtems_rtl_obj* obj, const Elf_Rela* rela, const rtems_rtl_obj_sect* sect,
-    const char* symname, const Elf_Byte syminfo, const Elf_Word symvalue) {
+    const char* symname, const Elf_Byte syminfo, const Elf_Addr symvalue) {
   return rtems_rtl_elf_reloc_rela(obj, rela, sect, symname, syminfo, symvalue,
                                   true);
 }
@@ -524,14 +524,14 @@ rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rela_tramp(
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_relocate_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
                             const rtems_rtl_obj_sect* sect, const char* symname,
-                            const Elf_Byte syminfo, const Elf_Word symvalue) {
+                            const Elf_Byte syminfo, const Elf_Addr symvalue) {
   return rtems_rtl_elf_reloc_rela(obj, rela, sect, symname, syminfo, symvalue,
                                   false);
 }
 
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rel_tramp(
     rtems_rtl_obj* obj, const Elf_Rel* rel, const rtems_rtl_obj_sect* sect,
-    const char* symname, const Elf_Byte syminfo, const Elf_Word symvalue) {
+    const char* symname, const Elf_Byte syminfo, const Elf_Addr symvalue) {
   (void)obj;
   (void)rel;
   (void)sect;
@@ -545,7 +545,7 @@ rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rel_tramp(
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_relocate_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
                            const rtems_rtl_obj_sect* sect, const char* symname,
-                           const Elf_Byte syminfo, const Elf_Word symvalue) {
+                           const Elf_Byte syminfo, const Elf_Addr symvalue) {
   (void)obj;
   (void)rel;
   (void)sect;

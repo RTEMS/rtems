@@ -58,7 +58,7 @@ static inline void store_ptr(void* where, Elf_Addr val) {
  * The address of Thumb function symbols is it's real address plus one.
  * This is done by compiler, thus do not consider symtype here.
  */
-static inline int isThumb(Elf_Word symvalue) {
+static inline int isThumb(Elf_Addr symvalue) {
   if ((symvalue & 0x1) == 0x1) {
     return true;
   } else {
@@ -187,7 +187,7 @@ bool rtems_rtl_elf_rel_resolve_sym(Elf_Word type) {
 
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rela_tramp(
     rtems_rtl_obj* obj, const Elf_Rela* rela, const rtems_rtl_obj_sect* sect,
-    const char* symname, const Elf_Byte syminfo, const Elf_Word symvalue) {
+    const char* symname, const Elf_Byte syminfo, const Elf_Addr symvalue) {
   (void)obj;
   (void)rela;
   (void)sect;
@@ -201,7 +201,7 @@ rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rela_tramp(
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_relocate_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
                             const rtems_rtl_obj_sect* sect, const char* symname,
-                            const Elf_Byte syminfo, const Elf_Word symvalue) {
+                            const Elf_Byte syminfo, const Elf_Addr symvalue) {
   (void)obj;
   (void)rela;
   (void)sect;
@@ -215,7 +215,7 @@ rtems_rtl_elf_relocate_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
 static rtems_rtl_elf_rel_status
 rtems_rtl_elf_reloc_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
                         const rtems_rtl_obj_sect* sect, const char* symname,
-                        const Elf_Byte syminfo, const Elf_Word symvalue,
+                        const Elf_Byte syminfo, const Elf_Addr symvalue,
                         const bool parsing) {
   (void)symname;
   (void)syminfo;
@@ -273,7 +273,7 @@ rtems_rtl_elf_reloc_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
     tmp = (Elf_Sword)tmp >> 2;
 
     if (((Elf_Sword)tmp > 0x7fffff) || ((Elf_Sword)tmp < -0x800000)) {
-      Elf_Word tramp_addr;
+      Elf_Addr tramp_addr;
       size_t tramp_size = get_veneer_size(ELF_R_TYPE(rel->r_info));
 
       if (parsing) {
@@ -463,7 +463,7 @@ rtems_rtl_elf_reloc_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
 
     if (isThumb(symvalue) == false &&
         ELF_R_TYPE(rel->r_info) == R_TYPE(THM_JUMP24)) {
-      Elf_Word tramp_addr;
+      Elf_Addr tramp_addr;
       size_t tramp_size = get_veneer_size(ELF_R_TYPE(rel->r_info));
 
       if (parsing) {
@@ -487,7 +487,7 @@ rtems_rtl_elf_reloc_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
       /* This targets a thumb trampoline, so no need to adjust the PC */
       tmp = tmp - (Elf_Addr)where;
     } else if (((Elf_Sword)tmp > 0x7fffff) || ((Elf_Sword)tmp < -0x800000)) {
-      Elf_Word tramp_addr;
+      Elf_Addr tramp_addr;
       size_t tramp_size = get_veneer_size(ELF_R_TYPE(rel->r_info));
 
       if (parsing) {
@@ -644,7 +644,7 @@ rtems_rtl_elf_reloc_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
 
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rel_tramp(
     rtems_rtl_obj* obj, const Elf_Rel* rel, const rtems_rtl_obj_sect* sect,
-    const char* symname, const Elf_Byte syminfo, const Elf_Word symvalue) {
+    const char* symname, const Elf_Byte syminfo, const Elf_Addr symvalue) {
   return rtems_rtl_elf_reloc_rel(obj, rel, sect, symname, syminfo, symvalue,
                                  true);
 }
@@ -652,7 +652,7 @@ rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rel_tramp(
 rtems_rtl_elf_rel_status
 rtems_rtl_elf_relocate_rel(rtems_rtl_obj* obj, const Elf_Rel* rel,
                            const rtems_rtl_obj_sect* sect, const char* symname,
-                           const Elf_Byte syminfo, const Elf_Word symvalue) {
+                           const Elf_Byte syminfo, const Elf_Addr symvalue) {
   return rtems_rtl_elf_reloc_rel(obj, rel, sect, symname, syminfo, symvalue,
                                  false);
 }
