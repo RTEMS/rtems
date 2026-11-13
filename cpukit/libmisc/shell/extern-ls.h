@@ -55,8 +55,6 @@
 #define major(d) rtems_filesystem_dev_major_t(d)
 #define minor(d) rtems_filesystem_dev_minor_t(d)
 
-const char *user_from_uid(uid_t uid, int nouser);
-
 typedef struct {
   int blocksize;
   int termwidth;
@@ -196,7 +194,5 @@ void     printscol(rtems_shell_ls_globals* globals, DISPLAY *);
 void     printstream(rtems_shell_ls_globals* globals, DISPLAY *);
 int      safe_print(rtems_shell_ls_globals* globals, const char *);
 void     usage(rtems_shell_ls_globals* globals);
-
-void strmode(mode_t mode, char *p);
 
 #endif /* !_EXTERN_H_ */
