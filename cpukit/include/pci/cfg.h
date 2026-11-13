@@ -50,9 +50,6 @@
 
 /* PCI Configuration library */
 
-/* Return the number of PCI buses in system */
-extern int pci_bus_count( void );
-
 /* PCI Address assigned to BARs which failed to fit into the PCI Window or
  * is disabled by any other cause.
  */
