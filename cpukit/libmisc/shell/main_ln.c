@@ -99,8 +99,6 @@ typedef struct {
 
 #define exit(ec) rtems_shell_ln_exit(globals, ec)
 
-static int	main_ln(rtems_shell_ln_globals* , int, char *[]);
-
 static void
 rtems_shell_ln_exit (rtems_shell_ln_globals* globals, int code)
 {
