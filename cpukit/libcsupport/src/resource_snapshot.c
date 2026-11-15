@@ -51,8 +51,7 @@
 #include <rtems/score/threadimpl.h>
 #include <rtems/score/wkspace.h>
 #include <rtems/posix/keyimpl.h>
-#include <rtems/score/heapfirstfitimpl.h>
-#include <rtems/score/heapimpl.h>  
+#include <rtems/score/heapimpl.h>
 
 static const struct {
   Objects_APIs api;
@@ -170,10 +169,8 @@ void rtems_resource_snapshot_take( rtems_resource_snapshot *snapshot )
 
   _Thread_Kill_zombies();
 
-  #ifdef HEAP_PROTECTION
   _Heap_Protection_free_all_delayed_blocks( RTEMS_Malloc_Heap );
   _Heap_Protection_free_all_delayed_blocks( &_Workspace_Area );
-  #endif /* ifdef HEAP HEAP_PROTECTION */
 
   get_heap_info( RTEMS_Malloc_Heap, &snapshot->heap_info );
   get_heap_info( &_Workspace_Area, &snapshot->workspace_info );

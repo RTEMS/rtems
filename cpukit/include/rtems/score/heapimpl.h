@@ -253,6 +253,19 @@ Heap_Block *_Heap_Greedy_allocate_all_except_largest(
 void _Heap_Greedy_free( Heap_Control *heap, Heap_Block *blocks );
 
 /**
+ * @brief Frees all delayed free blocks of the heap.
+ *
+ * When heap protection is disabled, this operation is a no-op.
+ *
+ * @param[in, out] heap The heap control to drain delayed blocks from.
+ */
+#ifndef HEAP_PROTECTION
+  #define _Heap_Protection_free_all_delayed_blocks( heap )    ( (void) 0 )
+#else
+void _Heap_Protection_free_all_delayed_blocks( Heap_Control *heap );
+#endif
+
+/**
  * @brief Returns information about used and free blocks for the heap.
  *
  * @param heap The heap to get the information from.

@@ -439,12 +439,6 @@ static inline void _Heap_Set_last_block_size( Heap_Control *heap )
   );
 }
 
-#ifndef HEAP_PROTECTION
-  #define _Heap_Protection_free_all_delayed_blocks( heap )    ( (void) 0 )
-#else
-void _Heap_Protection_free_all_delayed_blocks( Heap_Control *heap );
-#endif
-
 /**
  * @brief Sets the fraction of delayed free blocks that is actually freed
  * during memory shortage.
