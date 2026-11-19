@@ -547,11 +547,14 @@ rtems_rtl_obj* rtems_rtl_load_object(const char* name, int mode) {
 
     /*
      * If there are unresolved externals remove from the pending queue and place
-     * on the objects list until the symbols are resolved.
+     * on the objects list until the symbols are resolved. The object file is
+     * returned to the user and its code can be called, so synchronize the
+     * cache now; the pending queue does it only once all symbols are resolved.
      */
     if (obj->unresolved != 0) {
       rtems_chain_extract(&obj->link);
       rtems_chain_append(&rtl->objects, &obj->link);
+      rtems_rtl_obj_synchronize_cache(obj);
     }
 
     rtems_rtl_obj_caches_flush();

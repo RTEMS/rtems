@@ -247,6 +247,12 @@ static bool rtems_rtl_unresolved_resolve_reloc(rtems_rtl_unresolv_rec* rec,
           pending = rtems_rtl_pending_unprotected();
           rtems_chain_extract(&rec->rec.reloc.obj->link);
           rtems_chain_append(pending, &rec->rec.reloc.obj->link);
+        } else {
+          /*
+           * The object module's code can be in use, and the relocation
+           * changed it.
+           */
+          rtems_rtl_obj_synchronize_cache(rec->rec.reloc.obj);
         }
 
         /*
