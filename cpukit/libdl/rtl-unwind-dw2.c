@@ -49,11 +49,32 @@
 #include "rtl-unwind.h"
 #include <rtems/rtl/rtl.h>
 
+#if defined(__clang__) && __has_include(<libunwind.h>)
+/*
+ * LLVM's libunwind provides __register_frame() too, but there it registers
+ * a single FDE, not a whole .eh_frame section, which starts with a CIE, so
+ * nothing would be registered.  Register the section with libunwind's own
+ * interfaces, which are not in its public header.
+ */
+#include <stdint.h>
+
+void __unw_add_dynamic_eh_frame_section(uintptr_t eh_frame_start);
+void __unw_remove_dynamic_eh_frame_section(uintptr_t eh_frame_start);
+
+#define rtl_unwind_register_frame(begin) \
+  __unw_add_dynamic_eh_frame_section((uintptr_t)(begin))
+#define rtl_unwind_deregister_frame(begin) \
+  __unw_remove_dynamic_eh_frame_section((uintptr_t)(begin))
+#else
 /*
  * These interfaces are not exported outside the GCC source.
  */
 void __register_frame(void* begin);
 void __deregister_frame(void* begin);
+
+#define rtl_unwind_register_frame(begin) __register_frame(begin)
+#define rtl_unwind_deregister_frame(begin) __deregister_frame(begin)
+#endif
 
 bool rtems_rtl_elf_unwind_dw2_parse(const rtems_rtl_obj* obj, const char* name,
                                     uint32_t flags) {
@@ -69,7 +90,7 @@ bool rtems_rtl_elf_unwind_dw2_register(const rtems_rtl_obj* obj) {
   rtems_rtl_obj_sect* sect = rtems_rtl_obj_find_section(obj, ".eh_frame");
 
   if (sect != NULL && sect->size > 0 && sect->base != NULL) {
-    __register_frame(sect->base);
+    rtl_unwind_register_frame(sect->base);
   }
 
   return true;
@@ -79,7 +100,7 @@ bool rtems_rtl_elf_unwind_dw2_deregister(const rtems_rtl_obj* obj) {
   rtems_rtl_obj_sect* sect = rtems_rtl_obj_find_section(obj, ".eh_frame");
 
   if (sect != NULL && sect->size > 0 && sect->base != NULL) {
-    __deregister_frame(sect->base);
+    rtl_unwind_deregister_frame(sect->base);
   }
 
   return true;
