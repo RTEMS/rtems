@@ -43,6 +43,11 @@ source:
   - testsuites/validation/tc-futex-wait.c
   - testsuites/validation/tc-futex-wake.c
   - testsuites/validation/tc-io-getchark.c
+<<<<<<< HEAD
+=======
+  - testsuites/validation/tc-io-output-char-is-drain.c
+  - testsuites/validation/tc-io-output-char-is-try.c
+>>>>>>> a64f510e72 (bsps: Pass flags to the polled character output)
   - testsuites/validation/tc-io-putc.c
   - testsuites/validation/tc-io-put-char.c
   - testsuites/validation/tc-message-broadcast.c
@@ -134,7 +139,10 @@ source:
   - testsuites/validation/tc-userext-create.c
   - testsuites/validation/tc-userext-delete.c
   - testsuites/validation/tc-userext-ident.c
+<<<<<<< HEAD
   - testsuites/validation/tr-cond-wait.c
+=======
+>>>>>>> a64f510e72 (bsps: Pass flags to the polled character output)
   - testsuites/validation/tr-event-constant.c
   - testsuites/validation/tr-mtx-seize-try.c
   - testsuites/validation/tr-mtx-seize-wait.c
