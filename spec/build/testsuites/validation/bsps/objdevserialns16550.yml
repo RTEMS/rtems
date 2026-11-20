@@ -1,0 +1,14 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+build-type: objects
+cflags: []
+copyrights:
+  - Copyright (C) 2026 embedded brains GmbH & Co. KG
+cppflags: []
+cxxflags: []
+enabled-by: bsps/riscv/riscv
+includes: []
+install: []
+links: []
+source:
+  - testsuites/validation/tc-dev-serial-ns16550-polled-output-char.c
+type: build
