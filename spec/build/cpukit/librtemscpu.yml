@@ -143,6 +143,7 @@ install:
       - cpukit/include/rtems/linkersets.h
       - cpukit/include/rtems/malloc.h
       - cpukit/include/rtems/media.h
+      - cpukit/include/rtems/memory.h
       - cpukit/include/rtems/monitor.h
       - cpukit/include/rtems/mptables.h
       - cpukit/include/rtems/mw_uid.h
@@ -945,6 +946,7 @@ source:
   - cpukit/libmisc/fb/mw_print.c
   - cpukit/libmisc/fb/mw_uid.c
   - cpukit/libmisc/fsmount/fsmount.c
+  - cpukit/libmisc/memory/memory.c
   - cpukit/libmisc/monitor/mon-command.c
   - cpukit/libmisc/monitor/mon-config.c
   - cpukit/libmisc/monitor/mon-driver.c

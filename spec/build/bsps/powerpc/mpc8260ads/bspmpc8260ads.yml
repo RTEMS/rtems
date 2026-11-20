@@ -58,6 +58,7 @@ source:
   - bsps/powerpc/mpc8260ads/console/console.c
   - bsps/powerpc/mpc8260ads/dev/console-generic.c
   - bsps/powerpc/mpc8260ads/irq/irq.c
+  - bsps/powerpc/mpc8260ads/start/bspmemory.c
   - bsps/powerpc/mpc8260ads/start/brg.c
   - bsps/powerpc/mpc8260ads/start/bspstart.c
   - bsps/powerpc/mpc8260ads/start/cp.c

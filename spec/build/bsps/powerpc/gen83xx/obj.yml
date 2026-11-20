@@ -53,6 +53,7 @@ source:
   - bsps/shared/dev/serial/console-termios.c
   - bsps/shared/irq/irq-default-handler.c
   - bsps/shared/start/bsp-uboot-board-info.c
+  - bsps/shared/start/bspmemlinkersyms.c
   - bsps/shared/start/gettargethash-default.c
   - bsps/shared/start/sbrk.c
 type: build

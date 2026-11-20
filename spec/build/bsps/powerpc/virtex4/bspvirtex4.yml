@@ -58,6 +58,7 @@ source:
   - bsps/powerpc/shared/start/memcpy.c
   - bsps/powerpc/shared/start/zerobss.c
   - bsps/powerpc/virtex4/irq/irq_init.c
+  - bsps/powerpc/virtex4/start/bspmemory.c
   - bsps/powerpc/virtex4/start/bspstart.c
   - bsps/powerpc/virtex4/start/dummy_console.c
   - bsps/powerpc/virtex4/start/mmu.c

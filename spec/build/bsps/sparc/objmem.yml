@@ -13,4 +13,5 @@ source:
   - bsps/shared/start/mallocinitone.c
   - bsps/shared/start/wkspaceinitone.c
   - bsps/sparc/shared/start/bspgetworkarea.c
+  - bsps/sparc/shared/start/bspmemory.c
 type: build

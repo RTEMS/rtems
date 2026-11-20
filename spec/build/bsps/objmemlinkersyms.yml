@@ -1,0 +1,20 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+build-type: objects
+cflags: []
+copyrights:
+  - COPYRIGHT (c) 2026 Chris Johns <chris@contemporary.software>
+cppflags: []
+cxxflags: []
+enabled-by:
+  - or:
+      - aarch64
+      - arm
+      - i386
+      - riscv
+      - x86_64
+includes: []
+install: []
+links: []
+source:
+  - bsps/shared/start/bspmemlinkersyms.c
+type: build

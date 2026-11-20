@@ -60,6 +60,7 @@ source:
   - bsps/powerpc/shared/start/zerobss.c
   - bsps/powerpc/virtex5/irq/irq_init.c
   - bsps/powerpc/virtex5/start/bspstart.c
+  - bsps/powerpc/virtex5/start/bspmemory.c
   - bsps/powerpc/virtex5/start/dummy_console.c
   - bsps/powerpc/virtex5/start/mmu.c
   - bsps/powerpc/virtex5/start/start.S

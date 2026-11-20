@@ -23,7 +23,7 @@ __DYNAMIC  =  0;
  * +--------------------+
  * |    heap space      |
  * |        _ENDHEAP    |
- * |    stack space     | 
+ * |    stack space     |
  * |        __stack     | top of stack
  * +--------------------+ <- high memory
  */
@@ -63,6 +63,7 @@ SECTIONS
     _text_start = .;
     *(.text*)
     . = ALIGN (16);
+    _text_end = .;
 
     KEEP(*(.eh_frame*))
     . = ALIGN (16);

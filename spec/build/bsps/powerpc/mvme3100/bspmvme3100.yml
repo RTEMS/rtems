@@ -99,6 +99,7 @@ source:
   - bsps/powerpc/shared/pci/generic_clear_hberrs.c
   - bsps/powerpc/shared/pci/pci.c
   - bsps/powerpc/shared/pci/pcifinddevice.c
+  - bsps/powerpc/shared/start/bspmemlinkershared.c
   - bsps/powerpc/shared/start/sbrk.c
   - bsps/powerpc/shared/start/vpd.c
   - bsps/powerpc/shared/start/zerobss.c
@@ -106,4 +107,5 @@ source:
   - bsps/shared/dev/rtc/rtc-support.c
   - bsps/shared/irq/irq-default-handler.c
   - bsps/shared/start/gettargethash-default.c
+
 type: build

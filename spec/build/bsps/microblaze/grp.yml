@@ -16,6 +16,8 @@ ldflags: []
 links:
   - role: build-dependency
     uid: ../tst-xfail-psxfenv01
+  - role: build-dependency
+    uid: ../tst-xfail-memory
 type: build
 use-after: []
 use-before: []

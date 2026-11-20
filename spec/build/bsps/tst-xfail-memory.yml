@@ -1,0 +1,17 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+actions:
+  - set-test-state:
+      reason: |
+        Fails due to lack of memory section support
+      state: expected-fail
+      tests:
+        - memory01
+build-type: option
+copyrights:
+  - Copyright (C) 2026 Chris Johns
+default: []
+description: |
+  Sets memory section tests to the expected-fail state
+enabled-by: true
+links: []
+type: build

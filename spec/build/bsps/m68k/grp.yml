@@ -43,7 +43,9 @@ install:
       - bsps/m68k/include/mcf548x/mcdma_glue.h
       - bsps/m68k/include/mcf548x/mcf548x.h
 ldflags: []
-links: []
+links:
+  - role: build-dependency
+    uid: ../tst-xfail-memory
 type: build
 use-after: []
 use-before: []

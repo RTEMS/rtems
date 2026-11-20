@@ -107,6 +107,7 @@ source:
   - bsps/powerpc/shared/pci/pcifinddevice.c
   - bsps/powerpc/shared/start/bsp-start-zero.S
   - bsps/powerpc/shared/start/bspgetworkarea.c
+  - bsps/powerpc/shared/start/bspmemlinkershared.c
   - bsps/powerpc/shared/start/pgtbl_activate.c
   - bsps/powerpc/shared/start/pgtbl_setup.c
   - bsps/powerpc/shared/start/probeMemEnd.c

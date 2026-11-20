@@ -67,9 +67,11 @@ SECTIONS
                       *ecrtn.o(.init)
                     } > RAM
 
-  .text           : { *(.entry)
+  .text           : { _textbase = .;
+                      *(.entry)
                       *(.text)
                       *(.text.*)
+                      _textbase_end = .;
 
                       /* Special FreeBSD sysctl sections */
                       . = ALIGN (16);
@@ -93,7 +95,10 @@ SECTIONS
                     } > RAM
 
   /* Miscellaneous read-only data */
-  .rodata         : { *(.rodata.* .gnu.linkonce.r*) KEEP (*(SORT(.rtemsroset.*))) } > RAM
+  .rodata         : { _rodata_start = .;
+                      *(.rodata.* .gnu.linkonce.r*) KEEP (*(SORT(.rtemsroset.*)))
+                      _rodata_end = .;
+                    } > RAM
   .rodata1        : { *(.rodata1)                                      } > RAM
 
   .tdata : {
@@ -145,7 +150,9 @@ SECTIONS
                       *(.gnu.linkonce.d*)
                     } > RAM
 
-  .data1          : { *(.data1)                                        } > RAM
+  .data1          : { *(.data1)
+                      __DATA_END__ = .;
+                    } > RAM
 
                         PROVIDE (__EXCEPT_START__ = .);
   .gcc_except_table : { *(.gcc_except_table .gcc_except_table.*)       } > RAM
@@ -253,7 +260,9 @@ SECTIONS
   PROVIDE(__bsp_ram_start = .);
 
   .noinit (NOLOAD) : {
+    _noinit_begin = .;
     *(SORT_BY_NAME (SORT_BY_ALIGNMENT (.noinit*)))
+    _noinit_end = .;
   } >RAM
 
   .rtemsstack (NOLOAD) : {

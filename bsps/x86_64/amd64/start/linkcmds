@@ -89,8 +89,11 @@ SECTIONS
     KEEP (*(SORT_NONE(.init)))
   }
   .plt            : { *(.plt) *(.iplt) }
-.plt.got        : { *(.plt.got) }
-.plt.sec        : { *(.plt.sec) }
+  .plt.got        : { *(.plt.got) }
+  .plt.sec        : { *(.plt.sec) }
+  PROVIDE (bsp_section_start_begin = .);
+  PROVIDE (bsp_section_start_end = .);
+  PROVIDE (bsp_section_text_begin = .);
   .text           :
   {
     KEEP (*(.multiboot2_header))
@@ -109,8 +112,13 @@ SECTIONS
   PROVIDE (__etext = .);
   PROVIDE (_etext = .);
   PROVIDE (etext = .);
+  PROVIDE (bsp_section_text_end = .);
+  PROVIDE (bsp_section_fast_text_begin = .);
+  PROVIDE (bsp_section_fast_text_end = .);
+  PROVIDE (bsp_section_rodata_begin = .);
   .rodata         : { *(.rodata .rodata.* .gnu.linkonce.r.*) }
   .rodata1        : { *(.rodata1) }
+  PROVIDE (bsp_section_rodata_end = .);
   .eh_frame_hdr : { *(.eh_frame_hdr) *(.eh_frame_entry .eh_frame_entry.*) }
   .eh_frame       : ONLY_IF_RO { KEEP (*(.eh_frame)) *(.eh_frame.*) }
   .gcc_except_table   : ONLY_IF_RO { *(.gcc_except_table
@@ -198,6 +206,7 @@ SECTIONS
   .got            : { *(.got) *(.igot) }
   . = DATA_SEGMENT_RELRO_END (SIZEOF (.got.plt) >= 24 ? 24 : 0, .);
   .got.plt        : { *(.got.plt)  *(.igot.plt) }
+  PROVIDE (bsp_section_data_begin = .);
   .data           :
   {
     *(.data .data.* .gnu.linkonce.d.*)
@@ -206,8 +215,12 @@ SECTIONS
   .data1          : { *(.data1) }
   .rtemsrwset     : { KEEP (*(SORT(.rtemsrwset.*))) }
   _edata = .; PROVIDE (edata = .);
+  PROVIDE (bsp_section_data_end = .);
+  PROVIDE (bsp_section_fast_data_begin = .);
+  PROVIDE (bsp_section_fast_data_end = .);
   . = .;
   __bss_start = .;
+  PROVIDE (bsp_section_bss_begin = .);
   .bss            :
   {
    *(.dynbss)
@@ -226,6 +239,7 @@ SECTIONS
     *(.lbss .lbss.* .gnu.linkonce.lb.*)
     *(LARGE_COMMON)
   }
+  PROVIDE (bsp_section_bss_end = .);
   . = ALIGN(64 / 8);
   . = SEGMENT_START("ldata-segment", .);
   .lrodata   ALIGN(CONSTANT (MAXPAGESIZE)) + (. & (CONSTANT (MAXPAGESIZE) - 1)) :
@@ -293,7 +307,7 @@ SECTIONS
 
   /* Addition to let linker know about custom section for GDB pretty-printing support. */
   .debug_gdb_scripts 0 : { *(.debug_gdb_scripts) }
-  
+
   .gnu.attributes 0 : { KEEP (*(.gnu.attributes)) }
   /DISCARD/ : { *(.note.GNU-stack) *(.gnu_debuglink) *(.gnu.lto_*) }
 }

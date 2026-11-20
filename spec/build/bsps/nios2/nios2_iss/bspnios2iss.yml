@@ -31,6 +31,8 @@ links:
   - role: build-dependency
     uid: ../../objmem
   - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
     uid: ../../opto0
   - role: build-dependency
     uid: ../../bspopts

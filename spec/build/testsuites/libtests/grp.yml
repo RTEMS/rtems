@@ -213,6 +213,8 @@ links:
   - role: build-dependency
     uid: md501
   - role: build-dependency
+    uid: memory01
+  - role: build-dependency
     uid: monitor
   - role: build-dependency
     uid: monitor02

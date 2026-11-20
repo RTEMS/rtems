@@ -92,6 +92,7 @@ source:
   - bsps/powerpc/gen5200/rtc/todcfg.c
   - bsps/powerpc/gen5200/slicetimer/slicetimer.c
   - bsps/powerpc/gen5200/start/bestcomm.c
+  - bsps/powerpc/gen5200/start/bspmemory.c
   - bsps/powerpc/gen5200/start/bspreset.c
   - bsps/powerpc/gen5200/start/bspstart.c
   - bsps/powerpc/gen5200/start/cpuinit.c

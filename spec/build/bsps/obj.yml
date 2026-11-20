@@ -81,6 +81,8 @@ links:
   - role: build-dependency
     uid: objmpci
   - role: build-dependency
+    uid: objmemory
+  - role: build-dependency
     uid: objnosmp
   - role: build-dependency
     uid: optclkbootcpu

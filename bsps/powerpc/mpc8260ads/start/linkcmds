@@ -44,7 +44,6 @@ SECTIONS
     {
     _textbase = .;
 
-
     text.start = .;
 
     /* Entry point is the .entry section */
@@ -54,10 +53,10 @@ SECTIONS
     /* Actual Code */
     *(.text*)
 
+    _textbase_end = .;
 
     *(.rodata*)
     *(.rodata1)
-
 
     /*
      * Special FreeBSD sysctl sections.
@@ -254,9 +253,11 @@ SECTIONS
 
     .bss :
     {
+      _bssbase = .;
       bss.start = .;
       *(.bss .bss* .gnu.linkonce.b*)
       . = ALIGN(4);
+      _bssbase_end = .;
       bss.end = .;
     } > ram
 
@@ -265,6 +266,7 @@ SECTIONS
     {
       . = ALIGN (4);
 
+      _database = .;
       data.start = .;
 
       *(.data)
@@ -273,6 +275,7 @@ SECTIONS
       KEEP (*(SORT(.rtemsrwset.*)))
       PROVIDE (__SDATA_START__ = .);
       *(.sdata .sdata.* .gnu.linkonce.s.*)
+      _database_end = .;
       data.end = .;
     } > ram
 

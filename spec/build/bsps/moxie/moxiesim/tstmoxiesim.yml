@@ -24,6 +24,7 @@ actions:
         - fsjffs2gc01
         - iostream
         - linpack
+        - memory01
         - performance-no-clock-0
         - psxglobalcon01
         - psxglobalcon02

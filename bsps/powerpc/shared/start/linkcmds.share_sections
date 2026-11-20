@@ -88,6 +88,7 @@ SECTIONS
 
   .text      :
   {
+    __TEXT_START__ = .;
     *(.text*)
 
     /*
@@ -103,11 +104,17 @@ SECTIONS
     /* .gnu.warning sections are handled specially by elf32.em.  */
     *(.gnu.warning)
     *(.gnu.linkonce.t*)
+    __TEXT_END__ = .;
   }  > CODE
 
   .fini		  : { _fini = .; KEEP(*(.fini))	} > CODE
 
-  .rodata         : { *(.rodata*) KEEP (*(SORT(.rtemsroset.*))) *(.gnu.linkonce.r*) }	> CODE
+  .rodata         :
+  {
+    __CONST_START__ = .;
+    *(.rodata*) KEEP (*(SORT(.rtemsroset.*))) *(.gnu.linkonce.r*)
+    __CONST_END__ = .;
+  }	> CODE
   .rodata1        : { *(.rodata1) }	> CODE
 
   .tdata : {
@@ -180,18 +187,19 @@ SECTIONS
      that no actual memory is lost; the page which is skipped can not
      be referenced).  */
   . = ALIGN(0x1000);
- .data ALIGN(0x1000) :
+  PROVIDE(__DATA_START__ = ABSOLUTE(.) );
+  .data ALIGN(0x1000) :
   {
    /* NOTE: if the BSP uses page tables, the correctness of
     *       '__DATA_START__' (and _etext) is CRUCIAL - otherwise,
     *       an invalid mapping may result!!!
     */
-	PROVIDE(__DATA_START__ = ABSOLUTE(.) );
     *(.data .data.* .gnu.linkonce.d*)
     KEEP (*(SORT(.rtemsrwset.*)))
     SORT(CONSTRUCTORS)
   } > CODE
   .data1   : { *(.data1) }	> CODE
+  PROVIDE(__DATA_END__ = ABSOLUTE(.) );
   PROVIDE (__EXCEPT_START__ = .);
   .gcc_except_table   : { *(.gcc_except_table .gcc_except_table.*) } > CODE
   PROVIDE (__EXCEPT_END__ = .);

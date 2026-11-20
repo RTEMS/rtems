@@ -91,6 +91,7 @@ source:
   - bsps/powerpc/shared/start/tictac.c
   - bsps/shared/dev/getentropy/getentropy-cpucounter.c
   - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/start/bspmemlinkersyms.c
   - bsps/shared/start/gettargethash-default.c
   - bsps/shared/start/mallocinitmulti.c
   - bsps/shared/start/stackalloc.c

@@ -52,6 +52,7 @@ source:
   - bsps/powerpc/shared/pci/pci.c
   - bsps/powerpc/shared/pci/pcifinddevice.c
   - bsps/powerpc/shared/rtc/todcfg.c
+  - bsps/powerpc/shared/start/bspmemlinkershared.c
   - bsps/powerpc/shared/start/ppc_idle.c
   - bsps/powerpc/shared/start/ppcbug-nvram-net-env.c
   - bsps/powerpc/shared/start/ppcbug-nvram-set.c

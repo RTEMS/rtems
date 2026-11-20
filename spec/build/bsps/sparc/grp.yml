@@ -10,6 +10,8 @@ includes: []
 install:
   - destination: ${BSP_INCLUDEDIR}/bsp
     source:
+      - bsps/include/bsp/linker-symbols.h
+      - bsps/sparc/include/bsp/linker-symbols-arch.h
       - bsps/sparc/include/bsp/gnatcommon.h
       - bsps/sparc/include/bsp/gr_leon4_n2x.h
   - destination: ${BSP_INCLUDEDIR}/drvmgr

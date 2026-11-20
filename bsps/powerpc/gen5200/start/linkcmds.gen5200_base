@@ -45,7 +45,7 @@ SECTIONS {
 	/*
 	 * BSP: MPC5200 registers
 	 */
-	.regs (NOLOAD) : { 
+	.regs (NOLOAD) : {
 		MBAR = .;
 		mpc5200 = .;
 	} > REGS
@@ -57,7 +57,7 @@ SECTIONS {
 		*(.vectors)
 	} > RAM
 
-	/* 
+	/*
 	 * BSP: The initial stack will live in this area - between the vectors
 	 * and the text section.
 	 */
@@ -80,10 +80,11 @@ SECTIONS {
 
 		*(.text .stub .text.* .gnu.linkonce.t.*)
 		KEEP (*(.text.*personality*))
+		bsp_section_text_end = .;
 		/* .gnu.warning sections are handled specially by elf32.em.  */
 		*(.gnu.warning)
 		*(.glink)
-		
+
 		/*
 		 * BSP: Special FreeBSD sysctl sections
 		 */
@@ -97,6 +98,7 @@ SECTIONS {
 		/*
 		 * BSP: Moved into .text from .*
 		 */
+		bsp_section_rodata_start = .;
 		*(.rodata .rodata.* .gnu.linkonce.r.*)
 		KEEP (*(SORT(.rtemsroset.*)))
 		*(.rodata1)
@@ -110,6 +112,7 @@ SECTIONS {
 		*(.gnu.version_d)
 		*(.gnu.version_r)
 		*(.eh_frame_hdr)
+		bsp_section_rodata_end = .;
 
 		/*
 		 * BSP: Magic PPC stuff
@@ -166,7 +169,7 @@ SECTIONS {
 		/*
 		 * BSP: End of text section
 		 */
-		bsp_section_text_end = .;
+		bsp_section_end = .;
 	} > RAM
 
 	.data : {
@@ -308,7 +311,7 @@ SECTIONS {
 	 */
 	bsp_work_area_start = .;
 	WorkAreaBase = bsp_work_area_start;
-	
+
 	/* Stabs debugging sections.  */
 	.stab          0 : { *(.stab) }
 	.stabstr       0 : { *(.stabstr) }

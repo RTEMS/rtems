@@ -8,7 +8,7 @@
  *    + addition of FreeBSD sysctl sections
  */
 
-/* 
+/*
  * XXX commented out --joel
 OUTPUT_FORMAT("elf32-i386", "elf32-i386",
 	      "elf32-i386")
@@ -16,9 +16,9 @@ OUTPUT_ARCH(i386)
 */
 STARTUP(start.o)
 ENTRY(start)
-HeapSize = DEFINED(HeapSize) ? HeapSize : 
+HeapSize = DEFINED(HeapSize) ? HeapSize :
           DEFINED(_HeapSize) ? _HeapSize : 0x0;
-RamSize = DEFINED(RamSize) ? RamSize    : 
+RamSize = DEFINED(RamSize) ? RamSize    :
           DEFINED(_RamSize) ? _RamSize : 0xFFFFFFFF;
 
 SECTIONS
@@ -64,15 +64,21 @@ SECTIONS
   .rel.plt        : { *(.rel.plt) }
   .rela.plt       : { *(.rela.plt) }
   .plt            : { *(.plt) }
+  PROVIDE (bsp_section_start_begin = .);
+  PROVIDE (bsp_section_start_end = .);
   .text           :
   {
-   *(.m_hdr)
+    PROVIDE (bsp_section_text_begin = .);
+    *(.m_hdr)
     *(.text .stub .text.* .gnu.linkonce.t.*)
     KEEP (*(.text.*personality*))
     /* .gnu.warning sections are handled specially by elf32.em.  */
     *(.gnu.warning)
-
+    PROVIDE (bsp_section_text_end = .);
   } =0x90909090
+
+  PROVIDE (bsp_section_fast_text_begin = .);
+  PROVIDE (bsp_section_fast_text_end = .);
 
   .rtemsroset : {
     /* for pre rtems-libbsd FreeBSD code */
@@ -96,8 +102,13 @@ SECTIONS
   PROVIDE (__etext = .);
   PROVIDE (_etext = .);
   PROVIDE (etext = .);
+  PROVIDE (bsp_section_rodata_begin = .);
+
   .rodata         : { *(.rodata .rodata.* .gnu.linkonce.r.*) }
   .rodata1        : { *(.rodata1) }
+
+  PROVIDE (bsp_section_rodata_end = .);
+
   .tdata : {
     _TLS_Data_begin = .;
     *(.tdata .tdata.* .gnu.linkonce.td.*)
@@ -181,16 +192,25 @@ SECTIONS
   .got            : { *(.got) }
   . = DATA_SEGMENT_RELRO_END (12, .);
   .got.plt        : { *(.got.plt) }
+
   .data           :
   {
+    PROVIDE (bsp_section_data_begin = .);
     *(.data .data.* .gnu.linkonce.d.*)
     KEEP (*(.gnu.linkonce.d.*personality*))
     SORT(CONSTRUCTORS)
   }
   .data1          : { *(.data1) }
+  PROVIDE (bsp_section_data_end = .);
+
   .rtemsrwset     : { KEEP (*(SORT(.rtemsrwset.*))) }
   _edata = .; PROVIDE (edata = .);
+
+  PROVIDE (bsp_section_fast_data_begin = .);
+  PROVIDE (bsp_section_fast_data_end = .);
+
   __bss_start = .;
+  PROVIDE (bsp_section_bss_begin = .);
   .bss            :
   {
    *(.dynbss)
@@ -205,6 +225,8 @@ SECTIONS
   }
   . = ALIGN(32 / 8);
   _end = .; PROVIDE (end = .);
+  PROVIDE (bsp_section_bss_end = .);
+
   .noinit (NOLOAD) : {
     *(SORT_BY_NAME (SORT_BY_ALIGNMENT (.noinit*)))
   }
