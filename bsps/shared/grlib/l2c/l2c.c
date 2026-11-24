@@ -40,10 +40,6 @@
 #include <grlib/l2c.h>
 #include <grlib/grlib_impl.h>
 
-#if RTEMS_INTERRUPT_LOCK_NEEDS_OBJECT
-extern rtems_interrupt_lock leon3_l2c_lock;
-#endif
-
 /*#define STATIC*/
 #define STATIC static
 
