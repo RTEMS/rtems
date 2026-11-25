@@ -70,9 +70,6 @@ extern "C" {
 /** @brief System clock frequency */
 extern unsigned int bsp_clock_speed;
 
-/** @brief Time base clicks per micro second */
-extern uint32_t bsp_clicks_per_usec;
-
 /** @brief Convert Decrementer ticks to microseconds */
 #define BSP_Convert_decrementer( _value ) \
   (((unsigned long long) (_value)) / ((unsigned long long)bsp_clicks_per_usec))
