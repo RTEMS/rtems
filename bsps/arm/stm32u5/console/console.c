@@ -114,7 +114,7 @@ static bool stm32u5_uart_set_attributes(
   if ( ( term->c_cflag & CREAD ) != 0 ) {
     ctx->uart.Init.Mode = UART_MODE_TX_RX;
   } else {
-    ctx->uart.Init.Mode = UART_MODE_RX;
+    ctx->uart.Init.Mode = UART_MODE_TX;
   }
 
   status = UART_SetConfig( &ctx->uart );
