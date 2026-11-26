@@ -420,23 +420,33 @@ void DMA17_DriverIRQHandler(void);
 void DMA18_DriverIRQHandler(void);
 void DMA19_DriverIRQHandler(void);
 void DMA1_04_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA1_04_DriverIRQHandler(void);
+#endif
 void DMA1_08_DriverIRQHandler(void);
 void DMA1_15_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA1_15_DriverIRQHandler(void);
+#endif
 void DMA1_19_DriverIRQHandler(void);
 void DMA1_210_DriverIRQHandler(void);
 void DMA1_26_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA1_26_DriverIRQHandler(void);
+#endif
 void DMA1_311_DriverIRQHandler(void);
 void DMA1_37_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA1_37_DriverIRQHandler(void);
+#endif
 void DMA1_412_DriverIRQHandler(void);
 void DMA1_513_DriverIRQHandler(void);
 void DMA1_614_DriverIRQHandler(void);
 void DMA1_715_DriverIRQHandler(void);
 void DMA1_DMA17_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA1_DMA17_DriverIRQHandler(void);
+#endif
 void DMA1_DriverIRQHandler(void);
 void DMA20_DriverIRQHandler(void);
 void DMA21_DriverIRQHandler(void);
@@ -449,7 +459,9 @@ void DMA27_DriverIRQHandler(void);
 void DMA28_DriverIRQHandler(void);
 void DMA29_DriverIRQHandler(void);
 void DMA2_DMA18_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA2_DMA18_DriverIRQHandler(void);
+#endif
 void DMA2_DriverIRQHandler(void);
 void DMA30_DriverIRQHandler(void);
 void DMA31_DriverIRQHandler(void);
@@ -457,22 +469,34 @@ void DMA3_DMA19_DriverIRQHandler(void);
 void DMA3_DMA19_DriverIRQHandler(void);
 void DMA3_DriverIRQHandler(void);
 void DMA4_DMA20_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA4_DMA20_DriverIRQHandler(void);
+#endif
 void DMA4_DriverIRQHandler(void);
 void DMA5_DMA21_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA5_DMA21_DriverIRQHandler(void);
+#endif
 void DMA5_DriverIRQHandler(void);
 void DMA6_DMA22_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA6_DMA22_DriverIRQHandler(void);
+#endif
 void DMA6_DriverIRQHandler(void);
 void DMA7_DMA23_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA7_DMA23_DriverIRQHandler(void);
+#endif
 void DMA7_DriverIRQHandler(void);
 void DMA8_DMA24_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA8_DMA24_DriverIRQHandler(void);
+#endif
 void DMA8_DriverIRQHandler(void);
 void DMA9_DMA25_DriverIRQHandler(void);
+#ifndef __rtems__
 void DMA9_DMA25_DriverIRQHandler(void);
+#endif
 void DMA9_DriverIRQHandler(void);
 void DMA_FLEXCAN0_INT_DriverIRQHandler(void);
 void DMA_FLEXCAN1_INT_DriverIRQHandler(void);
