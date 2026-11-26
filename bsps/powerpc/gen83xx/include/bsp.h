@@ -159,8 +159,6 @@ extern int BSP_tsec_attach(struct rtems_bsdnet_ifconfig *config,int attaching);
 
 extern unsigned int BSP_bus_frequency;
 
-extern uint32_t bsp_clicks_per_usec;
-
 /*
  *  Convert decrementer value to tenths of microseconds (used by shared timer
  *  driver).
