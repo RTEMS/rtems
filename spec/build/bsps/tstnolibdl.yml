@@ -17,6 +17,7 @@ actions:
         - dl11
         - dl12
         - dl13
+        - dl15
 build-type: option
 copyrights:
   - Copyright (C) 2020 embedded brains GmbH & Co. KG

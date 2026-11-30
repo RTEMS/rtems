@@ -1,0 +1,36 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+asflags: []
+build-type: script
+cflags: []
+copyrights:
+  - Copyright (C) 2026 On-Line Applications Research (OAR)
+cppflags: []
+do-build: |
+  path = "testsuites/libtests/dl15/"
+  objs = []
+  objs.append(self.asm(bld, bic, path + "caller.S"))
+  objs.append(self.asm(bld, bic, path + "provider.S"))
+  tar = path + "dl15.tar"
+  self.tar(bld, objs, [path], tar)
+  tar_c, tar_h = self.bin2c(bld, tar)
+  objs = []
+  objs.append(self.cc(bld, bic, tar_c))
+  objs.append(self.cc(bld, bic, path + "init.c", deps=[tar_h], cppflags=bld.env.TEST_DL15_CPPFLAGS))
+  self.link_cc(bld, bic, objs, "testsuites/libtests/dl15.exe")
+do-configure: null
+enabled-by:
+  - and:
+      - not: TEST_DL15_EXCLUDE
+      - BUILD_LIBDL
+      - riscv
+includes:
+  - testsuites/libtests/dl15
+ldflags: []
+links: []
+prepare-build: null
+prepare-configure: null
+stlib: []
+target: testsuites/libtests/dl15.exe
+type: build
+use-after: []
+use-before: []
