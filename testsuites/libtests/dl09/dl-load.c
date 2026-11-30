@@ -203,7 +203,14 @@ static size_t dl_alloc_size( void )
   if ( rtems_rtl_elf_relocate_tramp_max_size() == 0 ) {
     return 0;
   }
+#ifdef __riscv
+  /*
+   * A 1 MiB gap puts the next object beyond the reach of JAL.
+   */
+  return MBYTES( 1 );
+#else
   return MBYTES( 32 );
+#endif
 }
 
 int dl_load_test( void )

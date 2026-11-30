@@ -100,14 +100,21 @@ bool rtems_rtl_elf_rel_resolve_sym(Elf_Word type) {
 
 uint32_t rtems_rtl_obj_tramp_alignment(const rtems_rtl_obj* obj) {
   (void)obj;
-  return sizeof(uint32_t);
+  return sizeof(Elf_Addr);
 }
 
 size_t rtems_rtl_elf_relocate_tramp_max_size(void) {
+#if __riscv_xlen == 32
   /*
-   * Disable by returning 0.
+   * We have 2 instructions and each instruction is 32 bits.
    */
-  return 0;
+  return 8;
+#else
+  /*
+   * Three 32-bit instructions and a naturally aligned 64-bit target.
+   */
+  return 24;
+#endif
 }
 
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rel_tramp(
@@ -189,6 +196,189 @@ static uint64_t read64le(const void* loc) {
 }
 
 /*
+ * The call site sets the return address. Jump through a temporary register
+ * without linking a second time.
+ */
+static void riscv_write_tramp(uint8_t* tramp, Elf_Addr target, uint32_t reg) {
+#if __riscv_xlen == 32
+  /*
+   * lui reg, %hi(target)
+   * jalr zero, %lo(target)(reg)
+   */
+  uint32_t hi20 = (target + 0x800) & 0xfffff000;
+  uint32_t lo12 = (target & 0xfff) << 20;
+
+  write32le(tramp, hi20 | (reg << 7) | 0x37);
+  write32le(tramp + 4, lo12 | (reg << 15) | 0x67);
+#else
+  /*
+   * auipc reg, 0
+   * ld reg, 16(reg)
+   * jr reg
+   * .balign 8
+   * .dword target
+   */
+  write32le(tramp, (reg << 7) | 0x17);
+  write32le(tramp + 4, 0x01003003 | (reg << 15) | (reg << 7));
+  write32le(tramp + 8, (reg << 15) | 0x67);
+  write64le(tramp + 16, target);
+#endif
+}
+
+/*
+ * A JAL or C.JAL to ra is an ABI call and can use t1 (x6). Plain jumps
+ * and conditional branches can have live temporaries across the transfer.
+ * For a tail call, the AUIPC of the pair already clobbers its register.
+ * Return zero if the trampoline has no safe scratch register.
+ */
+static uint32_t riscv_tramp_reg(Elf_Word type, const uint8_t* where) {
+  switch (type) {
+  case R_TYPE(JAL):
+    /*
+     * Check for `jal ra, offset` (rd = x1, opcode = 0x6f).
+     */
+    if ((read32le(where) & 0xfff) == 0xef) {
+      return 6;
+    }
+    return 0;
+
+#if __riscv_xlen == 32
+  case R_TYPE(RVC_JUMP):
+    /*
+     * Check for `c.jal offset` (funct3 = 001, op = 01).
+     */
+    if ((read16le(where) & 0xe003) == 0x2001) {
+      return 6;
+    }
+    return 0;
+#else
+  case R_TYPE(CALL):
+  case R_TYPE(CALL_PLT): {
+    uint32_t auipc = read32le(where);
+    uint32_t jalr = read32le(where + 4);
+    uint32_t reg = (auipc >> 7) & 0x1f;
+    uint32_t base = (jalr >> 15) & 0x1f;
+    uint32_t link = (jalr >> 7) & 0x1f;
+
+    /*
+     * Expect `auipc reg, hi; jalr zero/ra, lo(reg)` with reg != x0.
+     */
+    if ((auipc & 0x7f) != 0x17 || (jalr & 0x707f) != 0x67) {
+      return 0;
+    }
+
+    if (reg == 0 || reg != base || link > 1) {
+      return 0;
+    }
+
+    /*
+     * When AUIPC and JALR both target ra, use t1 (x6) instead of
+     * clobbering the return address.
+     */
+    if (reg == link) {
+      return 6;
+    }
+
+    return reg;
+  }
+#endif
+
+  default:
+    return 0;
+  }
+}
+
+/*
+ * Validate alignment and offset range for control-transfer relocations.
+ * When an ABI call is out of range, allocate a trampoline slot and update
+ * *offset to point to the trampoline.
+ */
+static bool riscv_relocate_transfer(rtems_rtl_obj* obj,
+                                    const rtems_rtl_obj_sect* sect,
+                                    Elf_Word type, uint8_t* where,
+                                    Elf_Addr target, intptr_t* offset) {
+#if defined(__riscv_compressed) || defined(__riscv_zca)
+  const unsigned int alignment = 2;
+#else
+  const unsigned int alignment = 4;
+#endif
+  intptr_t min;
+  intptr_t max;
+  uint32_t reg;
+  uintptr_t brk;
+  uintptr_t slot;
+  size_t size;
+
+  switch (type) {
+  case R_TYPE(RVC_JUMP):
+    min = -2048;
+    max = 2047;
+    break;
+  case R_TYPE(JAL):
+    min = -0x100000;
+    max = 0xfffff;
+    break;
+  case R_TYPE(CALL):
+  case R_TYPE(CALL_PLT):
+    /*
+     * AUIPC sign-extends the rounded high 20 bits on RV64.
+     */
+#if __riscv_xlen == 64
+    min = INT32_MIN - INT64_C(0x800);
+    max = INT32_MAX - INT64_C(0x800);
+#else
+    min = INTPTR_MIN;
+    max = INTPTR_MAX;
+#endif
+    break;
+  default:
+    return true;
+  }
+
+  if (((uintptr_t)where & (alignment - 1)) != 0 ||
+      (target & (alignment - 1)) != 0) {
+    rtems_rtl_set_error(EINVAL, "%s: unaligned RISC-V relocation %" PRIu32,
+                        sect->name, type);
+    return false;
+  }
+
+  if (*offset >= min && *offset <= max) {
+    return true;
+  }
+
+  reg = riscv_tramp_reg(type, where);
+  if (reg == 0) {
+    rtems_rtl_set_error(ERANGE,
+                        "%s: RISC-V relocation %" PRIu32 " out of range",
+                        sect->name, type);
+    return false;
+  }
+
+  brk = (uintptr_t)obj->tramp_brk;
+  slot = RTEMS_ALIGN_UP(brk, (uintptr_t)rtems_rtl_obj_tramp_alignment(obj));
+  size = obj->tramp_slot_size;
+  if (!rtems_rtl_obj_has_tramp_space(obj, (slot - brk) + size)) {
+    rtems_rtl_set_error(ENOMEM,
+                        "%s: no trampoline space for relocation %" PRIu32,
+                        sect->name, type);
+    return false;
+  }
+
+  *offset = (intptr_t)(slot - (uintptr_t)where);
+  if (*offset < min || *offset > max) {
+    rtems_rtl_set_error(ERANGE,
+                        "%s: trampoline out of range for relocation %" PRIu32,
+                        sect->name, type);
+    return false;
+  }
+
+  riscv_write_tramp((uint8_t*)slot, target, reg);
+  obj->tramp_brk = (void*)(slot + size);
+
+  return true;
+}
+
+/*
  * A ULEB128 field is updated in place. The encoded length of the field does
  * not change, the linker pads the field when it is created.
  */
@@ -257,8 +447,8 @@ static rtems_rtl_riscv_hi20 riscv_hi20[RTEMS_RTL_RISCV_HI20_CACHE];
 static size_t riscv_hi20_next;
 static rtems_rtl_riscv_lo12 riscv_lo12[RTEMS_RTL_RISCV_LO12_FIXUPS];
 
-static void riscv_write_hi20(void* where, int64_t value) {
-  uint32_t hi20 = (uint32_t)(value + 0x800) & 0xFFFFF000;
+static void riscv_write_hi20(void* where, uint32_t value) {
+  uint32_t hi20 = (value + 0x800) & 0xFFFFF000;
 
   write32le(where, (read32le(where) & 0xFFF) | hi20);
 }
@@ -338,22 +528,19 @@ static bool riscv_lo12_defer(const rtems_rtl_obj_sect* sect, Elf_Addr hi20,
   return false;
 }
 
-static rtems_rtl_elf_rel_status
-rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
-                         const rtems_rtl_obj_sect* sect, const char* symname,
-                         const Elf_Byte syminfo, const Elf_Addr symvalue,
-                         const bool parsing) {
+rtems_rtl_elf_rel_status
+rtems_rtl_elf_relocate_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
+                            const rtems_rtl_obj_sect* sect, const char* symname,
+                            const Elf_Byte syminfo, const Elf_Addr symvalue) {
   (void)symname;
   (void)syminfo;
 
   uint8_t* where;
-  int64_t value;
-  int64_t pcrel;
+  uint64_t value;
+  intptr_t pcrel;
+  Elf_Word type;
 
-  if (parsing) {
-    return rtems_rtl_elf_rel_no_error;
-  }
-
+  type = ELF_R_TYPE(rela->r_info);
   where = (uint8_t*)sect->base + rela->r_offset;
 
   /*
@@ -361,10 +548,15 @@ rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
    * local symbol resolves to the offset from the thread pointer. The PC
    * relative value is S + A - P where P is the address being relocated.
    */
-  value = (int64_t)((uint64_t)symvalue + (uint64_t)rela->r_addend);
-  pcrel = value - (int64_t)(uintptr_t)where;
+  value = symvalue + (uint64_t)rela->r_addend;
+  pcrel = (intptr_t)((Elf_Addr)value - (uintptr_t)where);
 
-  switch (ELF_R_TYPE(rela->r_info)) {
+  if (!riscv_relocate_transfer(obj, sect, type, where, (Elf_Addr)value,
+                               &pcrel)) {
+    return rtems_rtl_elf_rel_failure;
+  }
+
+  switch (type) {
   case R_TYPE(NONE):
     break;
 
@@ -521,7 +713,7 @@ rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
    */
   case R_TYPE(PCREL_LO12_I):
   case R_TYPE(PCREL_LO12_S): {
-    const bool store = ELF_R_TYPE(rela->r_info) == R_TYPE(PCREL_LO12_S);
+    const bool store = type == R_TYPE(PCREL_LO12_S);
     const Elf_Addr hi20 = (Elf_Addr)(uintptr_t)value;
     int32_t hi20_value;
 
@@ -555,28 +747,43 @@ rtems_rtl_elf_reloc_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
 
   default:
     rtems_rtl_set_error(EINVAL,
-                        "%s: Unsupported relocation type %u "
-                        "in non-PLT relocations",
-                        sect->name, (uint32_t)ELF_R_TYPE(rela->r_info));
+                        "%s: Unsupported relocation type %" PRIu32
+                        " in non-PLT relocations",
+                        sect->name, type);
     return rtems_rtl_elf_rel_failure;
   }
 
   return rtems_rtl_elf_rel_no_error;
 }
 
-rtems_rtl_elf_rel_status
-rtems_rtl_elf_relocate_rela(rtems_rtl_obj* obj, const Elf_Rela* rela,
-                            const rtems_rtl_obj_sect* sect, const char* symname,
-                            const Elf_Byte syminfo, const Elf_Addr symvalue) {
-  return rtems_rtl_elf_reloc_rela(obj, rela, sect, symname, syminfo, symvalue,
-                                  false);
-}
-
 rtems_rtl_elf_rel_status rtems_rtl_elf_relocate_rela_tramp(
     rtems_rtl_obj* obj, const Elf_Rela* rela, const rtems_rtl_obj_sect* sect,
     const char* symname, const Elf_Byte syminfo, const Elf_Addr symvalue) {
-  return rtems_rtl_elf_reloc_rela(obj, rela, sect, symname, syminfo, symvalue,
-                                  true);
+  (void)obj;
+  (void)symname;
+  (void)syminfo;
+  (void)symvalue;
+
+  /*
+   * The text can move when the loader resizes it to include the slots.
+   * The instruction bytes are only available during final relocation.
+   */
+  switch (ELF_R_TYPE(rela->r_info)) {
+  case R_TYPE(JAL):
+#if __riscv_xlen == 32
+  case R_TYPE(RVC_JUMP):
+#else
+  case R_TYPE(CALL):
+  case R_TYPE(CALL_PLT):
+#endif
+    if (sect->base == NULL) {
+      return rtems_rtl_elf_rel_tramp_cache;
+    }
+    return rtems_rtl_elf_rel_tramp_add;
+
+  default:
+    return rtems_rtl_elf_rel_no_error;
+  }
 }
 
 rtems_rtl_elf_rel_status
