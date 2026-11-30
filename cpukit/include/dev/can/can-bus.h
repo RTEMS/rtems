@@ -76,7 +76,6 @@ struct rtems_can_bus {
  * @param chip Pointer to @ref rtems_can_chip structure.
  *
  * @return Zero on success, negative value on error.
- *
  */
 int rtems_can_bus_notify_chip_stop( struct rtems_can_chip *chip );
 
@@ -91,7 +90,6 @@ int rtems_can_bus_notify_chip_stop( struct rtems_can_chip *chip );
  *                  (i.e /dev/can0, /dev/my_can etc.).
  *
  * @return Zero on success, negative value on error.
- *
  */
 int rtems_can_bus_register( struct rtems_can_bus *bus, const char *bus_path );
 

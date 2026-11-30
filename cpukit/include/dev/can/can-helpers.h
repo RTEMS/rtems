@@ -111,8 +111,6 @@ static inline uint8_t rtems_canfd_len2dlc( uint8_t len )
  *
  * @param nr   Bit shift value.
  * @param addr Adress where the @ref nr bit should be set.
- *
- * @return None
  */
 static inline void rtems_can_set_bit( int nr, atomic_uint *addr )
 {
@@ -126,8 +124,6 @@ static inline void rtems_can_set_bit( int nr, atomic_uint *addr )
  *
  * @param nr   Bit shift value.
  * @param addr Adress where the @ref nr bit should be clear.
- *
- * @return None
  */
 static inline void rtems_can_clear_bit( int nr, atomic_uint *addr )
 {

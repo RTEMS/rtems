@@ -530,8 +530,6 @@ static int ctucanfd_set_secondary_sample_point( struct rtems_can_chip *chip )
  *
  * @param  internal Pointer to internal CTU CAN FD structure
  * @param  ctrlmode Mode set bitfield
- *
- * @return None
  */
 static void ctucanfd_set_mode(
   struct ctucanfd_internal *internal,
@@ -716,8 +714,6 @@ static bool ctucanfd_insert_frame(
  * @param  internal Pointer to internal CTU CAN FD structure
  * @param  cmd  Command to give.
  * @param  buf  TX buffer index (0-based)
- *
- * @return None
  */
 static void ctucanfd_give_txtb_cmd(
   struct ctucanfd_internal  *internal,
@@ -884,8 +880,6 @@ static enum can_state ctucanfd_read_fault_state(
  *
  * @param  chip Pointer to CAN chip structure
  * @param  isr  Interrupt status register value
- *
- * @return None
  */
 static void ctucanfd_err_interrupt( struct rtems_can_chip *chip, uint32_t isr )
 {
@@ -996,7 +990,6 @@ static void ctucanfd_err_interrupt( struct rtems_can_chip *chip, uint32_t isr )
  * @param  txtb_id ID to be moved
  * @param  prio    Message buffer priority
  *
- * @return None
  */
 static void ctucanfd_txb_add(
   struct ctucanfd_internal *internal,
@@ -1020,8 +1013,6 @@ static void ctucanfd_txb_add(
  *
  * @param  internal    Pointer to CTU CAN FD structure
  * @param  txtb_id ID to be removed
- *
- * @return None
  */
 static void ctucanfd_txb_free(
   struct ctucanfd_internal *internal,
@@ -1048,8 +1039,6 @@ static void ctucanfd_txb_free(
  * @param  txtb_id        ID of the buffer
  * @param  txb_order_idx  Index of the buffer in transmission order
  * @param  txtb_st        Status of the buffer
- *
- * @return None
  */
 static void ctucanfd_handle_txtb_done(
   struct rtems_can_chip *chip,
@@ -1150,8 +1139,6 @@ static void ctucanfd_handle_txtb_done(
  * rescheduling messages in case of abort/error.
  *
  * @param  chip Pointer to CAN chip structure
- *
- * @return None
  */
 static void ctucanfd_tx_interrupt( struct rtems_can_chip *chip )
 {
@@ -1202,8 +1189,6 @@ static void ctucanfd_tx_interrupt( struct rtems_can_chip *chip )
  * @brief  This function handles CAN interrupts.
  *
  * @param  arg Argument passed through the interrupt routine.
- *
- * @return None
  */
 static void ctucanfd_interrupt( void *arg )
 {
@@ -1227,8 +1212,6 @@ static void ctucanfd_interrupt( void *arg )
  *
  * @param  rtems_can_chip      Pointer to chip structure.
  * @param  abort_recheck This indicates TX part of the worker requested abort.
- *
- * @return None
  */
 static inline void ctucanfd_process_interrupts(
   struct rtems_can_chip *chip,
@@ -1296,8 +1279,6 @@ static inline void ctucanfd_process_interrupts(
  * and process new messages to be transfer.
  *
  * @param  arg  RTEMS task argument, this is the pointer to CAN chip structure.
- *
- * @return None
  */
 static rtems_task ctucanfd_worker( rtems_task_argument arg )
 {
@@ -1722,8 +1703,6 @@ start_chip_unlock:
  * @brief  This function registers the chip operations.
  *
  * @param  chip_ops  Pointer to rtems_can_chip_ops structure.
- *
- * @return None
  */
 static void ctucanfd_register( struct rtems_can_chip_ops *chip_ops )
 {

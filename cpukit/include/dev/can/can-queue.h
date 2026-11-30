@@ -278,7 +278,7 @@ struct rtems_can_queue_edge {
   atomic_uint                        edge_used;
   /**
    * @brief This member holds the the assigned queue priority from the
-   * range 0 to @ref RTEMS_CAN_QUEUE_PRIO_NR - 1
+   * range 0 to RTEMS_CAN_QUEUE_PRIO_NR - 1
    */
   int                                edge_prio;
   /**
@@ -392,8 +392,8 @@ struct rtems_can_queue_ends {
 /**
  * @brief This function finds one outgoing edge and allocates slot from it.
  *
- * Function looks for the first non-blocked outgoing edge in @qends structure
- * and tries to allocate slot from it.
+ * Function looks for the first non-blocked outgoing edge in @a qends
+ * structure and tries to allocate slot from it.
  *
  * @param qends  Ends structure belonging to calling communication object.
  * @param qedgep Place to store pointer to found edge.
@@ -402,7 +402,6 @@ struct rtems_can_queue_ends {
  *
  * @return If there is no usable edge or there is no free slot in edge
  * negative value is returned.
- *
  */
 int rtems_can_queue_get_inslot(
   struct rtems_can_queue_ends  *qends,
@@ -425,12 +424,11 @@ int rtems_can_queue_get_inslot(
  * @param qedgep           Place to store pointer to found edge.
  * @param slotp            Place to store pointer to  allocated slot.
  * @param cmd              Command type for slot.
- * @param can_frame_header Pointer to CAN frame header.
+ * @param header           Pointer to CAN frame header.
  * @param prio             Optional priority of message,
  *
  * @return If there is no usable edge or there is no free slot in edge
  * negative value is returned.
- *
  */
 int rtems_can_queue_get_inslot_for_prio(
   struct rtems_can_queue_ends   *qends,
@@ -445,14 +443,13 @@ int rtems_can_queue_get_inslot_for_prio(
  * @brief This function tests whether there is a free space in any outgoing
  * edge.
  *
- * Function looks for the first non-blocked outgoing edge in @qends structure
- * with free space for slot.
+ * Function looks for the first non-blocked outgoing edge in @a qends
+ * structure with free space for slot.
  *
  * @param qends  Ends structure belonging to calling communication object.
  *
  * @return 0 if there is usable edge with free space available, -1
  * otherwise.
- *
  */
 int rtems_can_queue_test_inslot( struct rtems_can_queue_ends *qends );
 
@@ -469,7 +466,6 @@ int rtems_can_queue_test_inslot( struct rtems_can_queue_ends *qends );
  *
  * @return Positive value informs, that activation of output end
  * has been necessary
- *
  */
 int rtems_can_queue_put_inslot(
   struct rtems_can_queue_ends *qends,
@@ -489,7 +485,6 @@ int rtems_can_queue_put_inslot(
  * @param slot   Pointer to the preprared slot.
  *
  * @return Positive value informs, that queue full state has been negated.
- *
  */
 int rtems_can_queue_abort_inslot(
   struct rtems_can_queue_ends *qends,
@@ -509,7 +504,6 @@ int rtems_can_queue_abort_inslot(
  * @param flags2add  Optional additional CAN Frame flags.
  *
  * @return Returns number of edges message has been send to.
- *
  */
 int rtems_can_queue_filter_frame_to_edges(
   struct rtems_can_queue_ends *qends,
@@ -531,7 +525,6 @@ int rtems_can_queue_filter_frame_to_edges(
  * @return Negative value informs, that there is no ready output
  * slot for given ends. Positive value is equal to the command
  * slot has been allocated by the input side.
- *
  */
 int rtems_can_queue_test_outslot(
   struct rtems_can_queue_ends  *qends,
@@ -554,7 +547,6 @@ int rtems_can_queue_test_outslot(
  * @return Negative value informs, that there is no ready output
  * slot for given ends and minimum priority. Positive value informs about
  * the available slot priority.
- *
  */
 int rtems_can_queue_pending_outslot_prio(
   struct rtems_can_queue_ends *qends,
@@ -573,7 +565,6 @@ int rtems_can_queue_pending_outslot_prio(
  *
  * @return Informs if input side has been notified
  * to know about change of edge state
- *
  */
 int rtems_can_queue_free_outslot(
   struct rtems_can_queue_ends *qends,
@@ -592,7 +583,6 @@ int rtems_can_queue_free_outslot(
  * @param slot   Pointer to the processed slot.
  *
  * @return Function cannot fail.
- *
  */
 int rtems_can_queue_push_back_outslot(
   struct rtems_can_queue_ends *qends,
@@ -611,7 +601,6 @@ int rtems_can_queue_push_back_outslot(
  *
  * @return The nonzero value indicates, that queue has not been
  * empty before the function call
- *
  */
 int rtems_can_queue_flush( struct rtems_can_queue_edge *qedge );
 
@@ -622,7 +611,6 @@ int rtems_can_queue_flush( struct rtems_can_queue_edge *qedge );
  *
  * @return Negative value means, that edge is used by somebody
  * other and cannot be disconnected. Operation has to be delayed.
- *
  */
 int rtems_can_queue_disconnect_edge( struct rtems_can_queue_edge *qedge );
 
@@ -636,7 +624,6 @@ int rtems_can_queue_disconnect_edge( struct rtems_can_queue_edge *qedge );
  * connected to.
  *
  * @return Negative value informs about failed operation.
- *
  */
 int rtems_can_queue_connect_edge(
   struct rtems_can_queue_edge *qedge,
@@ -651,7 +638,6 @@ int rtems_can_queue_connect_edge(
  * @param qends  Pointer to the end.
  *
  * @return This fucntion cannot fail.
- *
  */
 int rtems_can_queue_ends_init( struct rtems_can_queue_ends *qends );
 
@@ -660,9 +646,6 @@ int rtems_can_queue_ends_init( struct rtems_can_queue_ends *qends );
  * specified ends
  *
  * @param qends Pointer to ends structure.
- *
- * @return None.
- *
  */
 void rtems_can_queue_block_inlist( struct rtems_can_queue_ends *qends );
 
@@ -671,9 +654,6 @@ void rtems_can_queue_block_inlist( struct rtems_can_queue_ends *qends );
  * specified ends
  *
  * @param qends Pointer to ends structure.
- *
- * @return None.
- *
  */
 void rtems_can_queue_block_outlist( struct rtems_can_queue_ends *qends );
 
@@ -686,7 +666,6 @@ void rtems_can_queue_block_outlist( struct rtems_can_queue_ends *qends );
  *
  * @return Non-zero value means, that not all edges could be immediately
  * disconnected and that ends structure memory release has to be delayed.
- *
  */
 int rtems_can_queue_ends_kill_inlist(
   struct rtems_can_queue_ends *qends,
@@ -700,7 +679,6 @@ int rtems_can_queue_ends_kill_inlist(
  *
  * @return Non-zero value means, that not all edges could be immediately
  * disconnected and that ends structure memory release has to be delayed.
- *
  */
 int rtems_can_queue_ends_kill_outlist( struct rtems_can_queue_ends *qends );
 
@@ -709,7 +687,7 @@ int rtems_can_queue_ends_kill_outlist( struct rtems_can_queue_ends *qends );
  *
  * @param qends: pointer to ends structure
  *
- * Return Value: Negative value informs about unsuccessful result
+ * @return Negative value informs about unsuccessful result
  */
 int rtems_can_queue_ends_flush_inlist( struct rtems_can_queue_ends *qends );
 
@@ -719,7 +697,6 @@ int rtems_can_queue_ends_flush_inlist( struct rtems_can_queue_ends *qends );
  * @param qends Pointer to ends structure.
  *
  * @return Negative value informs about unsuccessful result.
- *
  */
 int rtems_can_queue_ends_flush_outlist( struct rtems_can_queue_ends *qends );
 
@@ -727,19 +704,13 @@ int rtems_can_queue_ends_flush_outlist( struct rtems_can_queue_ends *qends );
  * @brief This function decrements the edge user counter
  *
  * @param qedge Pointer to the edge to be disconnected.
- *
- * @return None
- *
  */
-void rtems_can_queue_do_edge_decref( struct rtems_can_queue_edge *edge );
+void rtems_can_queue_do_edge_decref( struct rtems_can_queue_edge *qedge );
 
 /**
  * @brief This function disconnects the edge
  *
  * @param qedge Pointer to the edge to be disconnected.
- *
- * @return None
- *
  */
 void rtems_can_queue_edge_do_dead( struct rtems_can_queue_edge *qedge );
 
@@ -752,7 +723,6 @@ void rtems_can_queue_edge_do_dead( struct rtems_can_queue_edge *qedge );
  *
  * @return The negative value indicates, that there is no memory
  * to allocate space for the requested number of the slots.
- *
  */
 int rtems_can_queue_fifo_init_kern(
   struct rtems_can_queue_fifo *fifo,
@@ -766,7 +736,6 @@ int rtems_can_queue_fifo_init_kern(
  * @param fifo     Pointer to the FIFO structure.
  *
  * @return This function should not fail.
- *
  */
 int rtems_can_queue_fifo_done_kern( struct rtems_can_queue_fifo *fifo );
 
@@ -778,10 +747,9 @@ int rtems_can_queue_fifo_done_kern( struct rtems_can_queue_fifo *fifo );
  * @param max_data_length Maximul data length of one CAN frame.
  *
  * @return Pointer to rtems_can_queue_edge structure on success, NULL on error.
- *
  */
 struct rtems_can_queue_edge *rtems_can_queue_new_edge_kern(
-  int allocated_slot_countm,
+  int allocated_slot_count,
   int max_data_length
 );
 
@@ -793,7 +761,6 @@ struct rtems_can_queue_edge *rtems_can_queue_new_edge_kern(
  *                  rtems_can_queue_sync_wait_kern how long to wait.
  *
  * @return 0 on success, -ETIME in case of timeout.
- *
  */
 int rtems_can_queue_ends_sync_all_kern(
   struct rtems_can_queue_ends *qends,
@@ -811,7 +778,6 @@ int rtems_can_queue_ends_sync_all_kern(
  *
  * @return Positive value indicates, that edge empty state has been reached.
  * Negative or zero value informs the semaphore timeouted.
- *
  */
 int rtems_can_queue_sync_wait_kern(
   struct rtems_can_queue_ends *qends,
@@ -828,7 +794,6 @@ int rtems_can_queue_sync_wait_kern(
  *    processing of all remaining messages.
  *
  * @return Function should be designed such way to not fail.
- *
  */
 int rtems_can_queue_ends_dispose_kern(
   struct rtems_can_queue_ends *qends,
@@ -839,7 +804,6 @@ int rtems_can_queue_ends_dispose_kern(
  * @brief This function provides initialization of kernel queue side.
  *
  * @return Zero on success.
- *
  */
 int rtems_can_queue_kern_initialize( void );
 

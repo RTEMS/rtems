@@ -43,7 +43,7 @@
 #define _DEV_CAN_CAN_FRAME_H
 
 /**
- * @defgroup CANFrame
+ * @defgroup CANFrame CAN Frame Definitions
  *
  * @ingroup CANFDStack
  *
@@ -72,7 +72,7 @@
 #define CAN_FRAME_MAX_DLEN ( CAN_FRAME_FD_DLEN )
 
 /**
- * @defgroup CANFrameFlags
+ * @defgroup CANFrameFlags CAN Frame Flags
  *
  * @ingroup CANFrame
  *
@@ -132,7 +132,7 @@
 /** @} */
 
 /**
- * @defgroup CANFrameErrors
+ * @defgroup CANFrameErrors CAN Frame Errors
  *
  * @ingroup CANFrame
  *

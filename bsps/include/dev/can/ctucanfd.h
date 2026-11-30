@@ -64,7 +64,7 @@ struct rtems_can_chip;
  *
  * @param  addr            CTU CAN FD code base address.
  * @param  irq             Interrupt number
- * @param  worker_priotiry The priority of TX/RX worker thread
+ * @param  worker_priority The priority of TX/RX worker thread
  * @param  ntxbufs         Number of TX hardware buffers to be used.
  * The function automatically limits the maximum HW buffers based on the
  * used core. You can use @ref RTEMS_CTUCANFD_NTXBUFS_MAX to setup maximum

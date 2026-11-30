@@ -69,7 +69,7 @@
 #define CAN_IOC_MAGIC 'd'
 
 /**
- * @defgroup CANChip
+ * @defgroup CANChip CAN Chip Definitions
  *
  * @ingroup CANFDStack
  *
@@ -255,7 +255,7 @@
 /** @} */
 
 /**
- * @defgroup CANIoctl
+ * @defgroup CANIoctl CAN IOCTL Calls
  *
  * @ingroup CANFDStack
  *
@@ -371,8 +371,8 @@ struct rtems_can_queue_param {
   uint8_t                 direction;
   /**
    * @brief This member specifies queue's priority. Maximum priority value
-   *  is available from @ref RTEMS_CAN_QUEUE_PRIO_NR define. Higher number
-   *  means higher priority.
+   *  is available from RTEMS_CAN_QUEUE_PRIO_NR configuration option. Higher
+   *  number means higher priority.
    */
   uint8_t                 priority;
   /**
@@ -383,7 +383,7 @@ struct rtems_can_queue_param {
   uint8_t                 dlen_max;
   /**
    * @brief This member specifies queue's buffer size. Passing 0 applies
-   *  default @ref RTEMS_CAN_FIFO_SIZE value.
+   *  default RTEMS_CAN_FIFO_SIZE configuration option value.
    */
   uint8_t                 buffer_size;
   /**

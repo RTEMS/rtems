@@ -324,8 +324,6 @@ static int sja1000_read_frame(
  * @brief  This function handles CAN interrupts.
  *
  * @param  arg Argument passed throught interrupt routine.
- *
- * @return None
  */
 static void sja1000_interrupt( void *arg )
 {
@@ -486,8 +484,6 @@ static enum can_state sja1000_read_fault_state(
  *
  * @param  chip Pointer to CAN chip structure
  * @param  isr  Interrupt status register value
- *
- * @return None
  */
 static void sja1000_err_interrupt( struct rtems_can_chip *chip, uint32_t isr )
 {
@@ -605,8 +601,6 @@ static void sja1000_err_interrupt( struct rtems_can_chip *chip, uint32_t isr )
  * interrupts to be read.
  *
  * @param  rtems_can_chip      Pointer to chip structure.
- *
- * @return None
  */
 static inline void sja1000_process_interrupts(
   struct rtems_can_chip *chip
@@ -728,8 +722,6 @@ static inline void sja1000_process_interrupts(
  * and process new messages to be transfer.
  *
  * @param  arg  RTEMS task argument, this is the pointer to CAN chip structure.
- *
- * @return None
  */
 static rtems_task sja1000_worker( rtems_task_argument arg )
 {
@@ -1087,8 +1079,6 @@ static int sja1000_stop_chip(
  *
  * @param  internal Pointer to internal SJA1000 structure
  * @param  ctrlmode Mode set bitfield
- *
- * @return None
  */
 static void sja1000_set_mode(
   struct sja1000_internal *internal,
@@ -1210,8 +1200,6 @@ static int sja1000_start_chip( struct rtems_can_chip *chip )
  * @brief  This function registers the chip operations.
  *
  * @param  chip_ops  Pointer to rtems_can_chip_ops structure.
- *
- * @return None
  */
 static void sja1000_register( struct rtems_can_chip_ops *chip_ops )
 {

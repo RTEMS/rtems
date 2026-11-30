@@ -353,7 +353,6 @@ struct rtems_can_user {
  * @param chip   Pointer to \ref rtems_can_chip structure
  *
  * @return Zero on success, negative value on error.
- *
  */
 int rtems_can_chip_start( struct rtems_can_chip *chip );
 
@@ -372,7 +371,6 @@ int rtems_can_chip_start( struct rtems_can_chip *chip );
  *              controller.
  *
  * @return Zero on success (and filled bt argument), negative value on error.
- *
  */
 int rtems_can_bitrate2bittiming(
   struct rtems_can_chip                  *chip,
@@ -384,7 +382,6 @@ int rtems_can_bitrate2bittiming(
  * @brief This function fills timestamping with current monotonic time
  *
  * @return 64-bit timestamp value.
- *
  */
 uint64_t rtems_can_fill_timestamp( void );
 
@@ -394,7 +391,6 @@ uint64_t rtems_can_fill_timestamp( void );
  * @param qends_user Pointer to @ref rtems_can_queue_ends_user_t structure.
  *
  * @return Zero on success; -1 otherwise.
- *
  */
 int rtems_can_queue_ends_init_user(
   struct rtems_can_queue_ends_user_t *qends
@@ -409,7 +405,6 @@ int rtems_can_queue_ends_init_user(
  * @param name Name of the controller's worker semaphore
  *
  * @return Zero on success, negative value on error.
- *
  */
 int rtems_can_queue_ends_init_chip(
   struct rtems_can_chip *chip,

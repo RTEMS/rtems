@@ -83,7 +83,7 @@ struct rtems_can_chip;
  * @param  hw_options      SJA1000 controller hardware options for register
  * mapping.
  * @param  irq             Interrupt number.
- * @param  worker_priotiry The priority of TX/RX worker thread.
+ * @param  worker_priority The priority of TX/RX worker thread.
  * @param  irq_option      RTEMS_INTERRUPT_SHARED or RTEMS_INTERRUPT_UNIQUE.
  * @param  can_clk_rate    CAN clock rate.
  *

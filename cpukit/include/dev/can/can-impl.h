@@ -62,7 +62,6 @@
  *
  * @return  True if FIFO has the flag.
  * @return  False otherwise.
- *
  */
 static inline int rtems_can_queue_fifo_test_flag(
   struct rtems_can_queue_fifo *fifo,
@@ -77,9 +76,6 @@ static inline int rtems_can_queue_fifo_test_flag(
  *
  * @param   fifo  Pointer to CAN FIFO Queue.
  * @param   flag  Flag to be set.
- *
- * @return  None.
- *
  */
 static inline void rtems_can_queue_fifo_set_flag(
   struct rtems_can_queue_fifo *fifo,
@@ -94,9 +90,6 @@ static inline void rtems_can_queue_fifo_set_flag(
  *
  * @param   fifo  Pointer to CAN FIFO Queue.
  * @param   flag  Flag to be set.
- *
- * @return  None.
- *
  */
 static inline void rtems_can_queue_fifo_clear_flag(
   struct rtems_can_queue_fifo *fifo,
@@ -114,7 +107,6 @@ static inline void rtems_can_queue_fifo_clear_flag(
  *
  * @return  True if FIFO has the flag.
  * @return  False otherwise.
- *
  */
 static inline int rtems_can_queue_fifo_test_and_set_flag(
   struct rtems_can_queue_fifo *fifo,
@@ -132,7 +124,6 @@ static inline int rtems_can_queue_fifo_test_and_set_flag(
  *
  * @return  True if FIFO has the flag.
  * @return  False otherwise.
- *
  */
 static inline int rtems_can_queue_fifo_test_and_clear_fl(
   struct rtems_can_queue_fifo *fifo,
@@ -150,7 +141,6 @@ static inline int rtems_can_queue_fifo_test_and_clear_fl(
  *
  * @return  True if FIFO has slot which .
  * @return  False otherwise.
- *
  */
 static inline int rtems_can_queue_fifo_out_is_ready_unprotected(
   struct rtems_can_queue_fifo *fifo
@@ -171,7 +161,6 @@ static inline int rtems_can_queue_fifo_out_is_ready_unprotected(
  * @param   flags  CAN frame flags.
  *
  * @return  True if match, false otherwise.
- *
  */
 static inline bool rtems_can_queue_filter_match(
   struct rtems_can_filter *filter,
@@ -235,7 +224,6 @@ static inline int rtems_can_queue_fifo_get_inslot(
  * @return  The nonzero return value indicates, that the queue was empty
  *  before call to the function. The caller should wake-up output side
  *  of the queue.
- *
  */
 static inline int rtems_can_queue_fifo_put_inslot(
   struct rtems_can_queue_fifo *fifo,
@@ -283,7 +271,6 @@ static inline int rtems_can_queue_fifo_put_inslot(
  *  @ref rtems_can_queue_fifo_get_inslot .
  *
  * @return  The nonzero value indicates that fifo was full.
- *
  */
 static inline int rtems_can_queue_fifo_abort_inslot(
   struct rtems_can_queue_fifo *fifo,
@@ -317,7 +304,6 @@ static inline int rtems_can_queue_fifo_abort_inslot(
  *  The successfully acquired FIFO output slot has to be released by
  *  the call @ref rtems_can_queue_fifo_free_outslot or
  *  @ref rtems_can_queue_fifo_again_outslot
- *
  */
 static inline int rtems_can_queue_fifo_test_outslot(
   struct rtems_can_queue_fifo  *fifo,
@@ -359,7 +345,6 @@ static inline int rtems_can_queue_fifo_test_outslot(
  *  The mask %RTEMS_CAN_FIFOF_FULL indicates, that the FIFO was full before
  *  the function call. The mask %RTEMS_CAN_FIFOF_EMPTY informs, that last
  *  ready slot has been processed.
- *
  */
 static inline int rtems_can_queue_fifo_free_outslot(
   struct rtems_can_queue_fifo *fifo,
@@ -400,7 +385,6 @@ static inline int rtems_can_queue_fifo_free_outslot(
  *
  * @return  This function returns %RTEMS_CAN_FIFOF_INACTIV if there
  *         has not been ready slot before the call.
- *
  */
 static inline int rtems_can_queue_fifo_again_outslot(
   struct rtems_can_queue_fifo *fifo,
@@ -429,7 +413,6 @@ static inline int rtems_can_queue_fifo_again_outslot(
  * @param   max_data_length Maximum CAN frame data length.
  *
  * @return  Returns size of one FIFO slot
- *
  */
 static inline int rtems_can_queue_fifo_slot_size( int max_data_length )
 {
@@ -445,9 +428,6 @@ static inline int rtems_can_queue_fifo_slot_size( int max_data_length )
  *
  * @param   qedge Pointer to the edge structure.
  * @param   what  Notification type.
- *
- * @return None
- *
  */
 static inline void rtems_can_queue_notify_input_ends(
   struct rtems_can_queue_edge *qedge,
@@ -467,9 +447,6 @@ static inline void rtems_can_queue_notify_input_ends(
  *
  * @param   qedge Pointer to the edge structure.
  * @param   what  Notification type.
- *
- * @return None
- *
  */
 static inline void rtems_can_queue_notify_output_ends(
   struct rtems_can_queue_edge *qedge,
@@ -488,9 +465,6 @@ static inline void rtems_can_queue_notify_output_ends(
  *
  * @param   qedge Pointer to the edge structure.
  * @param   what  Notification type.
- *
- * @return None
- *
  */
 static inline void rtems_can_queue_notify_both_ends(
   struct rtems_can_queue_edge *qedge,
@@ -510,9 +484,6 @@ static inline void rtems_can_queue_notify_both_ends(
  *
  * @param   qedge  Pointer to the edge structure.
  * @param   input_ends Input side of the edge
- *
- * @return None
- *
  */
 static inline void rtems_can_queue_activate_edge(
   struct rtems_can_queue_ends *input_ends,
@@ -563,9 +534,6 @@ static inline void rtems_can_queue_edge_to_idle_unprotected(
  * @brief  This function increments edge reference count
  *
  * @param  edge  Pointer to the edge structure
- *
- * @return None
- *
  */
 static inline void rtems_can_queue_edge_incref(
   struct rtems_can_queue_edge *edge
@@ -623,9 +591,6 @@ static inline void rtems_can_queue_do_edge_decref_body(
  * is called.
  *
  * @param   edge  Pointer to the edge structure
- *
- * @return None
- *
  */
 static inline void rtems_can_queue_edge_decref(
   struct rtems_can_queue_edge *edge

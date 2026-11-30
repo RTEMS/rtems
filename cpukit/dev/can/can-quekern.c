@@ -157,9 +157,6 @@ void rtems_can_queue_edge_do_dead( struct rtems_can_queue_edge *qedge )
  * @param qends Pointer to the callback side ends structure.
  * @param qedge Edge which invoked notification.
  * @param what  Notification type.
- *
- * @return None
- *
  */
 static void can_queue_notify_user(
   struct rtems_can_queue_ends *qends,
