@@ -310,9 +310,17 @@ static bool riscv_relocate_transfer(rtems_rtl_obj* obj,
   size_t size;
 
   switch (type) {
+  case R_TYPE(RVC_BRANCH):
+    min = -256;
+    max = 255;
+    break;
   case R_TYPE(RVC_JUMP):
     min = -2048;
     max = 2047;
+    break;
+  case R_TYPE(BRANCH):
+    min = -4096;
+    max = 4095;
     break;
   case R_TYPE(JAL):
     min = -0x100000;
