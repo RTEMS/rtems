@@ -326,7 +326,7 @@ static bool parse_madt(void)
 static uint32_t lapic_timer_calc_ticks_per_sec(void)
 {
   /* Configure LAPIC timer in one-shot mode to prepare for calibration */
-  bsp_lapic_base[LAPIC_REGISTER_LVT_TIMER] = BSP_VECTOR_APIC_TIMER;
+  bsp_lapic_base[LAPIC_REGISTER_LVT_TIMER] = AMD64_IDT_VECTOR_APIC_TIMER;
   bsp_lapic_base[LAPIC_REGISTER_TIMER_DIV] = LAPIC_TIMER_SELECT_DIVIDER;
 
   uint8_t chan2_value;
@@ -501,7 +501,8 @@ uint32_t lapic_timer_calc_ticks(uint64_t desired_freq_hz)
 
 void lapic_timer_enable(uint32_t reload_value)
 {
-  bsp_lapic_base[LAPIC_REGISTER_LVT_TIMER] = BSP_VECTOR_APIC_TIMER | LAPIC_SELECT_TMR_PERIODIC;
+  bsp_lapic_base[LAPIC_REGISTER_LVT_TIMER] =
+    AMD64_IDT_VECTOR_APIC_TIMER | LAPIC_SELECT_TMR_PERIODIC;
   bsp_lapic_base[LAPIC_REGISTER_TIMER_DIV] = LAPIC_TIMER_SELECT_DIVIDER;
   bsp_lapic_base[LAPIC_REGISTER_TIMER_INITCNT] = reload_value;
 }

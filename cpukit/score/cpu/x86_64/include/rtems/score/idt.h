@@ -62,12 +62,6 @@ extern "C" {
  * APIC.
  */
 #define BSP_VECTOR_APIC_FIRST  32
-/* Target vector number for the APIC timer */
-#define BSP_VECTOR_APIC_TIMER  32
-/* Target vector number for the APIC timer */
-#define BSP_VECTOR_IPI         33
-/* Target vector number for interrupts raised by software */
-#define BSP_VECTOR_SOFTWARE    34
 
 typedef struct _interrupt_descriptor {
   uint16_t offset_0;              // bits 0-15
@@ -106,10 +100,10 @@ void amd64_install_raw_interrupt(
 );
 
 /*
- * Called by _ISR_Handler to dispatch "RTEMS interrupts", i.e. call the
- * registered RTEMS ISR.
+ * Called by _ISR_Handler with the IDT vector to dispatch "RTEMS interrupts",
+ * i.e. call the registered RTEMS ISR.
  */
-void amd64_dispatch_isr(rtems_vector_number vector);
+void amd64_dispatch_isr(rtems_vector_number idt_vector);
 
 /*
  * Called by the exception prologues with the frame they built on the stack of

@@ -38,6 +38,7 @@
 #include <apic.h>
 #include <assert.h>
 #include <bsp.h>
+#include <bsp/irq.h>
 #include <smp.h>
 #include <libcpu/page.h>
 #include <rtems/score/idt.h>
@@ -133,7 +134,7 @@ void _CPU_SMP_Finalize_initialization(uint32_t cpu_count)
 
 void _CPU_SMP_Send_interrupt(uint32_t target_processor_index)
 {
-  lapic_send_ipi(target_processor_index, BSP_VECTOR_IPI);
+  lapic_send_ipi(target_processor_index, AMD64_IDT_VECTOR_IPI);
 }
 
 void smp_init_ap(void)

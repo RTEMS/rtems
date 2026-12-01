@@ -64,6 +64,29 @@ extern "C" {
 
 #define LAPIC_SELECT_TMR_PERIODIC    0x20000
 
+/*
+ * The legacy PIC delivers its interrupt requests to the IDT vectors from
+ * AMD64_IDT_VECTOR_PIC_FIRST up to AMD64_IDT_VECTOR_DEVICE_FIRST - 1.  It
+ * stays masked, so only its spurious interrupt requests arrive there.
+ */
+#define AMD64_IDT_VECTOR_PIC_FIRST    0x20
+
+/*
+ * The global system interrupts get the IDT vectors from
+ * AMD64_IDT_VECTOR_DEVICE_FIRST up to AMD64_IDT_VECTOR_DEVICE_LAST.
+ */
+#define AMD64_IDT_VECTOR_DEVICE_FIRST 0x30
+#define AMD64_IDT_VECTOR_DEVICE_LAST  0xdf
+
+/*
+ * The Local APIC prioritizes the IDT vectors by their upper four bits.  The
+ * timer is above the devices, and the interprocessor interrupt is above the
+ * timer.
+ */
+#define AMD64_IDT_VECTOR_APIC_TIMER   0xe0
+#define AMD64_IDT_VECTOR_SOFTWARE     0xe1
+#define AMD64_IDT_VECTOR_IPI          0xf0
+
 extern volatile uint32_t *bsp_lapic_base;
 extern uint8_t bsp_lapic_to_cpu_map[xAPIC_MAX_APIC_ID + 1];
 

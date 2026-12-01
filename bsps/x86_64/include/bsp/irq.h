@@ -40,13 +40,36 @@
 #include <rtems/irq-extension.h>
 
 #define BSP_IRQ_VECTOR_BASE       32
-#define BSP_IRQ_VECTOR_NUMBER     35
-#define BSP_INTERRUPT_VECTOR_COUNT BSP_IRQ_VECTOR_NUMBER
 
 /*
- * Only the vectors delivered by the Local APIC are vectors of the interrupt
- * manager.  The vectors below are the exception vectors of the processor.
+ * The interrupt vectors 0 up to AMD64_INTERRUPT_GSI_COUNT - 1 are the global
+ * system interrupts of the I/O APICs.  The block of the message signalled
+ * interrupts follows.  The vectors of the Local APIC come last.
  */
+#define AMD64_INTERRUPT_GSI_COUNT 128
+
+/* First vector of the message signalled interrupts */
+#define AMD64_INTERRUPT_MSI_FIRST AMD64_INTERRUPT_GSI_COUNT
+
+/* Count of the vectors for message signalled interrupts */
+#define AMD64_INTERRUPT_MSI_COUNT 96
+
+/* First vector of the Local APIC */
+#define AMD64_INTERRUPT_LAPIC_FIRST \
+  ( AMD64_INTERRUPT_MSI_FIRST + AMD64_INTERRUPT_MSI_COUNT )
+
+/* Vector of the Local APIC timer */
+#define BSP_VECTOR_APIC_TIMER AMD64_INTERRUPT_LAPIC_FIRST
+
+/* Vector of the interprocessor interrupt */
+#define BSP_VECTOR_IPI ( AMD64_INTERRUPT_LAPIC_FIRST + 1 )
+
+/* Vector of the interrupt raised by software */
+#define BSP_VECTOR_SOFTWARE ( AMD64_INTERRUPT_LAPIC_FIRST + 2 )
+
+#define BSP_INTERRUPT_VECTOR_COUNT ( AMD64_INTERRUPT_LAPIC_FIRST + 3 )
+
+/* Only the vectors of the Local APIC are valid */
 #define BSP_INTERRUPT_CUSTOM_VALID_VECTOR
 
 #endif /* !ASM */

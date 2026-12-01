@@ -58,26 +58,25 @@ SYM(apic_spurious_handler):
 .set SCRATCH_REG1,    rbx
 
 /*
- * We need to set a distinct handler for every interrupt vector so that
- * we can pass the vector number to _ISR_Handler correctly.
+ * Each IDT vector from 32 up to 255 has an interrupt entry.  The entries pass
+ * the IDT vector to _ISR_Handler.  The instructions of an entry take at most
+ * 15 bytes, so the alignment places the entries 16 bytes apart.  The vectors
+ * below 32 are the exception vectors of the processor.  They have their own
+ * prologues in exception.S.
  */
-#define DISTINCT_INTERRUPT_ENTRY(vector)   \
-  .p2align 4                             ; \
-  PUBLIC(rtems_irq_prologue_ ## vector)  ; \
-SYM(rtems_irq_prologue_ ## vector):      ; \
-  pushq REG_ARG0                         ; \
-  movq  $vector, REG_ARG0                ; \
-  pushq SCRATCH_REG0                     ; \
-  pushq SCRATCH_REG1                     ; \
+  .p2align 4
+  PUBLIC(amd64_interrupt_entries)
+SYM(amd64_interrupt_entries):
+.set amd64_idt_vector, 32
+.rept 224
+  .p2align 4
+  pushq REG_ARG0
+  movq  $amd64_idt_vector, REG_ARG0
+  pushq SCRATCH_REG0
+  pushq SCRATCH_REG1
   jmp   SYM(_ISR_Handler)
-
-/*
- * The vectors below the first Local APIC vector are the exception vectors of
- * the processor.  They have their own prologues in exception.S.
- */
-DISTINCT_INTERRUPT_ENTRY(32)
-DISTINCT_INTERRUPT_ENTRY(33)
-DISTINCT_INTERRUPT_ENTRY(34)
+.set amd64_idt_vector, amd64_idt_vector + 1
+.endr
 
 SYM(_ISR_Handler):
 .save_cpu_interrupt_frame:

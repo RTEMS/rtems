@@ -96,17 +96,29 @@ static const uintptr_t amd64_exceptions[BSP_VECTOR_APIC_FIRST] = {
   (uintptr_t) amd64_exception_prologue_31
 };
 
-/**
- * IRQs that the RTEMS Interrupt Manager will manage
- * @see DISTINCT_INTERRUPT_ENTRY
+/* Defined in isr_handler.S */
+extern char amd64_interrupt_entries[];
+
+#define AMD64_INTERRUPT_ENTRY_SIZE 16
+
+/*
+ * Maps the IDT vector to the interrupt vector.  BSP_INTERRUPT_VECTOR_COUNT
+ * marks an IDT vector without an interrupt vector.
  */
-static const uintptr_t rtemsIRQs[
-  BSP_IRQ_VECTOR_NUMBER - BSP_VECTOR_APIC_FIRST
-] = {
-  (uintptr_t) rtems_irq_prologue_32,
-  (uintptr_t) rtems_irq_prologue_33,
-  (uintptr_t) rtems_irq_prologue_34
-};
+static uint16_t amd64_interrupt_vectors[IDT_SIZE];
+
+static uint8_t amd64_get_idt_vector(rtems_vector_number vector)
+{
+  switch (vector) {
+    case BSP_VECTOR_APIC_TIMER:
+      return AMD64_IDT_VECTOR_APIC_TIMER;
+    case BSP_VECTOR_IPI:
+      return AMD64_IDT_VECTOR_IPI;
+    default:
+      bsp_interrupt_assert(vector == BSP_VECTOR_SOFTWARE);
+      return AMD64_IDT_VECTOR_SOFTWARE;
+  }
+}
 
 void lidt(struct idt_record *ptr)
 {
@@ -149,8 +161,18 @@ void amd64_install_raw_interrupt(
   amd64_idt[vector] = new_desc;
 }
 
-void amd64_dispatch_isr(rtems_vector_number vector)
+void amd64_dispatch_isr(rtems_vector_number idt_vector)
 {
+  rtems_vector_number vector;
+
+  /*
+   * The Local APIC delivers a spurious interrupt request of the legacy PIC in
+   * the ExtINT mode, which takes no acknowledge.
+   */
+  if (idt_vector < AMD64_IDT_VECTOR_DEVICE_FIRST) {
+    return;
+  }
+
   /*
    * Acknowledge before the handlers run.  All interrupt sources of this BSP
    * are edge triggered, so the request is not raised again by the
@@ -160,7 +182,11 @@ void amd64_dispatch_isr(rtems_vector_number vector)
    */
   lapic_eoi();
 
-  bsp_interrupt_handler_dispatch(vector);
+  vector = amd64_interrupt_vectors[idt_vector];
+
+  if (vector < BSP_INTERRUPT_VECTOR_COUNT) {
+    bsp_interrupt_handler_dispatch(vector);
+  }
 }
 
 void amd64_exception_handler(CPU_Exception_frame *frame)
@@ -170,12 +196,7 @@ void amd64_exception_handler(CPU_Exception_frame *frame)
 
 bool bsp_interrupt_is_valid_vector(rtems_vector_number vector)
 {
-  /*
-   * The vectors below the first Local APIC vector are the exception vectors of
-   * the processor.  They terminate the system and are not vectors of the
-   * interrupt manager.
-   */
-  return vector >= BSP_VECTOR_APIC_FIRST &&
+  return vector >= BSP_VECTOR_APIC_TIMER &&
     vector < (rtems_vector_number) BSP_INTERRUPT_VECTOR_COUNT;
 }
 
@@ -187,10 +208,20 @@ void bsp_interrupt_facility_initialize(void)
     amd64_install_raw_interrupt(i, amd64_exceptions[i], &old);
   }
 
-  for (uint32_t i = BSP_VECTOR_APIC_FIRST; i < BSP_IRQ_VECTOR_NUMBER; i++) {
+  for (uint32_t i = 0; i < IDT_SIZE; i++) {
+    amd64_interrupt_vectors[i] = BSP_INTERRUPT_VECTOR_COUNT;
+  }
+
+  amd64_interrupt_vectors[AMD64_IDT_VECTOR_APIC_TIMER] = BSP_VECTOR_APIC_TIMER;
+  amd64_interrupt_vectors[AMD64_IDT_VECTOR_IPI] = BSP_VECTOR_IPI;
+  amd64_interrupt_vectors[AMD64_IDT_VECTOR_SOFTWARE] = BSP_VECTOR_SOFTWARE;
+
+  for (uint32_t i = BSP_VECTOR_APIC_FIRST; i < IDT_SIZE; i++) {
     amd64_install_raw_interrupt(
       i,
-      rtemsIRQs[i - BSP_VECTOR_APIC_FIRST],
+      (uintptr_t) &amd64_interrupt_entries[
+        (i - BSP_VECTOR_APIC_FIRST) * AMD64_INTERRUPT_ENTRY_SIZE
+      ],
       &old
     );
   }
@@ -276,7 +307,7 @@ rtems_status_code bsp_interrupt_is_pending(
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
   bsp_interrupt_assert(pending != NULL);
 
-  *pending = lapic_is_pending(vector);
+  *pending = lapic_is_pending(amd64_get_idt_vector(vector));
   return RTEMS_SUCCESSFUL;
 }
 
@@ -284,7 +315,7 @@ rtems_status_code bsp_interrupt_raise(rtems_vector_number vector)
 {
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
 
-  lapic_raise_self(vector);
+  lapic_raise_self(amd64_get_idt_vector(vector));
   return RTEMS_SUCCESSFUL;
 }
 
@@ -355,7 +386,7 @@ rtems_status_code bsp_interrupt_raise_on(
 {
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
 
-  lapic_send_ipi(cpu_index, (uint8_t) vector);
+  lapic_send_ipi(cpu_index, amd64_get_idt_vector(vector));
   return RTEMS_SUCCESSFUL;
 }
 #endif
