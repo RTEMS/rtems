@@ -53,7 +53,7 @@ volatile uint32_t* bsp_lapic_base;
 
 static struct {
   ioapic_t ioapic;
-  uint8_t gsi_base;
+  uint32_t gsi_base;
 } ioapics[AMD64_IOAPIC_COUNT_MAX];
 
 static struct ioapic ioapic_storage[AMD64_IOAPIC_COUNT_MAX];
@@ -98,32 +98,21 @@ static bool has_lapic_support(void)
  *
  * @return 0 on success, `ENOENT` if no matching I/O APIC was found.
  */
-static int madt_find_interrupt(int intr, ioapic_t *ioapic, uint8_t *pin)
+static int madt_find_interrupt(uint32_t intr, ioapic_t *ioapic, uint8_t *pin)
 {
-  if (ioapic_count == 1) {
-    if (ioapics[0].ioapic == NULL || intr < ioapics[0].gsi_base)
-      return ENOENT;
-    *ioapic = ioapics[0].ioapic;
-    *pin = intr - ioapics[0].gsi_base;
+  for (int i = 0; i < ioapic_count; i++) {
+    uint32_t base = ioapics[i].gsi_base;
+
+    if (ioapics[i].ioapic == NULL || intr < base ||
+        intr - base >= ioapics[i].ioapic->numpins)
+      continue;
+
+    *ioapic = ioapics[i].ioapic;
+    *pin = (uint8_t) (intr - base);
     return 0;
   }
 
-  int best = -1;
-  for (int i = 0; i < ioapic_count; i++) {
-    if (ioapics[i].ioapic == NULL ||
-        ioapics[i].gsi_base > intr)
-      continue;
-    if (best == -1 ||
-        ioapics[best].gsi_base < ioapics[i].gsi_base)
-      best = i;
-  }
-
-  if (best == -1)
-    return ENOENT;
-
-  *ioapic = ioapics[best].ioapic;
-  *pin = intr - ioapics[best].gsi_base;
-  return 0;
+  return ENOENT;
 }
 
 /**
