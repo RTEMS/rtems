@@ -104,11 +104,10 @@ Objects_Maximum _Objects_Extend_information( Objects_Information *information )
   index_end = index_base + extend_count;
 
   /*
-   *  We need to limit the number of objects to the maximum number
-   *  representable in the index portion of the object Id.  In the
-   *  case of 16-bit Ids, this is only 256 object instances.
+   * The index portion of the object identifier limits the maximum.  A free
+   * block of indexes lies within the maximum.
    */
-  if ( new_maximum > OBJECTS_ID_FINAL_INDEX ) {
+  if ( do_extend && new_maximum > OBJECTS_ID_FINAL_INDEX ) {
     return 0;
   }
 
