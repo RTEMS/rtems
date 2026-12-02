@@ -3,10 +3,37 @@
 /**
  * @file
  *
+ * @ingroup DevIRQX86IOAPIC
+ *
  * @brief I/O APIC implementation shared by x86 BSPs.
  *
  * This file implements the IOAPIC helper functions used to create, register
  * and configure I/O APICs for x86-based BSPs.
+ */
+
+/*
+ * Copyright (C) 2026 Mohammed Anees
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
  */
 
 #include <dev/irq/x86-ioapic.h>
@@ -26,7 +53,7 @@ static void ioapic_write(volatile uint32_t *ioapic_base, uint32_t reg, uint32_t 
     ioapic_base[IOAPIC_IOWIN] = value;
 }
 
-ioapic_t ioapic_create(uint32_t addr, uint8_t cpu_id ,uint8_t apic_id, uint32_t intbase)
+ioapic_t ioapic_create(uint32_t addr, uint8_t cpu_id, uint8_t apic_id, uint32_t intbase)
 {
     struct ioapic *ioapic;
     struct ioapic_intsrc *intpin;
@@ -57,7 +84,7 @@ ioapic_t ioapic_create(uint32_t addr, uint8_t cpu_id ,uint8_t apic_id, uint32_t 
         intpin->irq = intbase + i;
         intpin->vector = intbase + i + BSP_IRQ_VECTOR_BASE;
         intpin->cpu = cpu_id;
-	intpin->masked = true;
+        intpin->masked = true;
 
         if (intpin->irq < IOAPIC_ISA_INTS) {
             intpin->active_high = true;
@@ -84,7 +111,7 @@ void ioapic_register(ioapic_t ioapic)
 
     if (ioapic == NULL)
         return;
-    
+
     rtems_interrupt_lock_context lock_context;
     rtems_interrupt_lock_acquire(&ioapic->lock, &lock_context);
     for (intpin = ioapic->io_pins, i = 0; i < ioapic->numintr; intpin++, i++) {
@@ -165,7 +192,7 @@ int ioapic_set_triggermode(ioapic_t ioapic, uint8_t intpin, bool edge_triggered)
     }
     ioapic->io_pins[intpin].edge_triggered = edge_triggered;
     return 0;
-} 
+}
 
 int ioapic_set_polarity(ioapic_t ioapic, uint8_t intpin, bool active_high)
 {

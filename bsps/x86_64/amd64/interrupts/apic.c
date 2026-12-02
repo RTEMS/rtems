@@ -126,15 +126,14 @@ static int madt_find_interrupt(int intr, ioapic_t *ioapic, uint8_t *pin)
  *
  * @param entry The MADT interrupt override entry to parse.
  */
-
-
-static void madt_parse_interrupt_override(ACPI_MADT_INTERRUPT_OVERRIDE *entry) {
+static void madt_parse_interrupt_override(ACPI_MADT_INTERRUPT_OVERRIDE *entry)
+{
   bool is_active_high, is_edge_triggered;
   ioapic_t override_ioapic, current_ioapic;
   uint8_t override_pin, current_pin;
 
   DBG_PRINTF("APIC: override: SourceIrq=%d GlobalIrq=%d IntiFlags=0x%04x\n",
-	 entry->SourceIrq, entry->GlobalIrq, entry->IntiFlags);
+             entry->SourceIrq, entry->GlobalIrq, entry->IntiFlags);
 
   if (entry->SourceIrq >= IOAPIC_ISA_INTS) {
     DBG_PRINTF("APIC: override: SourceIrq=%d >= IOAPIC_ISA_INTS=%d, skipping\n",
@@ -182,18 +181,17 @@ static void madt_parse_interrupt_override(ACPI_MADT_INTERRUPT_OVERRIDE *entry) {
 
   if (entry->SourceIrq != entry->GlobalIrq) {
     if (ioapic_remap_irq(current_ioapic, current_pin, entry->SourceIrq) == 0) {
-	DBG_PRINTF("APIC: IRQ override src=%u -> global=%u (ioapic=%u pin=%u)\n",
-               entry->SourceIrq,
-               entry->GlobalIrq,
-               current_ioapic,
-               current_pin);
-      }
-      else {
-        DBG_PRINTF("APIC: IRQ remap failed: src=%u global=%u\n",
-		    entry->SourceIrq,
-		    entry->GlobalIrq);
-	return;
-      }
+      DBG_PRINTF("APIC: IRQ override src=%u -> global=%u (ioapic=%u pin=%u)\n",
+                 entry->SourceIrq,
+                 entry->GlobalIrq,
+                 current_ioapic,
+                 current_pin);
+    } else {
+      DBG_PRINTF("APIC: IRQ remap failed: src=%u global=%u\n",
+                 entry->SourceIrq,
+                 entry->GlobalIrq);
+      return;
+    }
 
     if (madt_find_interrupt(entry->SourceIrq, &override_ioapic, &override_pin) == 0) {
       int irq = ioapic_get_irq(override_ioapic, override_pin);
@@ -212,7 +210,6 @@ static void madt_parse_interrupt_override(ACPI_MADT_INTERRUPT_OVERRIDE *entry) {
   ioapic_set_polarity(current_ioapic, current_pin, is_active_high);
   ioapic_set_triggermode(current_ioapic, current_pin, is_edge_triggered);
 }
-
 
 /**
  * @brief Dispatch handler for MADT interrupt source subtables.
@@ -312,7 +309,7 @@ static bool parse_madt(void)
   acpi_walk_subtables(
     (ACPI_TABLE_HEADER*) madt,
     sizeof(ACPI_TABLE_MADT),
-    madt_parse_interrupt_sources 
+    madt_parse_interrupt_sources
   );
 
   return true;

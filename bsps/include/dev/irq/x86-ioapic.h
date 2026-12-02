@@ -1,10 +1,9 @@
-#ifndef BSPS_INCLUDE_DEV_IRQ_X86_IOAPIC_H
-#define BSPS_INCLUDE_DEV_IRQ_X86_IOAPIC_H
-
 /* SPDX-License-Identifier: BSD-2-Clause */
 
 /**
  * @file
+ *
+ * @ingroup DevIRQX86IOAPIC
  *
  * @brief I/O APIC definitions and declarations for x86 platforms.
  *
@@ -12,12 +11,55 @@
  * I/O APIC implementation in bsps/shared/dev/irq/x86-ioapic.c.
  */
 
+/*
+ * Copyright (C) 2026 Mohammed Anees
+ *
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ * POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#ifndef BSPS_INCLUDE_DEV_IRQ_X86_IOAPIC_H
+#define BSPS_INCLUDE_DEV_IRQ_X86_IOAPIC_H
+
 #include <stdint.h>
 #include <stdbool.h>
 #include <rtems/thread.h>
 #include <bsp/irq.h>
 
-#define IOAPIC_OFFSET(val)   (val >> 2)
+#ifdef __cplusplus
+extern "C" {
+#endif /* __cplusplus */
+
+/**
+ * @defgroup DevIRQX86IOAPIC x86 I/O APIC Support
+ *
+ * @ingroup RTEMSImplClassicIntr
+ *
+ * @brief This group contains the Interrupt Manager implementation parts
+ *   specific to the x86 I/O APIC.
+ *
+ * @{
+ */
+
+#define IOAPIC_OFFSET(val)   ((val) >> 2)
 
 #define IOAPIC_IOREGSEL      IOAPIC_OFFSET(0x00)
 #define IOAPIC_IOWIN         IOAPIC_OFFSET(0x10)
@@ -27,29 +69,29 @@
 #define IOAPIC_ARB           0x02
 #define IOAPIC_REDTBL        0x10
 #define IOAPIC_REDTBL0       IOAPIC_REDTBL
-#define IOAPIC_REDTBL1		 (IOAPIC_REDTBL+0x02)
-#define IOAPIC_REDTBL2		 (IOAPIC_REDTBL+0x04)
-#define IOAPIC_REDTBL3		 (IOAPIC_REDTBL+0x06)
-#define IOAPIC_REDTBL4		 (IOAPIC_REDTBL+0x08)
-#define IOAPIC_REDTBL5		 (IOAPIC_REDTBL+0x0a)
-#define IOAPIC_REDTBL6		 (IOAPIC_REDTBL+0x0c)
-#define IOAPIC_REDTBL7		 (IOAPIC_REDTBL+0x0e)
-#define IOAPIC_REDTBL8		 (IOAPIC_REDTBL+0x10)
-#define IOAPIC_REDTBL9		 (IOAPIC_REDTBL+0x12)
-#define IOAPIC_REDTBL10	  	 (IOAPIC_REDTBL+0x14)
-#define IOAPIC_REDTBL11		 (IOAPIC_REDTBL+0x16)
-#define IOAPIC_REDTBL12		 (IOAPIC_REDTBL+0x18)
-#define IOAPIC_REDTBL13		 (IOAPIC_REDTBL+0x1a)
-#define IOAPIC_REDTBL14		 (IOAPIC_REDTBL+0x1c)
-#define IOAPIC_REDTBL15		 (IOAPIC_REDTBL+0x1e)
-#define IOAPIC_REDTBL16		 (IOAPIC_REDTBL+0x20)
-#define IOAPIC_REDTBL17		 (IOAPIC_REDTBL+0x22)
-#define IOAPIC_REDTBL18		 (IOAPIC_REDTBL+0x24)
-#define IOAPIC_REDTBL19		 (IOAPIC_REDTBL+0x26)
-#define IOAPIC_REDTBL20		 (IOAPIC_REDTBL+0x28)
-#define IOAPIC_REDTBL21		 (IOAPIC_REDTBL+0x2a)
-#define IOAPIC_REDTBL22		 (IOAPIC_REDTBL+0x2c)
-#define IOAPIC_REDTBL23		 (IOAPIC_REDTBL+0x2e)
+#define IOAPIC_REDTBL1       (IOAPIC_REDTBL + 0x02)
+#define IOAPIC_REDTBL2       (IOAPIC_REDTBL + 0x04)
+#define IOAPIC_REDTBL3       (IOAPIC_REDTBL + 0x06)
+#define IOAPIC_REDTBL4       (IOAPIC_REDTBL + 0x08)
+#define IOAPIC_REDTBL5       (IOAPIC_REDTBL + 0x0a)
+#define IOAPIC_REDTBL6       (IOAPIC_REDTBL + 0x0c)
+#define IOAPIC_REDTBL7       (IOAPIC_REDTBL + 0x0e)
+#define IOAPIC_REDTBL8       (IOAPIC_REDTBL + 0x10)
+#define IOAPIC_REDTBL9       (IOAPIC_REDTBL + 0x12)
+#define IOAPIC_REDTBL10      (IOAPIC_REDTBL + 0x14)
+#define IOAPIC_REDTBL11      (IOAPIC_REDTBL + 0x16)
+#define IOAPIC_REDTBL12      (IOAPIC_REDTBL + 0x18)
+#define IOAPIC_REDTBL13      (IOAPIC_REDTBL + 0x1a)
+#define IOAPIC_REDTBL14      (IOAPIC_REDTBL + 0x1c)
+#define IOAPIC_REDTBL15      (IOAPIC_REDTBL + 0x1e)
+#define IOAPIC_REDTBL16      (IOAPIC_REDTBL + 0x20)
+#define IOAPIC_REDTBL17      (IOAPIC_REDTBL + 0x22)
+#define IOAPIC_REDTBL18      (IOAPIC_REDTBL + 0x24)
+#define IOAPIC_REDTBL19      (IOAPIC_REDTBL + 0x26)
+#define IOAPIC_REDTBL20      (IOAPIC_REDTBL + 0x28)
+#define IOAPIC_REDTBL21      (IOAPIC_REDTBL + 0x2a)
+#define IOAPIC_REDTBL22      (IOAPIC_REDTBL + 0x2c)
+#define IOAPIC_REDTBL23      (IOAPIC_REDTBL + 0x2e)
 
 #define IOAPIC_VER_VERSION   0x000000ff
 #define IOAPIC_VER_MAXREDIR  0x00ff0000
@@ -58,7 +100,7 @@
 #define IOAPIC_ISA_INTS      16
 #define IOAPIC_MAX_IOAPICS   0xff
 
-#define IOAPIC_REDTBL_LO(i)  (IOAPIC_REDTBL + (i * 2))
+#define IOAPIC_REDTBL_LO(i)  (IOAPIC_REDTBL + ((i) * 2))
 #define IOAPIC_REDTBL_HI(i)  (IOAPIC_REDTBL_LO(i) + 1)
 
 /* Destination */
@@ -145,5 +187,11 @@ int ioapic_disable_vector(ioapic_t ioapic, uint8_t intpin);
 int ioapic_set_triggermode(ioapic_t ioapic, uint8_t intpin, bool edge_triggered);
 
 int ioapic_set_polarity(ioapic_t ioapic, uint8_t intpin, bool active_high);
+
+/** @} */
+
+#ifdef __cplusplus
+}
+#endif /* __cplusplus */
 
 #endif /* BSPS_INCLUDE_DEV_IRQ_X86_IOAPIC_H */
