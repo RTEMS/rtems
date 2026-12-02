@@ -187,21 +187,43 @@ int ioapic_disable_vector(ioapic_t ioapic, uint8_t intpin)
     return 0;
 }
 
+/* Writes the entry of a pin with a vector, the caller owns the lock */
+static void ioapic_update_entry(ioapic_t ioapic, uint8_t intpin)
+{
+    struct ioapic_intsrc *pin;
+
+    pin = &ioapic->io_pins[intpin];
+
+    if (pin->vector != 0) {
+        ioapic_write_entry(ioapic, pin);
+    }
+}
+
 int ioapic_set_triggermode(ioapic_t ioapic, uint8_t intpin, bool edge_triggered)
 {
+    rtems_interrupt_lock_context lock_context;
+
     if (intpin >= ioapic->numpins) {
         return -1;
     }
+    rtems_interrupt_lock_acquire(&ioapic->lock, &lock_context);
     ioapic->io_pins[intpin].edge_triggered = edge_triggered;
+    ioapic_update_entry(ioapic, intpin);
+    rtems_interrupt_lock_release(&ioapic->lock, &lock_context);
     return 0;
 }
 
 int ioapic_set_polarity(ioapic_t ioapic, uint8_t intpin, bool active_high)
 {
+    rtems_interrupt_lock_context lock_context;
+
     if (intpin >= ioapic->numpins) {
         return -1;
     }
+    rtems_interrupt_lock_acquire(&ioapic->lock, &lock_context);
     ioapic->io_pins[intpin].active_high = active_high;
+    ioapic_update_entry(ioapic, intpin);
+    rtems_interrupt_lock_release(&ioapic->lock, &lock_context);
     return 0;
 }
 

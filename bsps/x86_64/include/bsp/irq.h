@@ -73,5 +73,42 @@
  */
 #define BSP_INTERRUPT_CUSTOM_VALID_VECTOR
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/**
+ * @brief Sets the trigger signal of the global system interrupt.
+ *
+ * The trigger signals of the global system interrupts come from the
+ * interrupt source overrides of the MADT.  Without an override, the global
+ * system interrupts 0 to 15 are edge triggered and active high, and the
+ * others are level triggered and active low.  A driver calls this function
+ * for an interrupt with other settings, for example from a PCI interrupt
+ * link.
+ *
+ * @param vector is the interrupt vector of the global system interrupt.
+ *
+ * @param signal is the trigger signal.
+ *
+ * @retval ::RTEMS_SUCCESSFUL The requested operation was successful.
+ *
+ * @retval ::RTEMS_INVALID_ID The vector is not a valid global system
+ *   interrupt.
+ *
+ * @retval ::RTEMS_INVALID_NUMBER The I/O APIC does not support the trigger
+ *   signal.
+ *
+ * @retval ::RTEMS_INCORRECT_STATE The vector is enabled.
+ */
+rtems_status_code amd64_interrupt_set_trigger_signal(
+  rtems_vector_number            vector,
+  rtems_interrupt_signal_variant signal
+);
+
+#ifdef __cplusplus
+}
+#endif
+
 #endif /* !ASM */
 #endif /* LIBBSP_GENERIC_RISCV_IRQ_H */

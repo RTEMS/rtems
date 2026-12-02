@@ -256,6 +256,57 @@ static void amd64_gsi_unmask_if_enabled(rtems_vector_number vector)
   rtems_interrupt_lock_release(&amd64_interrupt_lock, &lock_context);
 }
 
+rtems_status_code amd64_interrupt_set_trigger_signal(
+  rtems_vector_number            vector,
+  rtems_interrupt_signal_variant signal
+)
+{
+  rtems_interrupt_lock_context lock_context;
+  amd64_gsi_control           *gsi;
+  bool                         edge_triggered;
+  bool                         active_high;
+  rtems_status_code            sc;
+
+  if (!amd64_is_gsi(vector) || !bsp_interrupt_is_valid_vector(vector)) {
+    return RTEMS_INVALID_ID;
+  }
+
+  switch (signal) {
+    case RTEMS_INTERRUPT_SIGNAL_LEVEL_LOW:
+      edge_triggered = false;
+      active_high = false;
+      break;
+    case RTEMS_INTERRUPT_SIGNAL_LEVEL_HIGH:
+      edge_triggered = false;
+      active_high = true;
+      break;
+    case RTEMS_INTERRUPT_SIGNAL_EDGE_FALLING:
+      edge_triggered = true;
+      active_high = false;
+      break;
+    case RTEMS_INTERRUPT_SIGNAL_EDGE_RAISING:
+      edge_triggered = true;
+      active_high = true;
+      break;
+    default:
+      return RTEMS_INVALID_NUMBER;
+  }
+
+  gsi = &amd64_gsis[vector];
+  rtems_interrupt_lock_acquire(&amd64_interrupt_lock, &lock_context);
+
+  if (gsi->enabled) {
+    sc = RTEMS_INCORRECT_STATE;
+  } else {
+    (void) ioapic_set_triggermode(gsi->ioapic, gsi->pin, edge_triggered);
+    (void) ioapic_set_polarity(gsi->ioapic, gsi->pin, active_high);
+    sc = RTEMS_SUCCESSFUL;
+  }
+
+  rtems_interrupt_lock_release(&amd64_interrupt_lock, &lock_context);
+  return sc;
+}
+
 void lidt(struct idt_record *ptr)
 {
   __asm__ volatile ("lidt %0" :: "m"(*ptr));
