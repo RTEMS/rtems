@@ -40,6 +40,7 @@
 #include <clock.h>
 #include <dev/irq/x86-ioapic.h>
 #include <errno.h>
+#include <inttypes.h>
 #include <pic.h>
 #include <rtems/bspIo.h>
 #include <rtems/score/idt.h>
@@ -286,6 +287,20 @@ static void madt_subtables_handler(ACPI_SUBTABLE_HEADER* entry)
       ioapics[ioapic_count].ioapic = ioapic;
       ioapics[ioapic_count].gsi_base = ioapic_entry->GlobalIrqBase;
       ioapic_count++;
+
+      if (
+        (uint64_t) ioapic_entry->GlobalIrqBase + ioapic->numintr >
+          AMD64_INTERRUPT_GSI_COUNT
+      ) {
+        printk(
+          "APIC: ignore the interrupts from %" PRIu32 " of I/O APIC %u\n",
+          ioapic_entry->GlobalIrqBase < AMD64_INTERRUPT_GSI_COUNT ?
+            (uint32_t) AMD64_INTERRUPT_GSI_COUNT :
+            ioapic_entry->GlobalIrqBase,
+          ioapic_entry->Id
+        );
+      }
+
       break;
     }
     default:
@@ -559,6 +574,11 @@ bool lapic_is_pending(uint32_t vector)
     (vector / 32) * LAPIC_REGISTER_IRR_STRIDE;
 
   return (bsp_lapic_base[reg] & (UINT32_C(1) << (vector % 32))) != 0;
+}
+
+bool apic_get_gsi_pin(uint32_t gsi, ioapic_t *ioapic, uint8_t *pin)
+{
+  return madt_find_interrupt(gsi, ioapic, pin) == 0;
 }
 
 #ifdef RTEMS_SMP

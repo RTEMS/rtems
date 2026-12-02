@@ -214,6 +214,66 @@ int ioapic_set_triggermode(ioapic_t ioapic, uint8_t intpin, bool edge_triggered)
 
 int ioapic_set_polarity(ioapic_t ioapic, uint8_t intpin, bool active_high);
 
+/**
+ * @brief Checks if the pin is disabled.
+ *
+ * An interrupt source override disables the pin of the ISA interrupt which it
+ * moves to another pin.
+ *
+ * @param ioapic is the I/O APIC.
+ *
+ * @param intpin is the pin.  It shall be less than the pin count.
+ *
+ * @return Returns true, if the pin is disabled, otherwise false.
+ */
+bool ioapic_is_disabled(ioapic_t ioapic, uint8_t intpin);
+
+/**
+ * @brief Checks if the pin is edge triggered.
+ *
+ * @param ioapic is the I/O APIC.
+ *
+ * @param intpin is the pin.  It shall be less than the pin count.
+ *
+ * @return Returns true, if the pin is edge triggered, otherwise false.
+ */
+bool ioapic_is_edge_triggered(ioapic_t ioapic, uint8_t intpin);
+
+/**
+ * @brief Checks if the pin is active high.
+ *
+ * @param ioapic is the I/O APIC.
+ *
+ * @param intpin is the pin.  It shall be less than the pin count.
+ *
+ * @return Returns true, if the pin is active high, otherwise false.
+ */
+bool ioapic_is_active_high(ioapic_t ioapic, uint8_t intpin);
+
+/**
+ * @brief Sets the vector of the pin and writes its redirection entry.
+ *
+ * The mask state of the pin stays as it is.
+ *
+ * @param ioapic is the I/O APIC.
+ *
+ * @param intpin is the pin.  It shall be less than the pin count.
+ *
+ * @param vector is the IDT vector.
+ */
+void ioapic_set_vector(ioapic_t ioapic, uint8_t intpin, uint8_t vector);
+
+/**
+ * @brief Masks or unmasks the pin.
+ *
+ * @param ioapic is the I/O APIC.
+ *
+ * @param intpin is the pin.  It shall be less than the pin count.
+ *
+ * @param masked is true, if the pin shall be masked, otherwise false.
+ */
+void ioapic_set_masked(ioapic_t ioapic, uint8_t intpin, bool masked);
+
 /** @} */
 
 #ifdef __cplusplus

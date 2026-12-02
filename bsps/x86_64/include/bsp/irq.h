@@ -39,8 +39,6 @@
 #include <rtems/irq.h>
 #include <rtems/irq-extension.h>
 
-#define BSP_IRQ_VECTOR_BASE       32
-
 /*
  * The interrupt vectors 0 up to AMD64_INTERRUPT_GSI_COUNT - 1 are the global
  * system interrupts of the I/O APICs.  The block of the message signalled
@@ -69,7 +67,10 @@
 
 #define BSP_INTERRUPT_VECTOR_COUNT ( AMD64_INTERRUPT_LAPIC_FIRST + 3 )
 
-/* Only the vectors of the Local APIC are valid */
+/*
+ * Only the global system interrupts of an I/O APIC pin and the vectors of
+ * the Local APIC are valid.
+ */
 #define BSP_INTERRUPT_CUSTOM_VALID_VECTOR
 
 #endif /* !ASM */

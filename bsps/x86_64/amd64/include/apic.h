@@ -38,6 +38,7 @@
 #define _AMD64_APIC_H
 
 #include <bsp/apic.h>
+#include <dev/irq/x86-ioapic.h>
 #include <rtems/score/basedefs.h>
 
 #ifdef __cplusplus
@@ -240,6 +241,20 @@ void lapic_raise_self(uint32_t vector);
  * @return true if the interrupt request register bit of the vector is set.
  */
 bool lapic_is_pending(uint32_t vector);
+
+/**
+ * @brief Gets the I/O APIC and the pin of the global system interrupt.
+ *
+ * @param gsi is the global system interrupt.
+ *
+ * @param[out] ioapic is the I/O APIC of the global system interrupt.
+ *
+ * @param[out] pin is the pin of the global system interrupt.
+ *
+ * @return Returns true, if an I/O APIC has a pin for the global system
+ *   interrupt, otherwise false.
+ */
+bool apic_get_gsi_pin(uint32_t gsi, ioapic_t *ioapic, uint8_t *pin);
 
 #ifdef RTEMS_SMP
 /**

@@ -107,6 +107,77 @@ extern char amd64_interrupt_entries[];
  */
 static uint16_t amd64_interrupt_vectors[IDT_SIZE];
 
+typedef struct {
+  /* NULL, if no I/O APIC has a pin for the global system interrupt */
+  ioapic_t ioapic;
+
+  /* Pin of the global system interrupt */
+  uint8_t pin;
+
+  /* Zero, if the global system interrupt has no IDT vector */
+  uint8_t idt_vector;
+
+  /* True, if the global system interrupt is enabled */
+  bool enabled;
+} amd64_gsi_control;
+
+static amd64_gsi_control amd64_gsis[AMD64_INTERRUPT_GSI_COUNT];
+
+RTEMS_STATIC_ASSERT(
+  AMD64_INTERRUPT_GSI_COUNT <=
+    AMD64_IDT_VECTOR_DEVICE_LAST - AMD64_IDT_VECTOR_DEVICE_FIRST + 1,
+  AMD64_INTERRUPT_GSI_COUNT
+);
+
+static uint8_t amd64_next_device_idt_vector = AMD64_IDT_VECTOR_DEVICE_FIRST;
+
+/* The lock protects the IDT vector allocation and the state of the GSIs */
+RTEMS_INTERRUPT_LOCK_DEFINE(static, amd64_interrupt_lock, "Interrupts")
+
+static bool amd64_is_gsi(rtems_vector_number vector)
+{
+  return vector < AMD64_INTERRUPT_GSI_COUNT;
+}
+
+static bool amd64_gsi_is_level_triggered(rtems_vector_number vector)
+{
+  return !ioapic_is_edge_triggered(amd64_gsis[vector].ioapic,
+                                   amd64_gsis[vector].pin);
+}
+
+static rtems_interrupt_signal_variant amd64_gsi_get_trigger_signal(
+  rtems_vector_number vector
+)
+{
+  bool active_high;
+
+  active_high = ioapic_is_active_high(amd64_gsis[vector].ioapic,
+                                      amd64_gsis[vector].pin);
+
+  if (amd64_gsi_is_level_triggered(vector)) {
+    return active_high ? RTEMS_INTERRUPT_SIGNAL_LEVEL_HIGH :
+      RTEMS_INTERRUPT_SIGNAL_LEVEL_LOW;
+  }
+
+  return active_high ? RTEMS_INTERRUPT_SIGNAL_EDGE_RAISING :
+    RTEMS_INTERRUPT_SIGNAL_EDGE_FALLING;
+}
+
+static void amd64_gsi_initialize(void)
+{
+  for (uint32_t gsi = 0; gsi < AMD64_INTERRUPT_GSI_COUNT; ++gsi) {
+    ioapic_t ioapic;
+    uint8_t  pin;
+
+    if (apic_get_gsi_pin(gsi, &ioapic, &pin) &&
+        !ioapic_is_disabled(ioapic, pin)) {
+      amd64_gsis[gsi].ioapic = ioapic;
+      amd64_gsis[gsi].pin = pin;
+    }
+  }
+}
+
+/* Returns zero, if the vector has no IDT vector */
 static uint8_t amd64_get_idt_vector(rtems_vector_number vector)
 {
   switch (vector) {
@@ -114,10 +185,75 @@ static uint8_t amd64_get_idt_vector(rtems_vector_number vector)
       return AMD64_IDT_VECTOR_APIC_TIMER;
     case BSP_VECTOR_IPI:
       return AMD64_IDT_VECTOR_IPI;
-    default:
-      bsp_interrupt_assert(vector == BSP_VECTOR_SOFTWARE);
+    case BSP_VECTOR_SOFTWARE:
       return AMD64_IDT_VECTOR_SOFTWARE;
+    default:
+      if (amd64_is_gsi(vector)) {
+        return amd64_gsis[vector].idt_vector;
+      }
+
+      return 0;
   }
+}
+
+/* The global system interrupts keep their IDT vector once they have one */
+static uint8_t amd64_gsi_allocate_idt_vector(rtems_vector_number vector)
+{
+  uint8_t idt_vector;
+
+  idt_vector = amd64_next_device_idt_vector;
+  ++amd64_next_device_idt_vector;
+  amd64_interrupt_vectors[idt_vector] = (uint16_t) vector;
+  amd64_gsis[vector].idt_vector = idt_vector;
+  return idt_vector;
+}
+
+static void amd64_gsi_enable(rtems_vector_number vector)
+{
+  rtems_interrupt_lock_context lock_context;
+  amd64_gsi_control           *gsi;
+
+  gsi = &amd64_gsis[vector];
+  rtems_interrupt_lock_acquire(&amd64_interrupt_lock, &lock_context);
+
+  if (gsi->idt_vector == 0) {
+    ioapic_set_vector(
+      gsi->ioapic,
+      gsi->pin,
+      amd64_gsi_allocate_idt_vector(vector)
+    );
+  }
+
+  gsi->enabled = true;
+  ioapic_set_masked(gsi->ioapic, gsi->pin, false);
+  rtems_interrupt_lock_release(&amd64_interrupt_lock, &lock_context);
+}
+
+static void amd64_gsi_disable(rtems_vector_number vector)
+{
+  rtems_interrupt_lock_context lock_context;
+
+  rtems_interrupt_lock_acquire(&amd64_interrupt_lock, &lock_context);
+  amd64_gsis[vector].enabled = false;
+
+  if (amd64_gsis[vector].idt_vector != 0) {
+    ioapic_set_masked(amd64_gsis[vector].ioapic, amd64_gsis[vector].pin, true);
+  }
+
+  rtems_interrupt_lock_release(&amd64_interrupt_lock, &lock_context);
+}
+
+static void amd64_gsi_unmask_if_enabled(rtems_vector_number vector)
+{
+  rtems_interrupt_lock_context lock_context;
+
+  rtems_interrupt_lock_acquire(&amd64_interrupt_lock, &lock_context);
+
+  if (amd64_gsis[vector].enabled) {
+    ioapic_set_masked(amd64_gsis[vector].ioapic, amd64_gsis[vector].pin, false);
+  }
+
+  rtems_interrupt_lock_release(&amd64_interrupt_lock, &lock_context);
 }
 
 void lidt(struct idt_record *ptr)
@@ -173,16 +309,28 @@ void amd64_dispatch_isr(rtems_vector_number idt_vector)
     return;
   }
 
+  vector = amd64_interrupt_vectors[idt_vector];
+
   /*
-   * Acknowledge before the handlers run.  All interrupt sources of this BSP
-   * are edge triggered, so the request is not raised again by the
-   * acknowledge.  It clears the in service bit and thus the processor
-   * priority, which is what allows a handler to enable interrupts and take a
-   * nested interrupt of the same vector.
+   * A level triggered pin requests the interrupt again after the acknowledge
+   * as long as the device asserts it.  The pin is therefore masked until the
+   * handlers have run.
+   */
+  if (amd64_is_gsi(vector) && amd64_gsi_is_level_triggered(vector)) {
+    ioapic_set_masked(amd64_gsis[vector].ioapic, amd64_gsis[vector].pin, true);
+    lapic_eoi();
+    bsp_interrupt_handler_dispatch(vector);
+    amd64_gsi_unmask_if_enabled(vector);
+    return;
+  }
+
+  /*
+   * Acknowledge an edge triggered request before the handlers run.  It
+   * clears the in service bit and thus the processor priority, which is what
+   * allows a handler to enable interrupts and take a nested interrupt of the
+   * same vector.
    */
   lapic_eoi();
-
-  vector = amd64_interrupt_vectors[idt_vector];
 
   if (vector < BSP_INTERRUPT_VECTOR_COUNT) {
     bsp_interrupt_handler_dispatch(vector);
@@ -196,7 +344,11 @@ void amd64_exception_handler(CPU_Exception_frame *frame)
 
 bool bsp_interrupt_is_valid_vector(rtems_vector_number vector)
 {
-  return vector >= BSP_VECTOR_APIC_TIMER &&
+  if (amd64_is_gsi(vector)) {
+    return amd64_gsis[vector].ioapic != NULL;
+  }
+
+  return vector >= AMD64_INTERRUPT_LAPIC_FIRST &&
     vector < (rtems_vector_number) BSP_INTERRUPT_VECTOR_COUNT;
 }
 
@@ -231,16 +383,24 @@ void bsp_interrupt_facility_initialize(void)
   if (apic_initialize() == false) {
     bsp_fatal(BSP_FATAL_INTERRUPT_INITIALIZATION);
   }
+
+  amd64_gsi_initialize();
 }
 
 /*
- * Only the local vector table entry of the Local APIC timer has a mask bit.
- * The interprocessor and software vectors are delivered by a write to the
- * interrupt command register and there is nothing which masks them.
+ * The pins of the I/O APICs and the local vector table entry of the Local
+ * APIC timer have a mask bit.  The interprocessor and software vectors are
+ * delivered by a write to the interrupt command register and there is nothing
+ * which masks them.
  */
 rtems_status_code bsp_interrupt_vector_disable(rtems_vector_number vector)
 {
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
+
+  if (amd64_is_gsi(vector)) {
+    amd64_gsi_disable(vector);
+    return RTEMS_SUCCESSFUL;
+  }
 
   if (vector != BSP_VECTOR_APIC_TIMER) {
     return RTEMS_UNSATISFIED;
@@ -283,6 +443,17 @@ rtems_status_code bsp_interrupt_get_attributes(
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
 
   attributes->is_maskable = true;
+
+  if (amd64_is_gsi(vector)) {
+    attributes->can_enable = true;
+    attributes->maybe_enable = true;
+    attributes->can_disable = true;
+    attributes->maybe_disable = true;
+    attributes->trigger_signal = amd64_gsi_get_trigger_signal(vector);
+    attributes->cleared_by_acknowledge = !amd64_gsi_is_level_triggered(vector);
+    return RTEMS_SUCCESSFUL;
+  }
+
   attributes->can_raise = true;
   attributes->cleared_by_acknowledge = true;
 #ifdef RTEMS_SMP
@@ -304,16 +475,28 @@ rtems_status_code bsp_interrupt_is_pending(
   bool               *pending
 )
 {
+  uint8_t idt_vector;
+
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
   bsp_interrupt_assert(pending != NULL);
 
-  *pending = lapic_is_pending(amd64_get_idt_vector(vector));
+  /*
+   * The pending state is the state of the Local APIC of the executing
+   * processor.  A global system interrupt without an IDT vector is not
+   * pending.
+   */
+  idt_vector = amd64_get_idt_vector(vector);
+  *pending = idt_vector != 0 && lapic_is_pending(idt_vector);
   return RTEMS_SUCCESSFUL;
 }
 
 rtems_status_code bsp_interrupt_raise(rtems_vector_number vector)
 {
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
+
+  if (amd64_is_gsi(vector)) {
+    return RTEMS_UNSATISFIED;
+  }
 
   lapic_raise_self(amd64_get_idt_vector(vector));
   return RTEMS_SUCCESSFUL;
@@ -335,7 +518,9 @@ rtems_status_code bsp_interrupt_vector_is_enabled(
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
   bsp_interrupt_assert(enabled != NULL);
 
-  if (vector == BSP_VECTOR_APIC_TIMER) {
+  if (amd64_is_gsi(vector)) {
+    *enabled = amd64_gsis[vector].enabled;
+  } else if (vector == BSP_VECTOR_APIC_TIMER) {
     *enabled = !lapic_timer_is_masked();
   } else {
     *enabled = true;
@@ -347,6 +532,11 @@ rtems_status_code bsp_interrupt_vector_is_enabled(
 rtems_status_code bsp_interrupt_vector_enable(rtems_vector_number vector)
 {
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
+
+  if (amd64_is_gsi(vector)) {
+    amd64_gsi_enable(vector);
+    return RTEMS_SUCCESSFUL;
+  }
 
   if (vector != BSP_VECTOR_APIC_TIMER) {
     return RTEMS_UNSATISFIED;
@@ -385,6 +575,10 @@ rtems_status_code bsp_interrupt_raise_on(
 )
 {
   bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
+
+  if (amd64_is_gsi(vector)) {
+    return RTEMS_UNSATISFIED;
+  }
 
   lapic_send_ipi(cpu_index, amd64_get_idt_vector(vector));
   return RTEMS_SUCCESSFUL;

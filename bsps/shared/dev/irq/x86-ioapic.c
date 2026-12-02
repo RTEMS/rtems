@@ -84,7 +84,6 @@ ioapic_t ioapic_create(struct ioapic *ioapic, struct ioapic_intsrc *pins,
     for (intpin = ioapic->io_pins, i = 0; i < ioapic->numpins; intpin++, i++) {
         intpin->intpin = i;
         intpin->irq = intbase + i;
-        intpin->vector = intbase + i + BSP_IRQ_VECTOR_BASE;
         intpin->cpu = cpu_id;
         intpin->masked = true;
 
@@ -101,10 +100,42 @@ ioapic_t ioapic_create(struct ioapic *ioapic, struct ioapic_intsrc *pins,
     return ioapic;
 }
 
+static uint32_t ioapic_get_entry_low(const struct ioapic_intsrc *intpin)
+{
+    uint32_t low;
+
+    low = IOAPIC_REDTBL_DESTPHY | IOAPIC_REDTBL_DELFIXED | intpin->vector;
+
+    if (intpin->edge_triggered)
+        low |= IOAPIC_REDTBL_TRGREDG;
+    else
+        low |= IOAPIC_REDTBL_TRGRLVL;
+
+    if (intpin->active_high)
+        low |= IOAPIC_REDTBL_INTAHI;
+    else
+        low |= IOAPIC_REDTBL_INTALO;
+
+    if (intpin->masked)
+        low |= IOAPIC_REDTBL_INTMSET;
+
+    return low;
+}
+
+/* The caller owns the lock of the I/O APIC */
+static void ioapic_write_entry(ioapic_t ioapic,
+                               const struct ioapic_intsrc *intpin)
+{
+    ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_HI(intpin->intpin),
+                 (uint32_t)intpin->cpu << APIC_ID_SHIFT);
+    ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_LO(intpin->intpin),
+                 ioapic_get_entry_low(intpin));
+}
+
 void ioapic_register(ioapic_t ioapic)
 {
     struct ioapic_intsrc *intpin;
-    uint32_t low, high;
+    uint32_t low;
     uint32_t i;
 
     if (ioapic == NULL)
@@ -113,8 +144,6 @@ void ioapic_register(ioapic_t ioapic)
     rtems_interrupt_lock_context lock_context;
     rtems_interrupt_lock_acquire(&ioapic->lock, &lock_context);
     for (intpin = ioapic->io_pins, i = 0; i < ioapic->numpins; intpin++, i++) {
-
-
         /*
          * Skip disabled pins and pins with no vector assigned.
          * Ensure they are masked in hardware.
@@ -127,32 +156,7 @@ void ioapic_register(ioapic_t ioapic)
             continue;
         }
 
-        low = IOAPIC_REDTBL_DESTPHY;
-        high = (uint32_t)intpin->cpu << APIC_ID_SHIFT;
-
-        /* Program trigger mode */
-        if (intpin->edge_triggered)
-            low |= IOAPIC_REDTBL_TRGREDG;
-        else
-            low |= IOAPIC_REDTBL_TRGRLVL;
-
-        /* Program polarity */
-        if (intpin->active_high)
-            low |= IOAPIC_REDTBL_INTAHI;
-        else
-            low |= IOAPIC_REDTBL_INTALO;
-
-        /* Mask state */
-        if (intpin->masked)
-            low |= IOAPIC_REDTBL_INTMSET;
-
-        /* Fixed delivery with the assigned vector */
-        low |= IOAPIC_REDTBL_DELFIXED | intpin->vector;
-
-        /* Write the values to the I/O APIC */
-        ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_HI(intpin->intpin), high);
-        ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_LO(intpin->intpin), low);
-
+        ioapic_write_entry(ioapic, intpin);
     }
     rtems_interrupt_lock_release(&ioapic->lock, &lock_context);
 }
@@ -199,4 +203,44 @@ int ioapic_set_polarity(ioapic_t ioapic, uint8_t intpin, bool active_high)
     }
     ioapic->io_pins[intpin].active_high = active_high;
     return 0;
+}
+
+bool ioapic_is_disabled(ioapic_t ioapic, uint8_t intpin)
+{
+    return ioapic->io_pins[intpin].disabled;
+}
+
+bool ioapic_is_edge_triggered(ioapic_t ioapic, uint8_t intpin)
+{
+    return ioapic->io_pins[intpin].edge_triggered;
+}
+
+bool ioapic_is_active_high(ioapic_t ioapic, uint8_t intpin)
+{
+    return ioapic->io_pins[intpin].active_high;
+}
+
+void ioapic_set_vector(ioapic_t ioapic, uint8_t intpin, uint8_t vector)
+{
+    rtems_interrupt_lock_context lock_context;
+    struct ioapic_intsrc *pin;
+
+    pin = &ioapic->io_pins[intpin];
+    rtems_interrupt_lock_acquire(&ioapic->lock, &lock_context);
+    pin->vector = vector;
+    ioapic_write_entry(ioapic, pin);
+    rtems_interrupt_lock_release(&ioapic->lock, &lock_context);
+}
+
+void ioapic_set_masked(ioapic_t ioapic, uint8_t intpin, bool masked)
+{
+    rtems_interrupt_lock_context lock_context;
+    struct ioapic_intsrc *pin;
+
+    pin = &ioapic->io_pins[intpin];
+    rtems_interrupt_lock_acquire(&ioapic->lock, &lock_context);
+    pin->masked = masked;
+    ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_LO(intpin),
+                 ioapic_get_entry_low(pin));
+    rtems_interrupt_lock_release(&ioapic->lock, &lock_context);
 }
