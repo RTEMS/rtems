@@ -171,10 +171,36 @@ struct ioapic {
     uint32_t intbase;
     uint8_t numintr;
     bool haseoi;
-    struct ioapic_intsrc io_pins[];
+    uint32_t numpins;
+    struct ioapic_intsrc *io_pins;
 };
 
-ioapic_t ioapic_create(uint32_t addr, uint8_t cpu_id, uint8_t apic_id, uint32_t intbase);
+/**
+ * @brief Creates the I/O APIC in the storage of the caller and masks all its
+ *   pins.
+ *
+ * The I/O APIC keeps a state for its first pins up to the pin capacity.  The
+ * other pins stay masked.
+ *
+ * @param ioapic is the storage of the I/O APIC.
+ *
+ * @param pins is the storage of the pin states.
+ *
+ * @param pin_capacity is the count of pin states which fit into the storage.
+ *
+ * @param addr is the physical address of the I/O APIC registers.
+ *
+ * @param cpu_id is the Local APIC ID of the target processor.
+ *
+ * @param apic_id is the I/O APIC ID.
+ *
+ * @param intbase is the first global system interrupt of the I/O APIC.
+ *
+ * @return Returns the I/O APIC, or NULL if the I/O APIC does not respond.
+ */
+ioapic_t ioapic_create(struct ioapic *ioapic, struct ioapic_intsrc *pins,
+                       uint32_t pin_capacity, uint32_t addr, uint8_t cpu_id,
+                       uint8_t apic_id, uint32_t intbase);
 
 void ioapic_register(ioapic_t ioapic);
 

@@ -39,7 +39,6 @@
 #include <dev/irq/x86-ioapic.h>
 #include <rtems.h>
 #include <rtems/score/cpu.h>
-#include <stdlib.h>
 
 static uint32_t ioapic_read(volatile uint32_t *ioapic_base, uint32_t reg)
 {
@@ -53,13 +52,13 @@ static void ioapic_write(volatile uint32_t *ioapic_base, uint32_t reg, uint32_t 
     ioapic_base[IOAPIC_IOWIN] = value;
 }
 
-ioapic_t ioapic_create(uint32_t addr, uint8_t cpu_id, uint8_t apic_id, uint32_t intbase)
+ioapic_t ioapic_create(struct ioapic *ioapic, struct ioapic_intsrc *pins,
+                       uint32_t pin_capacity, uint32_t addr, uint8_t cpu_id,
+                       uint8_t apic_id, uint32_t intbase)
 {
-    struct ioapic *ioapic;
     struct ioapic_intsrc *intpin;
     uint32_t value;
     uint32_t i, numintr;
-    size_t intsrc_size;
 
     value = ioapic_read((volatile uint32_t *)(uintptr_t)addr, IOAPIC_VER);
 
@@ -68,18 +67,21 @@ ioapic_t ioapic_create(uint32_t addr, uint8_t cpu_id, uint8_t apic_id, uint32_t 
     }
 
     numintr = ((value & IOAPIC_VER_MAXREDIR) >> IOAPIC_VER_SHIFT) + 1;
-    intsrc_size = sizeof(struct ioapic_intsrc) * numintr;
-    ioapic = calloc(1, sizeof(struct ioapic) + intsrc_size);
-    if (ioapic == NULL) {
-        return NULL;
-    }
     ioapic->base_addr = (volatile uint32_t *)(uintptr_t)addr;
     ioapic->apic_id = apic_id;
     ioapic->intbase = intbase;
     ioapic->numintr = numintr;
     ioapic->haseoi = (value & IOAPIC_VER_VERSION) >= 0x20;
+    ioapic->numpins = numintr < pin_capacity ? numintr : pin_capacity;
+    ioapic->io_pins = pins;
 
-    for (intpin = ioapic->io_pins, i = 0; i < numintr; intpin++, i++) {
+    for (i = 0; i < numintr; i++) {
+        value = ioapic_read(ioapic->base_addr, IOAPIC_REDTBL_LO(i));
+        ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_LO(i),
+                     value | IOAPIC_REDTBL_INTMSET);
+    }
+
+    for (intpin = ioapic->io_pins, i = 0; i < ioapic->numpins; intpin++, i++) {
         intpin->intpin = i;
         intpin->irq = intbase + i;
         intpin->vector = intbase + i + BSP_IRQ_VECTOR_BASE;
@@ -93,10 +95,6 @@ ioapic_t ioapic_create(uint32_t addr, uint8_t cpu_id, uint8_t apic_id, uint32_t 
             intpin->active_high = false;
             intpin->edge_triggered = false;
         }
-
-        value = ioapic_read(ioapic->base_addr, IOAPIC_REDTBL_LO(i));
-        ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_LO(i),
-                     value | IOAPIC_REDTBL_INTMSET);
     }
 
     rtems_interrupt_lock_initialize(&ioapic->lock, "IOAPIC");
@@ -114,7 +112,7 @@ void ioapic_register(ioapic_t ioapic)
 
     rtems_interrupt_lock_context lock_context;
     rtems_interrupt_lock_acquire(&ioapic->lock, &lock_context);
-    for (intpin = ioapic->io_pins, i = 0; i < ioapic->numintr; intpin++, i++) {
+    for (intpin = ioapic->io_pins, i = 0; i < ioapic->numpins; intpin++, i++) {
 
 
         /*
@@ -161,7 +159,7 @@ void ioapic_register(ioapic_t ioapic)
 
 int ioapic_remap_irq(ioapic_t ioapic, uint8_t intpin, uint32_t irq)
 {
-    if (intpin >= ioapic->numintr) {
+    if (intpin >= ioapic->numpins) {
         return -1;
     }
     ioapic->io_pins[intpin].irq = irq;
@@ -170,7 +168,7 @@ int ioapic_remap_irq(ioapic_t ioapic, uint8_t intpin, uint32_t irq)
 
 int ioapic_get_irq(ioapic_t ioapic, uint8_t intpin)
 {
-    if (intpin >= ioapic->numintr) {
+    if (intpin >= ioapic->numpins) {
         return -1;
     }
     return ioapic->io_pins[intpin].irq;
@@ -178,7 +176,7 @@ int ioapic_get_irq(ioapic_t ioapic, uint8_t intpin)
 
 int ioapic_disable_vector(ioapic_t ioapic, uint8_t intpin)
 {
-    if (intpin >= ioapic->numintr) {
+    if (intpin >= ioapic->numpins) {
         return -1;
     }
     ioapic->io_pins[intpin].disabled = true;
@@ -187,7 +185,7 @@ int ioapic_disable_vector(ioapic_t ioapic, uint8_t intpin)
 
 int ioapic_set_triggermode(ioapic_t ioapic, uint8_t intpin, bool edge_triggered)
 {
-    if (intpin >= ioapic->numintr) {
+    if (intpin >= ioapic->numpins) {
         return -1;
     }
     ioapic->io_pins[intpin].edge_triggered = edge_triggered;
@@ -196,7 +194,7 @@ int ioapic_set_triggermode(ioapic_t ioapic, uint8_t intpin, bool edge_triggered)
 
 int ioapic_set_polarity(ioapic_t ioapic, uint8_t intpin, bool active_high)
 {
-    if (intpin >= ioapic->numintr) {
+    if (intpin >= ioapic->numpins) {
         return -1;
     }
     ioapic->io_pins[intpin].active_high = active_high;

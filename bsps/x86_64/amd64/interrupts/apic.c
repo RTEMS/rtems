@@ -41,16 +41,25 @@
 #include <dev/irq/x86-ioapic.h>
 #include <errno.h>
 #include <pic.h>
+#include <rtems/bspIo.h>
 #include <rtems/score/idt.h>
 
 extern void apic_spurious_handler(void);
 
 volatile uint32_t* bsp_lapic_base;
 
+/* Maximum count of I/O APICs */
+#define AMD64_IOAPIC_COUNT_MAX 16
+
 static struct {
   ioapic_t ioapic;
   uint8_t gsi_base;
-} ioapics[IOAPIC_MAX_IOAPICS];
+} ioapics[AMD64_IOAPIC_COUNT_MAX];
+
+static struct ioapic ioapic_storage[AMD64_IOAPIC_COUNT_MAX];
+
+/* The pin states are indexed by the global system interrupt */
+static struct ioapic_intsrc ioapic_pins[AMD64_INTERRUPT_GSI_COUNT];
 static uint8_t ioapic_count = 0;
 
 #ifdef RTEMS_SMP
@@ -259,10 +268,29 @@ static void madt_subtables_handler(ACPI_SUBTABLE_HEADER* entry)
       break;
     case ACPI_MADT_TYPE_IO_APIC: {
       ACPI_MADT_IO_APIC* ioapic_entry = (ACPI_MADT_IO_APIC*) entry;
-      if (ioapic_count >= IOAPIC_MAX_IOAPICS) {
+      uint32_t gsi_base = ioapic_entry->GlobalIrqBase;
+      uint32_t pin_capacity = 0;
+      struct ioapic_intsrc *pins = NULL;
+
+      if (ioapic_count >= AMD64_IOAPIC_COUNT_MAX) {
+        printk("APIC: ignore I/O APIC %u\n", ioapic_entry->Id);
         break;
       }
-      ioapic_t ioapic = ioapic_create(ioapic_entry->Address, lapic_get_id(), ioapic_entry->Id, ioapic_entry->GlobalIrqBase);
+
+      if (gsi_base < AMD64_INTERRUPT_GSI_COUNT) {
+        pin_capacity = AMD64_INTERRUPT_GSI_COUNT - gsi_base;
+        pins = &ioapic_pins[gsi_base];
+      }
+
+      ioapic_t ioapic = ioapic_create(
+        &ioapic_storage[ioapic_count],
+        pins,
+        pin_capacity,
+        ioapic_entry->Address,
+        lapic_get_id(),
+        ioapic_entry->Id,
+        gsi_base
+      );
       if (ioapic == NULL) {
         break;
       }
