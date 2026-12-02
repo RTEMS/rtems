@@ -254,6 +254,23 @@ void ioapic_set_vector(ioapic_t ioapic, uint8_t intpin, uint8_t vector)
     rtems_interrupt_lock_release(&ioapic->lock, &lock_context);
 }
 
+void ioapic_set_destination(ioapic_t ioapic, uint8_t intpin, uint8_t apic_id)
+{
+    rtems_interrupt_lock_context lock_context;
+    struct ioapic_intsrc *pin;
+
+    pin = &ioapic->io_pins[intpin];
+    rtems_interrupt_lock_acquire(&ioapic->lock, &lock_context);
+    pin->cpu = apic_id;
+
+    if (pin->vector != 0) {
+        ioapic_write(ioapic->base_addr, IOAPIC_REDTBL_HI(intpin),
+                     (uint32_t)apic_id << APIC_ID_SHIFT);
+    }
+
+    rtems_interrupt_lock_release(&ioapic->lock, &lock_context);
+}
+
 void ioapic_set_masked(ioapic_t ioapic, uint8_t intpin, bool masked)
 {
     rtems_interrupt_lock_context lock_context;

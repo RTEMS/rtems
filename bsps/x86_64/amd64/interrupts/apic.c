@@ -581,6 +581,16 @@ bool apic_get_gsi_pin(uint32_t gsi, ioapic_t *ioapic, uint8_t *pin)
   return madt_find_interrupt(gsi, ioapic, pin) == 0;
 }
 
+uint8_t lapic_get_processor_id(uint32_t cpu_index)
+{
+#ifdef RTEMS_SMP
+  return cpu_to_lapic_map[cpu_index];
+#else
+  (void) cpu_index;
+  return lapic_get_id();
+#endif
+}
+
 #ifdef RTEMS_SMP
 uint32_t lapic_get_num_of_procesors(void)
 {

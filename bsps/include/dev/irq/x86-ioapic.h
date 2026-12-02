@@ -264,6 +264,20 @@ bool ioapic_is_active_high(ioapic_t ioapic, uint8_t intpin);
 void ioapic_set_vector(ioapic_t ioapic, uint8_t intpin, uint8_t vector);
 
 /**
+ * @brief Sets the destination of the pin.
+ *
+ * The call writes only the destination of the redirection entry.  The mask
+ * state of the pin stays as it is.
+ *
+ * @param ioapic is the I/O APIC.
+ *
+ * @param intpin is the pin.  It shall be less than the pin count.
+ *
+ * @param apic_id is the Local APIC ID of the target processor.
+ */
+void ioapic_set_destination(ioapic_t ioapic, uint8_t intpin, uint8_t apic_id);
+
+/**
  * @brief Masks or unmasks the pin.
  *
  * @param ioapic is the I/O APIC.

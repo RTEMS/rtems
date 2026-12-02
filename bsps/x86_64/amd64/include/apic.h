@@ -256,6 +256,15 @@ bool lapic_is_pending(uint32_t vector);
  */
 bool apic_get_gsi_pin(uint32_t gsi, ioapic_t *ioapic, uint8_t *pin);
 
+/**
+ * @brief Gets the Local APIC ID of the processor.
+ *
+ * @param cpu_index is the index of the processor.
+ *
+ * @return Returns the Local APIC ID of the processor.
+ */
+uint8_t lapic_get_processor_id(uint32_t cpu_index);
+
 #ifdef RTEMS_SMP
 /**
  * @brief Retrieves the number of available processors in the system

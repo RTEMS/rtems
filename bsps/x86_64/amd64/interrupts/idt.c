@@ -119,6 +119,9 @@ typedef struct {
 
   /* True, if the global system interrupt is enabled */
   bool enabled;
+
+  /* Index of the target processor */
+  uint32_t cpu_index;
 } amd64_gsi_control;
 
 static amd64_gsi_control amd64_gsis[AMD64_INTERRUPT_GSI_COUNT];
@@ -502,6 +505,10 @@ rtems_status_code bsp_interrupt_get_attributes(
     attributes->maybe_disable = true;
     attributes->trigger_signal = amd64_gsi_get_trigger_signal(vector);
     attributes->cleared_by_acknowledge = !amd64_gsi_is_level_triggered(vector);
+#ifdef RTEMS_SMP
+    attributes->can_get_affinity = true;
+    attributes->can_set_affinity = true;
+#endif
     return RTEMS_SUCCESSFUL;
   }
 
@@ -598,26 +605,57 @@ rtems_status_code bsp_interrupt_vector_enable(rtems_vector_number vector)
 }
 
 #ifdef RTEMS_SMP
-/* TODO: See #5121 */
+/*
+ * A global system interrupt has exactly one target processor.  The Local APIC
+ * vectors belong to the processor which raises or receives them.
+ */
 rtems_status_code bsp_interrupt_get_affinity(
   rtems_vector_number  vector,
   Processor_mask      *affinity
 )
 {
-  (void) vector;
-  _Processor_mask_From_index( affinity, 0 );
-  return RTEMS_UNSATISFIED;
+  bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
+
+  if (!amd64_is_gsi(vector)) {
+    return RTEMS_UNSATISFIED;
+  }
+
+  _Processor_mask_From_index(affinity, amd64_gsis[vector].cpu_index);
+  return RTEMS_SUCCESSFUL;
 }
 
-/* TODO: See #5121 */
+/* The first processor of the affinity set becomes the target processor */
 rtems_status_code bsp_interrupt_set_affinity(
   rtems_vector_number   vector,
   const Processor_mask *affinity
 )
 {
-  (void) vector;
-  (void) affinity;
-  return RTEMS_UNSATISFIED;
+  rtems_interrupt_lock_context lock_context;
+  amd64_gsi_control           *gsi;
+  uint32_t                     cpu_index;
+
+  bsp_interrupt_assert(bsp_interrupt_is_valid_vector(vector));
+
+  if (!amd64_is_gsi(vector)) {
+    return RTEMS_UNSATISFIED;
+  }
+
+  cpu_index = 0;
+
+  while (!_Processor_mask_Is_set(affinity, cpu_index)) {
+    ++cpu_index;
+  }
+
+  gsi = &amd64_gsis[vector];
+  rtems_interrupt_lock_acquire(&amd64_interrupt_lock, &lock_context);
+  gsi->cpu_index = cpu_index;
+  ioapic_set_destination(
+    gsi->ioapic,
+    gsi->pin,
+    lapic_get_processor_id(cpu_index)
+  );
+  rtems_interrupt_lock_release(&amd64_interrupt_lock, &lock_context);
+  return RTEMS_SUCCESSFUL;
 }
 
 rtems_status_code bsp_interrupt_raise_on(
