@@ -308,6 +308,11 @@ void _SMP_Unicast_action(
  * before the call this function are visible to all other online processors.
  *
  * Simply calls _SMP_Othercast_action() with an empty multicast action.
+ *
+ * The caller must ensure that no thread dispatch can happen during the call of
+ * this function.  Otherwise, the executing thread can migrate while it waits
+ * and perform the job of another processor.  The function can then return
+ * before this other processor performed its job.
  */
 void _SMP_Synchronize( void );
 
