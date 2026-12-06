@@ -40,6 +40,57 @@ NOTE: Other than the 'samples' directory these tests are intended
        The results of these test are reported in the Fact Sheets
        and Supplental Manuals.
 
+    ada
+
+       This directory contains Ada versions of some of the sample,
+       single processor, multiprocessor and timing tests.
+
+    benchmarks
+
+       This directory contains the Dhrystone, Linpack and Whetstone
+       benchmark programs.
+
+    fstests
+
+       This directory contains the RTEMS File System Test Suite.
+       The tests in this directory test the file systems supported
+       by RTEMS, such as IMFS, DOSFS, RFS and JFFS2.
+
+    libtests
+
+       This directory contains tests for the libraries provided with
+       RTEMS, for example the stack checker.
+
+    psxtmtests
+
+       This directory contains the RTEMS POSIX Timing Test Suite.
+       The tests in this directory are used to measure the execution
+       time of POSIX API directives.
+
+    rhealstone
+
+       This directory contains an implementation of the Rhealstone
+       benchmarks, which measure real-time performance such as task
+       switch time and interrupt latency.
+
+    smptests
+
+       This directory contains the RTEMS SMP Test Suite. The tests in
+       this directory test the symmetric multiprocessing support in
+       RTEMS.
+
+    unit
+
+       This directory contains unit tests for individual modules, for
+       example the CRC, base64 and red-black tree support.
+
+    validation
+
+       This directory contains the RTEMS Validation Test Suite. The
+       tests in this directory validate RTEMS against its specification.
+       They are generated from the specification and should not be
+       edited by hand.
+
 
 
 RTEMS Testsuite Configuration
