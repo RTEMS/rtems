@@ -52,7 +52,6 @@ struct s_mem
   unsigned int dcsize;
 };
 
-void bsp_start( void );
 void clear_cache( void *address, size_t n );
 void get_mem_info( struct s_mem *mem );
 
