@@ -64,7 +64,7 @@ static void lapic_timer_isr(void *param)
   Clock_isr(param);
 }
 
-#ifdef RTEMS_SMP
+#if defined(RTEMS_SMP) && !defined(CLOCK_DRIVER_USE_ONLY_BOOT_PROCESSOR)
 static void smp_lapic_timer_enable(void* arg)
 {
   uint32_t* lapic_reload_value = (uint32_t*) arg;
@@ -96,7 +96,7 @@ void amd64_clock_driver_initialize(void)
 
   /* Setup and initialize the Local APIC timer */
   uint32_t lapic_reload_value = lapic_timer_calc_ticks(irq_ticks_per_sec);
-#ifdef RTEMS_SMP
+#if defined(RTEMS_SMP) && !defined(CLOCK_DRIVER_USE_ONLY_BOOT_PROCESSOR)
   _SMP_Broadcast_action(smp_lapic_timer_enable, &lapic_reload_value);
 #else
   lapic_timer_enable(lapic_reload_value);
