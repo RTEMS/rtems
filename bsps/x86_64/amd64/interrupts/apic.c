@@ -81,7 +81,8 @@ static void madt_subtables_handler(ACPI_SUBTABLE_HEADER* entry)
       ACPI_MADT_LOCAL_APIC* lapic_entry = (ACPI_MADT_LOCAL_APIC*) entry;
 
       if (lapic_count >= xAPIC_MAX_APIC_ID + 1 ||
-          lapic_get_id() == lapic_entry->Id) {
+          lapic_get_id() == lapic_entry->Id ||
+          (lapic_entry->LapicFlags & ACPI_MADT_ENABLED) == 0) {
         break;
       }
 
