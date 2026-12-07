@@ -1212,7 +1212,9 @@ void FLEXSPI_TransferHandleIRQ(FLEXSPI_Type *base, flexspi_handle_t *handle)
 
 #if defined(FSL_DRIVER_TRANSFER_DOUBLE_WEAK_IRQ) && FSL_DRIVER_TRANSFER_DOUBLE_WEAK_IRQ
 #if defined(FLEXSPI)
+#ifndef __rtems__
 void FLEXSPI_DriverIRQHandler(void);
+#endif
 void FLEXSPI_DriverIRQHandler(void)
 {
     s_flexspiIsr(FLEXSPI, s_flexspiHandle[0]);
@@ -1221,7 +1223,9 @@ void FLEXSPI_DriverIRQHandler(void)
 #endif
 
 #if defined(FLEXSPI0)
+#ifndef __rtems__
 void FLEXSPI0_DriverIRQHandler(void);
+#endif
 void FLEXSPI0_DriverIRQHandler(void)
 {
     s_flexspiIsr(FLEXSPI0, s_flexspiHandle[0]);
@@ -1229,7 +1233,9 @@ void FLEXSPI0_DriverIRQHandler(void)
 }
 #endif
 #if defined(FLEXSPI1)
+#ifndef __rtems__
 void FLEXSPI1_DriverIRQHandler(void);
+#endif
 void FLEXSPI1_DriverIRQHandler(void)
 {
     s_flexspiIsr(FLEXSPI1, s_flexspiHandle[1]);
@@ -1238,7 +1244,9 @@ void FLEXSPI1_DriverIRQHandler(void)
 #endif
 
 #if defined(LSIO__FLEXSPI0)
+#ifndef __rtems__
 void LSIO_OCTASPI0_INT_DriverIRQHandler(void);
+#endif
 void LSIO_OCTASPI0_INT_DriverIRQHandler(void)
 {
     s_flexspiIsr(LSIO__FLEXSPI0, s_flexspiHandle[0]);
@@ -1246,7 +1254,9 @@ void LSIO_OCTASPI0_INT_DriverIRQHandler(void)
 }
 #endif
 #if defined(LSIO__FLEXSPI1)
+#ifndef __rtems__
 void LSIO_OCTASPI1_INT_DriverIRQHandler(void);
+#endif
 void LSIO_OCTASPI1_INT_DriverIRQHandler(void)
 {
     s_flexspiIsr(LSIO__FLEXSPI1, s_flexspiHandle[1]);
@@ -1256,7 +1266,9 @@ void LSIO_OCTASPI1_INT_DriverIRQHandler(void)
 
 #if defined(FSL_FEATURE_FLEXSPI_HAS_SHARED_IRQ0_IRQ1) && FSL_FEATURE_FLEXSPI_HAS_SHARED_IRQ0_IRQ1
 
+#ifndef __rtems__
 void FLEXSPI0_FLEXSPI1_DriverIRQHandler(void);
+#endif
 void FLEXSPI0_FLEXSPI1_DriverIRQHandler(void)
 {
     /* If handle is registered, treat the transfer function is enabled. */

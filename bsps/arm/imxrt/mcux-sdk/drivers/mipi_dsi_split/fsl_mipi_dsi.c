@@ -1435,7 +1435,9 @@ void DSI_TransferHandleIRQ(const MIPI_DSI_Type *base, dsi_handle_t *handle)
 }
 
 #if defined(DSI_HOST)
+#ifndef __rtems__
 void MIPI_DSI_DriverIRQHandler(void);
+#endif
 void MIPI_DSI_DriverIRQHandler(void)
 {
     /* The first parameter is not used, use the peripheral address defined in

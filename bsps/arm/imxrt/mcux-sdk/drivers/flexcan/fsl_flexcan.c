@@ -4481,7 +4481,9 @@ void FLEXCAN_TransferHandleIRQ(CAN_Type *base, flexcan_handle_t *handle)
 }
 
 #if defined(CAN0)
+#ifndef __rtems__
 void CAN0_DriverIRQHandler(void);
+#endif
 void CAN0_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[0]);
@@ -4492,7 +4494,9 @@ void CAN0_DriverIRQHandler(void)
 #endif
 
 #if defined(CAN1)
+#ifndef __rtems__
 void CAN1_DriverIRQHandler(void);
+#endif
 void CAN1_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[1]);
@@ -4503,7 +4507,9 @@ void CAN1_DriverIRQHandler(void)
 #endif
 
 #if defined(CAN2)
+#ifndef __rtems__
 void CAN2_DriverIRQHandler(void);
+#endif
 void CAN2_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[2]);
@@ -4514,7 +4520,9 @@ void CAN2_DriverIRQHandler(void)
 #endif
 
 #if defined(CAN3)
+#ifndef __rtems__
 void CAN3_DriverIRQHandler(void);
+#endif
 void CAN3_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[3]);
@@ -4525,7 +4533,9 @@ void CAN3_DriverIRQHandler(void)
 #endif
 
 #if defined(CAN4)
+#ifndef __rtems__
 void CAN4_DriverIRQHandler(void);
+#endif
 void CAN4_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[4]);
@@ -4536,7 +4546,9 @@ void CAN4_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__CAN0)
+#ifndef __rtems__
 void DMA_FLEXCAN0_INT_DriverIRQHandler(void);
+#endif
 void DMA_FLEXCAN0_INT_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[FLEXCAN_GetInstance(DMA__CAN0)]);
@@ -4547,7 +4559,9 @@ void DMA_FLEXCAN0_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__CAN1)
+#ifndef __rtems__
 void DMA_FLEXCAN1_INT_DriverIRQHandler(void);
+#endif
 void DMA_FLEXCAN1_INT_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[FLEXCAN_GetInstance(DMA__CAN1)]);
@@ -4558,7 +4572,9 @@ void DMA_FLEXCAN1_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__CAN2)
+#ifndef __rtems__
 void DMA_FLEXCAN2_INT_DriverIRQHandler(void);
+#endif
 void DMA_FLEXCAN2_INT_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[FLEXCAN_GetInstance(DMA__CAN2)]);
@@ -4569,7 +4585,9 @@ void DMA_FLEXCAN2_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__CAN0)
+#ifndef __rtems__
 void ADMA_FLEXCAN0_INT_DriverIRQHandler(void);
+#endif
 void ADMA_FLEXCAN0_INT_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[FLEXCAN_GetInstance(ADMA__CAN0)]);
@@ -4580,7 +4598,9 @@ void ADMA_FLEXCAN0_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__CAN1)
+#ifndef __rtems__
 void ADMA_FLEXCAN1_INT_DriverIRQHandler(void);
+#endif
 void ADMA_FLEXCAN1_INT_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[FLEXCAN_GetInstance(ADMA__CAN1)]);
@@ -4591,7 +4611,9 @@ void ADMA_FLEXCAN1_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__CAN2)
+#ifndef __rtems__
 void ADMA_FLEXCAN2_INT_DriverIRQHandler(void);
+#endif
 void ADMA_FLEXCAN2_INT_DriverIRQHandler(void)
 {
     assert(NULL != s_flexcanHandle[FLEXCAN_GetInstance(ADMA__CAN2)]);
@@ -4602,7 +4624,9 @@ void ADMA_FLEXCAN2_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(FLEXCAN1)
+#ifndef __rtems__
 void CAN_FD1_DriverIRQHandler(void)
+#endif
 {
     assert(NULL != s_flexcanHandle[1]);
 

@@ -2432,7 +2432,9 @@ static void LPI2C_CommonIRQHandler(LPI2C_Type *base, uint32_t instance)
 
 #if defined(LPI2C0)
 /* Implementation of LPI2C0 handler named in startup code. */
+#ifndef __rtems__
 void LPI2C0_DriverIRQHandler(void);
+#endif
 void LPI2C0_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(LPI2C0, 0U);
@@ -2441,7 +2443,9 @@ void LPI2C0_DriverIRQHandler(void)
 
 #if defined(LPI2C1)
 /* Implementation of LPI2C1 handler named in startup code. */
+#ifndef __rtems__
 void LPI2C1_DriverIRQHandler(void);
+#endif
 void LPI2C1_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(LPI2C1, 1U);
@@ -2450,7 +2454,9 @@ void LPI2C1_DriverIRQHandler(void)
 
 #if defined(LPI2C2)
 /* Implementation of LPI2C2 handler named in startup code. */
+#ifndef __rtems__
 void LPI2C2_DriverIRQHandler(void);
+#endif
 void LPI2C2_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(LPI2C2, 2U);
@@ -2459,7 +2465,9 @@ void LPI2C2_DriverIRQHandler(void)
 
 #if defined(LPI2C3)
 /* Implementation of LPI2C3 handler named in startup code. */
+#ifndef __rtems__
 void LPI2C3_DriverIRQHandler(void);
+#endif
 void LPI2C3_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(LPI2C3, 3U);
@@ -2468,7 +2476,9 @@ void LPI2C3_DriverIRQHandler(void)
 
 #if defined(LPI2C4)
 /* Implementation of LPI2C4 handler named in startup code. */
+#ifndef __rtems__
 void LPI2C4_DriverIRQHandler(void);
+#endif
 void LPI2C4_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(LPI2C4, 4U);
@@ -2477,7 +2487,9 @@ void LPI2C4_DriverIRQHandler(void)
 
 #if defined(LPI2C5)
 /* Implementation of LPI2C5 handler named in startup code. */
+#ifndef __rtems__
 void LPI2C5_DriverIRQHandler(void);
+#endif
 void LPI2C5_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(LPI2C5, 5U);
@@ -2486,7 +2498,9 @@ void LPI2C5_DriverIRQHandler(void)
 
 #if defined(LPI2C6)
 /* Implementation of LPI2C6 handler named in startup code. */
+#ifndef __rtems__
 void LPI2C6_DriverIRQHandler(void);
+#endif
 void LPI2C6_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(LPI2C6, 6U);
@@ -2495,7 +2509,9 @@ void LPI2C6_DriverIRQHandler(void)
 
 #if defined(CM4_0__LPI2C)
 /* Implementation of CM4_0__LPI2C handler named in startup code. */
+#ifndef __rtems__
 void M4_0_LPI2C_DriverIRQHandler(void);
+#endif
 void M4_0_LPI2C_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(CM4_0__LPI2C, LPI2C_GetInstance(CM4_0__LPI2C));
@@ -2504,7 +2520,9 @@ void M4_0_LPI2C_DriverIRQHandler(void)
 
 #if defined(CM4__LPI2C)
 /* Implementation of CM4__LPI2C handler named in startup code. */
+#ifndef __rtems__
 void M4_LPI2C_DriverIRQHandler(void);
+#endif
 void M4_LPI2C_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(CM4__LPI2C, LPI2C_GetInstance(CM4__LPI2C));
@@ -2513,7 +2531,9 @@ void M4_LPI2C_DriverIRQHandler(void)
 
 #if defined(CM4_1__LPI2C)
 /* Implementation of CM4_1__LPI2C handler named in startup code. */
+#ifndef __rtems__
 void M4_1_LPI2C_DriverIRQHandler(void);
+#endif
 void M4_1_LPI2C_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(CM4_1__LPI2C, LPI2C_GetInstance(CM4_1__LPI2C));
@@ -2522,7 +2542,9 @@ void M4_1_LPI2C_DriverIRQHandler(void)
 
 #if defined(DMA__LPI2C0)
 /* Implementation of DMA__LPI2C0 handler named in startup code. */
+#ifndef __rtems__
 void DMA_I2C0_INT_DriverIRQHandler(void);
+#endif
 void DMA_I2C0_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(DMA__LPI2C0, LPI2C_GetInstance(DMA__LPI2C0));
@@ -2531,7 +2553,9 @@ void DMA_I2C0_INT_DriverIRQHandler(void)
 
 #if defined(DMA__LPI2C1)
 /* Implementation of DMA__LPI2C1 handler named in startup code. */
+#ifndef __rtems__
 void DMA_I2C1_INT_DriverIRQHandler(void);
+#endif
 void DMA_I2C1_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(DMA__LPI2C1, LPI2C_GetInstance(DMA__LPI2C1));
@@ -2540,7 +2564,9 @@ void DMA_I2C1_INT_DriverIRQHandler(void)
 
 #if defined(DMA__LPI2C2)
 /* Implementation of DMA__LPI2C2 handler named in startup code. */
+#ifndef __rtems__
 void DMA_I2C2_INT_DriverIRQHandler(void);
+#endif
 void DMA_I2C2_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(DMA__LPI2C2, LPI2C_GetInstance(DMA__LPI2C2));
@@ -2549,7 +2575,9 @@ void DMA_I2C2_INT_DriverIRQHandler(void)
 
 #if defined(DMA__LPI2C3)
 /* Implementation of DMA__LPI2C3 handler named in startup code. */
+#ifndef __rtems__
 void DMA_I2C3_INT_DriverIRQHandler(void);
+#endif
 void DMA_I2C3_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(DMA__LPI2C3, LPI2C_GetInstance(DMA__LPI2C3));
@@ -2558,7 +2586,9 @@ void DMA_I2C3_INT_DriverIRQHandler(void)
 
 #if defined(DMA__LPI2C4)
 /* Implementation of DMA__LPI2C3 handler named in startup code. */
+#ifndef __rtems__
 void DMA_I2C4_INT_DriverIRQHandler(void);
+#endif
 void DMA_I2C4_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(DMA__LPI2C4, LPI2C_GetInstance(DMA__LPI2C4));
@@ -2567,7 +2597,9 @@ void DMA_I2C4_INT_DriverIRQHandler(void)
 
 #if defined(ADMA__LPI2C0)
 /* Implementation of DMA__LPI2C0 handler named in startup code. */
+#ifndef __rtems__
 void ADMA_I2C0_INT_DriverIRQHandler(void);
+#endif
 void ADMA_I2C0_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(ADMA__LPI2C0, LPI2C_GetInstance(ADMA__LPI2C0));
@@ -2576,7 +2608,9 @@ void ADMA_I2C0_INT_DriverIRQHandler(void)
 
 #if defined(ADMA__LPI2C1)
 /* Implementation of DMA__LPI2C1 handler named in startup code. */
+#ifndef __rtems__
 void ADMA_I2C1_INT_DriverIRQHandler(void);
+#endif
 void ADMA_I2C1_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(ADMA__LPI2C1, LPI2C_GetInstance(ADMA__LPI2C1));
@@ -2585,7 +2619,9 @@ void ADMA_I2C1_INT_DriverIRQHandler(void)
 
 #if defined(ADMA__LPI2C2)
 /* Implementation of DMA__LPI2C2 handler named in startup code. */
+#ifndef __rtems__
 void ADMA_I2C2_INT_DriverIRQHandler(void);
+#endif
 void ADMA_I2C2_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(ADMA__LPI2C2, LPI2C_GetInstance(ADMA__LPI2C2));
@@ -2594,7 +2630,9 @@ void ADMA_I2C2_INT_DriverIRQHandler(void)
 
 #if defined(ADMA__LPI2C3)
 /* Implementation of DMA__LPI2C3 handler named in startup code. */
+#ifndef __rtems__
 void ADMA_I2C3_INT_DriverIRQHandler(void);
+#endif
 void ADMA_I2C3_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(ADMA__LPI2C3, LPI2C_GetInstance(ADMA__LPI2C3));
@@ -2603,7 +2641,9 @@ void ADMA_I2C3_INT_DriverIRQHandler(void)
 
 #if defined(ADMA__LPI2C4)
 /* Implementation of DMA__LPI2C3 handler named in startup code. */
+#ifndef __rtems__
 void ADMA_I2C4_INT_DriverIRQHandler(void);
+#endif
 void ADMA_I2C4_INT_DriverIRQHandler(void)
 {
     LPI2C_CommonIRQHandler(ADMA__LPI2C4, LPI2C_GetInstance(ADMA__LPI2C4));

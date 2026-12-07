@@ -1929,7 +1929,9 @@ void DMA1_715_DriverIRQHandler(void)
 /* 32 channels (Shared): k80 */
 #if defined(FSL_FEATURE_EDMA_MODULE_CHANNEL) && FSL_FEATURE_EDMA_MODULE_CHANNEL == 32U
 #if defined(DMA0)
+#ifndef __rtems__
 void DMA0_DMA16_DriverIRQHandler(void);
+#endif
 void DMA0_DMA16_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 0U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -1943,7 +1945,9 @@ void DMA0_DMA16_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA1_DMA17_DriverIRQHandler(void);
+#endif
 void DMA1_DMA17_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 1U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -1957,7 +1961,9 @@ void DMA1_DMA17_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA2_DMA18_DriverIRQHandler(void);
+#endif
 void DMA2_DMA18_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 2U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -1971,7 +1977,9 @@ void DMA2_DMA18_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA3_DMA19_DriverIRQHandler(void);
+#endif
 void DMA3_DMA19_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 3U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -1985,7 +1993,9 @@ void DMA3_DMA19_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA4_DMA20_DriverIRQHandler(void);
+#endif
 void DMA4_DMA20_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 4U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -1999,7 +2009,9 @@ void DMA4_DMA20_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA5_DMA21_DriverIRQHandler(void);
+#endif
 void DMA5_DMA21_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 5U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2013,7 +2025,9 @@ void DMA5_DMA21_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA6_DMA22_DriverIRQHandler(void);
+#endif
 void DMA6_DMA22_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 6U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2027,7 +2041,9 @@ void DMA6_DMA22_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA7_DMA23_DriverIRQHandler(void);
+#endif
 void DMA7_DMA23_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 7U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2041,7 +2057,9 @@ void DMA7_DMA23_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA8_DMA24_DriverIRQHandler(void);
+#endif
 void DMA8_DMA24_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 8U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2055,7 +2073,9 @@ void DMA8_DMA24_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA9_DMA25_DriverIRQHandler(void);
+#endif
 void DMA9_DMA25_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 9U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2069,7 +2089,9 @@ void DMA9_DMA25_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA10_DMA26_DriverIRQHandler(void);
+#endif
 void DMA10_DMA26_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 10U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2083,7 +2105,9 @@ void DMA10_DMA26_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA11_DMA27_DriverIRQHandler(void);
+#endif
 void DMA11_DMA27_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 11U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2097,7 +2121,9 @@ void DMA11_DMA27_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA12_DMA28_DriverIRQHandler(void);
+#endif
 void DMA12_DMA28_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 12U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2111,7 +2137,9 @@ void DMA12_DMA28_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA13_DMA29_DriverIRQHandler(void);
+#endif
 void DMA13_DMA29_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 13U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2125,7 +2153,9 @@ void DMA13_DMA29_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA14_DMA30_DriverIRQHandler(void);
+#endif
 void DMA14_DMA30_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 14U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2139,7 +2169,9 @@ void DMA14_DMA30_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA15_DMA31_DriverIRQHandler(void);
+#endif
 void DMA15_DMA31_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 15U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2154,7 +2186,9 @@ void DMA15_DMA31_DriverIRQHandler(void)
 }
 
 #else
+#ifndef __rtems__
 void DMA0_DMA16_DriverIRQHandler(void);
+#endif
 void DMA0_DMA16_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 0U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2168,7 +2202,9 @@ void DMA0_DMA16_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA1_DMA17_DriverIRQHandler(void);
+#endif
 void DMA1_DMA17_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 1U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2182,7 +2218,9 @@ void DMA1_DMA17_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA2_DMA18_DriverIRQHandler(void);
+#endif
 void DMA2_DMA18_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 2U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2196,7 +2234,9 @@ void DMA2_DMA18_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA3_DMA19_DriverIRQHandler(void);
+#endif
 void DMA3_DMA19_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 3U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2210,7 +2250,9 @@ void DMA3_DMA19_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA4_DMA20_DriverIRQHandler(void);
+#endif
 void DMA4_DMA20_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 4U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2224,7 +2266,9 @@ void DMA4_DMA20_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA5_DMA21_DriverIRQHandler(void);
+#endif
 void DMA5_DMA21_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 5U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2238,7 +2282,9 @@ void DMA5_DMA21_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA6_DMA22_DriverIRQHandler(void);
+#endif
 void DMA6_DMA22_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 6U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2252,7 +2298,9 @@ void DMA6_DMA22_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA7_DMA23_DriverIRQHandler(void);
+#endif
 void DMA7_DMA23_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 7U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2266,7 +2314,9 @@ void DMA7_DMA23_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA8_DMA24_DriverIRQHandler(void);
+#endif
 void DMA8_DMA24_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 8U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2280,7 +2330,9 @@ void DMA8_DMA24_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA9_DMA25_DriverIRQHandler(void);
+#endif
 void DMA9_DMA25_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 9U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2294,7 +2346,9 @@ void DMA9_DMA25_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA10_DMA26_DriverIRQHandler(void);
+#endif
 void DMA10_DMA26_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 10U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2308,7 +2362,9 @@ void DMA10_DMA26_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA11_DMA27_DriverIRQHandler(void);
+#endif
 void DMA11_DMA27_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 11U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2322,7 +2378,9 @@ void DMA11_DMA27_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA12_DMA28_DriverIRQHandler(void);
+#endif
 void DMA12_DMA28_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 12U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2336,7 +2394,9 @@ void DMA12_DMA28_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA13_DMA29_DriverIRQHandler(void);
+#endif
 void DMA13_DMA29_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 13U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2350,7 +2410,9 @@ void DMA13_DMA29_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA14_DMA30_DriverIRQHandler(void);
+#endif
 void DMA14_DMA30_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 14U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2364,7 +2426,9 @@ void DMA14_DMA30_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA15_DMA31_DriverIRQHandler(void);
+#endif
 void DMA15_DMA31_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA1, 15U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2387,7 +2451,9 @@ void DMA15_DMA31_DriverIRQHandler(void)
 /* 32 channels (Shared): MCIMX7U5_M4 */
 #if defined(FSL_FEATURE_EDMA_MODULE_CHANNEL) && (FSL_FEATURE_EDMA_MODULE_CHANNEL == 32U)
 
+#ifndef __rtems__
 void DMA0_0_4_DriverIRQHandler(void);
+#endif
 void DMA0_0_4_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 0U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2401,7 +2467,9 @@ void DMA0_0_4_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_1_5_DriverIRQHandler(void);
+#endif
 void DMA0_1_5_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 1U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2415,7 +2483,9 @@ void DMA0_1_5_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_2_6_DriverIRQHandler(void);
+#endif
 void DMA0_2_6_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 2U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2429,7 +2499,9 @@ void DMA0_2_6_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_3_7_DriverIRQHandler(void);
+#endif
 void DMA0_3_7_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 3U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2443,7 +2515,9 @@ void DMA0_3_7_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_8_12_DriverIRQHandler(void);
+#endif
 void DMA0_8_12_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 8U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2457,7 +2531,9 @@ void DMA0_8_12_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_9_13_DriverIRQHandler(void);
+#endif
 void DMA0_9_13_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 9U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2471,7 +2547,9 @@ void DMA0_9_13_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_10_14_DriverIRQHandler(void);
+#endif
 void DMA0_10_14_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 10U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2485,7 +2563,9 @@ void DMA0_10_14_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_11_15_DriverIRQHandler(void);
+#endif
 void DMA0_11_15_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 11U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2499,7 +2579,9 @@ void DMA0_11_15_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_16_20_DriverIRQHandler(void);
+#endif
 void DMA0_16_20_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 16U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2513,7 +2595,9 @@ void DMA0_16_20_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_17_21_DriverIRQHandler(void);
+#endif
 void DMA0_17_21_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 17U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2527,7 +2611,9 @@ void DMA0_17_21_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_18_22_DriverIRQHandler(void);
+#endif
 void DMA0_18_22_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 18U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2541,7 +2627,9 @@ void DMA0_18_22_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_19_23_DriverIRQHandler(void);
+#endif
 void DMA0_19_23_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 19U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2555,7 +2643,9 @@ void DMA0_19_23_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_24_28_DriverIRQHandler(void);
+#endif
 void DMA0_24_28_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 24U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2569,7 +2659,9 @@ void DMA0_24_28_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_25_29_DriverIRQHandler(void);
+#endif
 void DMA0_25_29_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 25U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2583,7 +2675,9 @@ void DMA0_25_29_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_26_30_DriverIRQHandler(void);
+#endif
 void DMA0_26_30_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 26U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2597,7 +2691,9 @@ void DMA0_26_30_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA0_27_31_DriverIRQHandler(void);
+#endif
 void DMA0_27_31_DriverIRQHandler(void)
 {
     if ((EDMA_GetChannelStatusFlags(DMA0, 27U) & (uint32_t)kEDMA_InterruptFlag) != 0U)
@@ -2618,28 +2714,36 @@ void DMA0_27_31_DriverIRQHandler(void)
 /* 4 channels (No Shared): kv10  */
 #if defined(FSL_FEATURE_EDMA_MODULE_CHANNEL) && (FSL_FEATURE_EDMA_MODULE_CHANNEL > 0)
 
+#ifndef __rtems__
 void DMA0_DriverIRQHandler(void);
+#endif
 void DMA0_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[0]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA1_DriverIRQHandler(void);
+#endif
 void DMA1_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[1]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA2_DriverIRQHandler(void);
+#endif
 void DMA2_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[2]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA3_DriverIRQHandler(void);
+#endif
 void DMA3_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[3]);
@@ -2649,28 +2753,36 @@ void DMA3_DriverIRQHandler(void)
 /* 8 channels (No Shared) */
 #if defined(FSL_FEATURE_EDMA_MODULE_CHANNEL) && (FSL_FEATURE_EDMA_MODULE_CHANNEL > 4U)
 
+#ifndef __rtems__
 void DMA4_DriverIRQHandler(void);
+#endif
 void DMA4_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[4]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA5_DriverIRQHandler(void);
+#endif
 void DMA5_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[5]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA6_DriverIRQHandler(void);
+#endif
 void DMA6_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[6]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA7_DriverIRQHandler(void);
+#endif
 void DMA7_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[7]);
@@ -2681,56 +2793,72 @@ void DMA7_DriverIRQHandler(void)
 /* 16 channels (No Shared) */
 #if defined(FSL_FEATURE_EDMA_MODULE_CHANNEL) && (FSL_FEATURE_EDMA_MODULE_CHANNEL > 8U)
 
+#ifndef __rtems__
 void DMA8_DriverIRQHandler(void);
+#endif
 void DMA8_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[8]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA9_DriverIRQHandler(void);
+#endif
 void DMA9_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[9]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA10_DriverIRQHandler(void);
+#endif
 void DMA10_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[10]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA11_DriverIRQHandler(void);
+#endif
 void DMA11_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[11]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA12_DriverIRQHandler(void);
+#endif
 void DMA12_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[12]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA13_DriverIRQHandler(void);
+#endif
 void DMA13_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[13]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA14_DriverIRQHandler(void);
+#endif
 void DMA14_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[14]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA15_DriverIRQHandler(void);
+#endif
 void DMA15_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[15]);
@@ -2741,112 +2869,144 @@ void DMA15_DriverIRQHandler(void)
 /* 32 channels (No Shared) */
 #if defined(FSL_FEATURE_EDMA_MODULE_CHANNEL) && (FSL_FEATURE_EDMA_MODULE_CHANNEL > 16U)
 
+#ifndef __rtems__
 void DMA16_DriverIRQHandler(void);
+#endif
 void DMA16_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[16]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA17_DriverIRQHandler(void);
+#endif
 void DMA17_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[17]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA18_DriverIRQHandler(void);
+#endif
 void DMA18_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[18]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA19_DriverIRQHandler(void);
+#endif
 void DMA19_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[19]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA20_DriverIRQHandler(void);
+#endif
 void DMA20_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[20]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA21_DriverIRQHandler(void);
+#endif
 void DMA21_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[21]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA22_DriverIRQHandler(void);
+#endif
 void DMA22_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[22]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA23_DriverIRQHandler(void);
+#endif
 void DMA23_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[23]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA24_DriverIRQHandler(void);
+#endif
 void DMA24_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[24]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA25_DriverIRQHandler(void);
+#endif
 void DMA25_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[25]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA26_DriverIRQHandler(void);
+#endif
 void DMA26_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[26]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA27_DriverIRQHandler(void);
+#endif
 void DMA27_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[27]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA28_DriverIRQHandler(void);
+#endif
 void DMA28_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[28]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA29_DriverIRQHandler(void);
+#endif
 void DMA29_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[29]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA30_DriverIRQHandler(void);
+#endif
 void DMA30_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[30]);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void DMA31_DriverIRQHandler(void);
+#endif
 void DMA31_DriverIRQHandler(void)
 {
     EDMA_HandleIRQ(s_EDMAHandle[31]);

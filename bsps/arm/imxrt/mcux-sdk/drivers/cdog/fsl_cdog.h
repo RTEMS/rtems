@@ -137,7 +137,9 @@ typedef uint32_t secure_counter_t;
  * API
  *******************************************************************************/
 
+#ifndef __rtems__
 extern void CDOG_DriverIRQHandler(void);
+#endif
 
 #if defined(__cplusplus)
 extern "C" {

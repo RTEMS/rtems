@@ -32,6 +32,7 @@ typedef void (*sai_rx_isr_t)(I2S_Type *base, sai_handle_t *saiHandle);
 
 /*! @brief check flag avalibility */
 #define IS_SAI_FLAG_SET(reg, flag) (((reg) & ((uint32_t)flag)) != 0UL)
+#ifndef __rtems__
 /*******************************************************************************
  * Prototypes
  ******************************************************************************/
@@ -44,7 +45,9 @@ typedef void (*sai_rx_isr_t)(I2S_Type *base, sai_handle_t *saiHandle);
  * @param statusFlag status flag to check.
  */
 static bool SAI_RxGetEnabledInterruptStatus(I2S_Type *base, uint32_t enableFlag, uint32_t statusFlag);
+#endif
 
+#ifndef __rtems__
 /*!
  * @brief sai get tx enabled interrupt status.
  *
@@ -54,6 +57,7 @@ static bool SAI_RxGetEnabledInterruptStatus(I2S_Type *base, uint32_t enableFlag,
  * @param statusFlag status flag to check.
  */
 static bool SAI_TxGetEnabledInterruptStatus(I2S_Type *base, uint32_t enableFlag, uint32_t statusFlag);
+#endif
 
 /*!
  * @brief Set the master clock divider.
@@ -3631,7 +3635,9 @@ void ADMA_SAI5_INT_DriverIRQHandler(void)
 #endif /* ADMA__SAI5 */
 
 #if defined(SAI0)
+#ifndef __rtems__
 void SAI0_DriverIRQHandler(void);
+#endif
 void SAI0_DriverIRQHandler(void)
 {
 #if defined(FSL_FEATURE_SAI_HAS_FIFO) && (FSL_FEATURE_SAI_HAS_FIFO)
@@ -3659,7 +3665,9 @@ void SAI0_DriverIRQHandler(void)
 #endif /* SAI0 */
 
 #if defined(SAI1)
+#ifndef __rtems__
 void SAI1_DriverIRQHandler(void);
+#endif
 void SAI1_DriverIRQHandler(void)
 {
 #if defined(FSL_FEATURE_SAI_HAS_FIFO) && (FSL_FEATURE_SAI_HAS_FIFO)
@@ -3687,7 +3695,9 @@ void SAI1_DriverIRQHandler(void)
 #endif /* SAI1 */
 
 #if defined(SAI2)
+#ifndef __rtems__
 void SAI2_DriverIRQHandler(void);
+#endif
 void SAI2_DriverIRQHandler(void)
 {
 #if defined(FSL_FEATURE_SAI_HAS_FIFO) && (FSL_FEATURE_SAI_HAS_FIFO)
@@ -3715,7 +3725,9 @@ void SAI2_DriverIRQHandler(void)
 #endif /* SAI2 */
 
 #if defined(SAI3)
+#ifndef __rtems__
 void SAI3_DriverIRQHandler(void);
+#endif
 void SAI3_DriverIRQHandler(void)
 {
 #if defined(FSL_FEATURE_SAI_HAS_FIFO) && (FSL_FEATURE_SAI_HAS_FIFO)
@@ -3741,7 +3753,9 @@ void SAI3_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void SAI3_TX_DriverIRQHandler(void);
+#endif
 void SAI3_TX_DriverIRQHandler(void)
 {
     assert(s_saiHandle[3][0] != NULL);
@@ -3749,7 +3763,9 @@ void SAI3_TX_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void SAI3_RX_DriverIRQHandler(void);
+#endif
 void SAI3_RX_DriverIRQHandler(void)
 {
     assert(s_saiHandle[3][1] != NULL);
@@ -3759,7 +3775,9 @@ void SAI3_RX_DriverIRQHandler(void)
 #endif /* SAI3 */
 
 #if defined(SAI4)
+#ifndef __rtems__
 void SAI4_DriverIRQHandler(void);
+#endif
 void SAI4_DriverIRQHandler(void)
 {
 #if defined(FSL_FEATURE_SAI_HAS_FIFO) && (FSL_FEATURE_SAI_HAS_FIFO)
@@ -3787,7 +3805,9 @@ void SAI4_DriverIRQHandler(void)
 #endif /* SAI4 */
 
 #if defined(SAI5)
+#ifndef __rtems__
 void SAI5_DriverIRQHandler(void);
+#endif
 void SAI5_DriverIRQHandler(void)
 {
 #if defined(FSL_FEATURE_SAI_HAS_FIFO) && (FSL_FEATURE_SAI_HAS_FIFO)
@@ -3815,7 +3835,9 @@ void SAI5_DriverIRQHandler(void)
 #endif /* SAI5 */
 
 #if defined(SAI6)
+#ifndef __rtems__
 void SAI6_DriverIRQHandler(void);
+#endif
 void SAI6_DriverIRQHandler(void)
 {
 #if defined(FSL_FEATURE_SAI_HAS_FIFO) && (FSL_FEATURE_SAI_HAS_FIFO)

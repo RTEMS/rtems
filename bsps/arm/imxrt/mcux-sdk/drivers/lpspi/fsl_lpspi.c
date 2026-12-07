@@ -2309,7 +2309,9 @@ static void LPSPI_CommonIRQHandler(LPSPI_Type *base, void *param)
 }
 
 #if defined(LPSPI0)
+#ifndef __rtems__
 void LPSPI0_DriverIRQHandler(void);
+#endif
 void LPSPI0_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[0] != NULL);
@@ -2318,7 +2320,9 @@ void LPSPI0_DriverIRQHandler(void)
 #endif
 
 #if defined(LPSPI1)
+#ifndef __rtems__
 void LPSPI1_DriverIRQHandler(void);
+#endif
 void LPSPI1_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[1] != NULL);
@@ -2327,7 +2331,9 @@ void LPSPI1_DriverIRQHandler(void)
 #endif
 
 #if defined(LPSPI2)
+#ifndef __rtems__
 void LPSPI2_DriverIRQHandler(void);
+#endif
 void LPSPI2_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[2] != NULL);
@@ -2336,7 +2342,9 @@ void LPSPI2_DriverIRQHandler(void)
 #endif
 
 #if defined(LPSPI3)
+#ifndef __rtems__
 void LPSPI3_DriverIRQHandler(void);
+#endif
 void LPSPI3_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[3] != NULL);
@@ -2345,7 +2353,9 @@ void LPSPI3_DriverIRQHandler(void)
 #endif
 
 #if defined(LPSPI4)
+#ifndef __rtems__
 void LPSPI4_DriverIRQHandler(void);
+#endif
 void LPSPI4_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[4] != NULL);
@@ -2354,7 +2364,9 @@ void LPSPI4_DriverIRQHandler(void)
 #endif
 
 #if defined(LPSPI5)
+#ifndef __rtems__
 void LPSPI5_DriverIRQHandler(void);
+#endif
 void LPSPI5_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[5] != NULL);
@@ -2363,7 +2375,9 @@ void LPSPI5_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__LPSPI0)
+#ifndef __rtems__
 void DMA_SPI0_INT_DriverIRQHandler(void);
+#endif
 void DMA_SPI0_INT_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[LPSPI_GetInstance(DMA__LPSPI0)] != NULL);
@@ -2372,7 +2386,9 @@ void DMA_SPI0_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__LPSPI1)
+#ifndef __rtems__
 void DMA_SPI1_INT_DriverIRQHandler(void);
+#endif
 void DMA_SPI1_INT_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[LPSPI_GetInstance(DMA__LPSPI1)] != NULL);
@@ -2380,7 +2396,9 @@ void DMA_SPI1_INT_DriverIRQHandler(void)
 }
 #endif
 #if defined(DMA__LPSPI2)
+#ifndef __rtems__
 void DMA_SPI2_INT_DriverIRQHandler(void);
+#endif
 void DMA_SPI2_INT_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[LPSPI_GetInstance(DMA__LPSPI2)] != NULL);
@@ -2389,7 +2407,9 @@ void DMA_SPI2_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__LPSPI3)
+#ifndef __rtems__
 void DMA_SPI3_INT_DriverIRQHandler(void);
+#endif
 void DMA_SPI3_INT_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[LPSPI_GetInstance(DMA__LPSPI3)] != NULL);
@@ -2398,7 +2418,9 @@ void DMA_SPI3_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__LPSPI0)
+#ifndef __rtems__
 void ADMA_SPI0_INT_DriverIRQHandler(void);
+#endif
 void ADMA_SPI0_INT_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[LPSPI_GetInstance(ADMA__LPSPI0)] != NULL);
@@ -2407,7 +2429,9 @@ void ADMA_SPI0_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__LPSPI1)
+#ifndef __rtems__
 void ADMA_SPI1_INT_DriverIRQHandler(void);
+#endif
 void ADMA_SPI1_INT_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[LPSPI_GetInstance(ADMA__LPSPI1)] != NULL);
@@ -2415,7 +2439,9 @@ void ADMA_SPI1_INT_DriverIRQHandler(void)
 }
 #endif
 #if defined(ADMA__LPSPI2)
+#ifndef __rtems__
 void ADMA_SPI2_INT_DriverIRQHandler(void);
+#endif
 void ADMA_SPI2_INT_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[LPSPI_GetInstance(ADMA__LPSPI2)] != NULL);
@@ -2424,7 +2450,9 @@ void ADMA_SPI2_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__LPSPI3)
+#ifndef __rtems__
 void ADMA_SPI3_INT_DriverIRQHandler(void);
+#endif
 void ADMA_SPI3_INT_DriverIRQHandler(void)
 {
     assert(s_lpspiHandle[LPSPI_GetInstance(ADMA__LPSPI3)] != NULL);

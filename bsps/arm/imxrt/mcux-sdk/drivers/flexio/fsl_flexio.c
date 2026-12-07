@@ -396,37 +396,49 @@ static void FLEXIO_CommonIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void FLEXIO_DriverIRQHandler(void);
+#endif
 void FLEXIO_DriverIRQHandler(void)
 {
     FLEXIO_CommonIRQHandler();
 }
 
+#ifndef __rtems__
 void FLEXIO0_DriverIRQHandler(void);
+#endif
 void FLEXIO0_DriverIRQHandler(void)
 {
     FLEXIO_CommonIRQHandler();
 }
 
+#ifndef __rtems__
 void FLEXIO1_DriverIRQHandler(void);
+#endif
 void FLEXIO1_DriverIRQHandler(void)
 {
     FLEXIO_CommonIRQHandler();
 }
 
+#ifndef __rtems__
 void UART2_FLEXIO_DriverIRQHandler(void);
+#endif
 void UART2_FLEXIO_DriverIRQHandler(void)
 {
     FLEXIO_CommonIRQHandler();
 }
 
+#ifndef __rtems__
 void FLEXIO2_DriverIRQHandler(void);
+#endif
 void FLEXIO2_DriverIRQHandler(void)
 {
     FLEXIO_CommonIRQHandler();
 }
 
+#ifndef __rtems__
 void FLEXIO3_DriverIRQHandler(void);
+#endif
 void FLEXIO3_DriverIRQHandler(void)
 {
     FLEXIO_CommonIRQHandler();

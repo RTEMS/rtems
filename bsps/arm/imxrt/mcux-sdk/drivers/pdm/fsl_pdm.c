@@ -913,7 +913,9 @@ void PDM_EnableHwvadInterruptCallback(PDM_Type *base, pdm_hwvad_callback_t vadCa
 }
 
 #if (defined PDM)
+#ifndef __rtems__
 void PDM_HWVAD_EVENT_DriverIRQHandler(void);
+#endif
 void PDM_HWVAD_EVENT_DriverIRQHandler(void)
 {
     if ((PDM_GetHwvadInterruptStatusFlags(PDM) & (uint32_t)kPDM_HwvadStatusVoiceDetectFlag) != 0U)
@@ -938,7 +940,9 @@ void PDM_HWVAD_EVENT_DriverIRQHandler(void)
 }
 
 #if !(defined FSL_FEATURE_PDM_HAS_NO_INDEPENDENT_ERROR_IRQ && FSL_FEATURE_PDM_HAS_NO_INDEPENDENT_ERROR_IRQ)
+#ifndef __rtems__
 void PDM_HWVAD_ERROR_DriverIRQHandler(void);
+#endif
 void PDM_HWVAD_ERROR_DriverIRQHandler(void)
 {
     PDM_ClearHwvadInterruptStatusFlags(PDM, (uint32_t)kPDM_HwvadStatusInputSaturation);
@@ -953,7 +957,9 @@ void PDM_HWVAD_ERROR_DriverIRQHandler(void)
 #endif
 
 #if defined(PDM)
+#ifndef __rtems__
 void PDM_EVENT_DriverIRQHandler(void);
+#endif
 void PDM_EVENT_DriverIRQHandler(void)
 {
     assert(s_pdmHandle[0] != NULL);

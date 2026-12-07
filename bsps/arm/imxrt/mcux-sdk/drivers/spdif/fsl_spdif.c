@@ -838,7 +838,9 @@ void SPDIF_TransferRxHandleIRQ(SPDIF_Type *base, spdif_handle_t *handle)
 }
 
 #if defined(SPDIF)
+#ifndef __rtems__
 void SPDIF_DriverIRQHandler(void);
+#endif
 void SPDIF_DriverIRQHandler(void)
 {
     if ((s_spdifHandle[0][0] != NULL) && (s_spdifTxIsr != NULL))

@@ -2452,7 +2452,9 @@ void USDHC_TransferHandleIRQ(USDHC_Type *base, usdhc_handle_t *handle)
 }
 
 #ifdef USDHC0
+#ifndef __rtems__
 void USDHC0_DriverIRQHandler(void);
+#endif
 void USDHC0_DriverIRQHandler(void)
 {
     s_usdhcIsr(s_usdhcBase[0U], s_usdhcHandle[0U]);
@@ -2461,7 +2463,9 @@ void USDHC0_DriverIRQHandler(void)
 #endif
 
 #ifdef USDHC1
+#ifndef __rtems__
 void USDHC1_DriverIRQHandler(void);
+#endif
 void USDHC1_DriverIRQHandler(void)
 {
     s_usdhcIsr(s_usdhcBase[1U], s_usdhcHandle[1U]);
@@ -2470,7 +2474,9 @@ void USDHC1_DriverIRQHandler(void)
 #endif
 
 #ifdef USDHC2
+#ifndef __rtems__
 void USDHC2_DriverIRQHandler(void);
+#endif
 void USDHC2_DriverIRQHandler(void)
 {
     s_usdhcIsr(s_usdhcBase[2U], s_usdhcHandle[2U]);

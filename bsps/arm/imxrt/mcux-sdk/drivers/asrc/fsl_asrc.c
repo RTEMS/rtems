@@ -1011,7 +1011,9 @@ void ASRC_TransferHandleIRQ(ASRC_Type *base, asrc_handle_t *handle)
 }
 
 #if defined ASRC
+#ifndef __rtems__
 void ASRC_DriverIRQHandler(void);
+#endif
 void ASRC_DriverIRQHandler(void)
 {
     /* channel PAIR A interrupt handling*/

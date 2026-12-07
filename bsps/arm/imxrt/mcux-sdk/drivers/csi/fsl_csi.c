@@ -1399,7 +1399,9 @@ void CSI_FragModeTransferHandleIRQ(CSI_Type *base, csi_frag_handle_t *handle)
 #endif /* CSI_DRIVER_FRAG_MODE */
 
 #if defined(CSI)
+#ifndef __rtems__
 void CSI_DriverIRQHandler(void);
+#endif
 void CSI_DriverIRQHandler(void)
 {
     s_csiIsr(CSI, s_csiHandle[0]);
@@ -1408,7 +1410,9 @@ void CSI_DriverIRQHandler(void)
 #endif
 
 #if defined(CSI0)
+#ifndef __rtems__
 void CSI0_DriverIRQHandler(void);
+#endif
 void CSI0_DriverIRQHandler(void)
 {
     s_csiIsr(CSI, s_csiHandle[0]);

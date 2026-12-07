@@ -3835,21 +3835,27 @@ void ENET_ErrIRQHandler(ENET_Type *base)
     }
 }
 
+#ifndef __rtems__
 void ENET_Transmit_DriverIRQHandler(void);
+#endif
 void ENET_Transmit_DriverIRQHandler(void)
 {
     ENET_TxIRQHandler(ENET);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void ENET_Receive_DriverIRQHandler(void);
+#endif
 void ENET_Receive_DriverIRQHandler(void)
 {
     ENET_RxIRQHandler(ENET);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void ENET_Error_DriverIRQHandler(void);
+#endif
 void ENET_Error_DriverIRQHandler(void)
 {
     ENET_ErrIRQHandler(ENET);
@@ -3857,13 +3863,17 @@ void ENET_Error_DriverIRQHandler(void)
 }
 #else
 
+#ifndef __rtems__
 void ENET_MAC0_Rx_Tx_Done1_DriverIRQHandler(void);
+#endif
 void ENET_MAC0_Rx_Tx_Done1_DriverIRQHandler(void)
 {
     ENET_CommonFrame1IRQHandler(ENET);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void ENET_MAC0_Rx_Tx_Done2_DriverIRQHandler(void);
+#endif
 void ENET_MAC0_Rx_Tx_Done2_DriverIRQHandler(void)
 {
     ENET_CommonFrame2IRQHandler(ENET);
@@ -3871,14 +3881,18 @@ void ENET_MAC0_Rx_Tx_Done2_DriverIRQHandler(void)
 }
 #endif
 
+#ifndef __rtems__
 void ENET_DriverIRQHandler(void);
+#endif
 void ENET_DriverIRQHandler(void)
 {
     ENET_CommonFrame0IRQHandler(ENET);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void ENET_1588_Timer_DriverIRQHandler(void);
+#endif
 void ENET_1588_Timer_DriverIRQHandler(void)
 {
     ENET_Ptp1588IRQHandler(ENET);
@@ -3887,7 +3901,9 @@ void ENET_1588_Timer_DriverIRQHandler(void)
 #endif /* ENET */
 
 #if defined(ENET1)
+#ifndef __rtems__
 void ENET1_DriverIRQHandler(void);
+#endif
 void ENET1_DriverIRQHandler(void)
 {
     ENET_CommonFrame0IRQHandler(ENET1);
@@ -3896,14 +3912,18 @@ void ENET1_DriverIRQHandler(void)
 #endif /* ENET1 */
 
 #if defined(ENET2)
+#ifndef __rtems__
 void ENET2_DriverIRQHandler(void);
+#endif
 void ENET2_DriverIRQHandler(void)
 {
     ENET_CommonFrame0IRQHandler(ENET2);
     SDK_ISR_EXIT_BARRIER;
 }
 
+#ifndef __rtems__
 void ENET2_1588_Timer_DriverIRQHandler(void);
+#endif
 void ENET2_1588_Timer_DriverIRQHandler(void)
 {
     ENET_Ptp1588IRQHandler(ENET2);
@@ -3912,26 +3932,34 @@ void ENET2_1588_Timer_DriverIRQHandler(void)
 #endif /* ENET2 */
 
 #if defined(CONNECTIVITY__ENET0)
+#ifndef __rtems__
 void CONNECTIVITY_ENET0_FRAME0_EVENT_INT_DriverIRQHandler(void);
+#endif
 void CONNECTIVITY_ENET0_FRAME0_EVENT_INT_DriverIRQHandler(void)
 {
     ENET_CommonFrame0IRQHandler(CONNECTIVITY__ENET0);
     SDK_ISR_EXIT_BARRIER;
 }
 #if FSL_FEATURE_ENET_QUEUE > 1
+#ifndef __rtems__
 void CONNECTIVITY_ENET0_FRAME1_INT_DriverIRQHandler(void);
+#endif
 void CONNECTIVITY_ENET0_FRAME1_INT_DriverIRQHandler(void)
 {
     ENET_CommonFrame1IRQHandler(CONNECTIVITY__ENET0);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void CONNECTIVITY_ENET0_FRAME2_INT_DriverIRQHandler(void);
+#endif
 void CONNECTIVITY_ENET0_FRAME2_INT_DriverIRQHandler(void)
 {
     ENET_CommonFrame2IRQHandler(CONNECTIVITY__ENET0);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void CONNECTIVITY_ENET0_TIMER_INT_DriverIRQHandler(void);
+#endif
 void CONNECTIVITY_ENET0_TIMER_INT_DriverIRQHandler(void)
 {
     ENET_Ptp1588IRQHandler(CONNECTIVITY__ENET0);
@@ -3940,26 +3968,34 @@ void CONNECTIVITY_ENET0_TIMER_INT_DriverIRQHandler(void)
 #endif /* FSL_FEATURE_ENET_QUEUE > 1 */
 #endif /* CONNECTIVITY__ENET0 */
 #if defined(CONNECTIVITY__ENET1)
+#ifndef __rtems__
 void CONNECTIVITY_ENET1_FRAME0_EVENT_INT_DriverIRQHandler(void);
+#endif
 void CONNECTIVITY_ENET1_FRAME0_EVENT_INT_DriverIRQHandler(void)
 {
     ENET_CommonFrame0IRQHandler(CONNECTIVITY__ENET1);
     SDK_ISR_EXIT_BARRIER;
 }
 #if FSL_FEATURE_ENET_QUEUE > 1
+#ifndef __rtems__
 void CONNECTIVITY_ENET1_FRAME1_INT_DriverIRQHandler(void);
+#endif
 void CONNECTIVITY_ENET1_FRAME1_INT_DriverIRQHandler(void)
 {
     ENET_CommonFrame1IRQHandler(CONNECTIVITY__ENET1);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void CONNECTIVITY_ENET1_FRAME2_INT_DriverIRQHandler(void);
+#endif
 void CONNECTIVITY_ENET1_FRAME2_INT_DriverIRQHandler(void)
 {
     ENET_CommonFrame2IRQHandler(CONNECTIVITY__ENET1);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void CONNECTIVITY_ENET1_TIMER_INT_DriverIRQHandler(void);
+#endif
 void CONNECTIVITY_ENET1_TIMER_INT_DriverIRQHandler(void)
 {
     ENET_Ptp1588IRQHandler(CONNECTIVITY__ENET1);
@@ -3969,25 +4005,33 @@ void CONNECTIVITY_ENET1_TIMER_INT_DriverIRQHandler(void)
 #endif /* CONNECTIVITY__ENET1 */
 #if FSL_FEATURE_ENET_QUEUE > 1
 #if defined(ENET_1G)
+#ifndef __rtems__
 void ENET_1G_DriverIRQHandler(void);
+#endif
 void ENET_1G_DriverIRQHandler(void)
 {
     ENET_CommonFrame0IRQHandler(ENET_1G);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void ENET_1G_MAC0_Tx_Rx_1_DriverIRQHandler(void);
+#endif
 void ENET_1G_MAC0_Tx_Rx_1_DriverIRQHandler(void)
 {
     ENET_CommonFrame1IRQHandler(ENET_1G);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void ENET_1G_MAC0_Tx_Rx_2_DriverIRQHandler(void);
+#endif
 void ENET_1G_MAC0_Tx_Rx_2_DriverIRQHandler(void)
 {
     ENET_CommonFrame2IRQHandler(ENET_1G);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void ENET_1G_1588_Timer_DriverIRQHandler(void);
+#endif
 void ENET_1G_1588_Timer_DriverIRQHandler(void)
 {
     ENET_Ptp1588IRQHandler(ENET_1G);
@@ -3996,19 +4040,25 @@ void ENET_1G_1588_Timer_DriverIRQHandler(void)
 #endif /* ENET_1G */
 
 #if defined(ENET1)
+#ifndef __rtems__
 void ENET1_MAC0_Rx_Tx_Done1_DriverIRQHandler(void);
+#endif
 void ENET1_MAC0_Rx_Tx_Done1_DriverIRQHandler(void)
 {
     ENET_CommonFrame1IRQHandler(ENET1);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void ENET1_MAC0_Rx_Tx_Done2_DriverIRQHandler(void);
+#endif
 void ENET1_MAC0_Rx_Tx_Done2_DriverIRQHandler(void)
 {
     ENET_CommonFrame2IRQHandler(ENET1);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void ENET1_1588_Timer_DriverIRQHandler(void);
+#endif
 void ENET1_1588_Timer_DriverIRQHandler(void)
 {
     ENET_Ptp1588IRQHandler(ENET1);

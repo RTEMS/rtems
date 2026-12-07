@@ -1907,7 +1907,9 @@ void LPUART_TransferHandleErrorIRQ(LPUART_Type *base, void *irqHandle)
 }
 #if defined(FSL_FEATURE_LPUART_HAS_SHARED_IRQ0_IRQ1) && FSL_FEATURE_LPUART_HAS_SHARED_IRQ0_IRQ1
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART0_LPUART1_RX_DriverIRQHandler(void);
+#endif
 void LPUART0_LPUART1_RX_DriverIRQHandler(void)
 {
     /* If handle is registered, treat the transfer function is enabled. */
@@ -1921,7 +1923,9 @@ void LPUART0_LPUART1_RX_DriverIRQHandler(void)
     }
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART0_LPUART1_TX_DriverIRQHandler(void);
+#endif
 void LPUART0_LPUART1_TX_DriverIRQHandler(void)
 {
     /* If handle is registered, treat the transfer function is enabled. */
@@ -1936,7 +1940,9 @@ void LPUART0_LPUART1_TX_DriverIRQHandler(void)
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART0_LPUART1_DriverIRQHandler(void);
+#endif
 void LPUART0_LPUART1_DriverIRQHandler(void)
 {
     /* If handle is registered, treat the transfer function is enabled. */
@@ -1956,20 +1962,26 @@ void LPUART0_LPUART1_DriverIRQHandler(void)
 #if defined(LPUART0)
 #if !(defined(FSL_FEATURE_LPUART_HAS_SHARED_IRQ0_IRQ1) && FSL_FEATURE_LPUART_HAS_SHARED_IRQ0_IRQ1)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART0_TX_DriverIRQHandler(void);
+#endif
 void LPUART0_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[0](LPUART0, s_lpuartHandle[0]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART0_RX_DriverIRQHandler(void);
+#endif
 void LPUART0_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[0](LPUART0, s_lpuartHandle[0]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART0_DriverIRQHandler(void);
+#endif
 void LPUART0_DriverIRQHandler(void)
 {
     s_lpuartIsr[0](LPUART0, s_lpuartHandle[0]);
@@ -1982,20 +1994,26 @@ void LPUART0_DriverIRQHandler(void)
 #if defined(LPUART1)
 #if !(defined(FSL_FEATURE_LPUART_HAS_SHARED_IRQ0_IRQ1) && FSL_FEATURE_LPUART_HAS_SHARED_IRQ0_IRQ1)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART1_TX_DriverIRQHandler(void);
+#endif
 void LPUART1_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[1](LPUART1, s_lpuartHandle[1]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART1_RX_DriverIRQHandler(void);
+#endif
 void LPUART1_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[1](LPUART1, s_lpuartHandle[1]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART1_DriverIRQHandler(void);
+#endif
 void LPUART1_DriverIRQHandler(void)
 {
     s_lpuartIsr[1](LPUART1, s_lpuartHandle[1]);
@@ -2007,20 +2025,26 @@ void LPUART1_DriverIRQHandler(void)
 
 #if defined(LPUART2)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART2_TX_DriverIRQHandler(void);
+#endif
 void LPUART2_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[2](LPUART2, s_lpuartHandle[2]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART2_RX_DriverIRQHandler(void);
+#endif
 void LPUART2_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[2](LPUART2, s_lpuartHandle[2]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART2_DriverIRQHandler(void);
+#endif
 void LPUART2_DriverIRQHandler(void)
 {
     s_lpuartIsr[2](LPUART2, s_lpuartHandle[2]);
@@ -2031,20 +2055,26 @@ void LPUART2_DriverIRQHandler(void)
 
 #if defined(LPUART3)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART3_TX_DriverIRQHandler(void);
+#endif
 void LPUART3_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[3](LPUART3, s_lpuartHandle[3]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART3_RX_DriverIRQHandler(void);
+#endif
 void LPUART3_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[3](LPUART3, s_lpuartHandle[3]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART3_DriverIRQHandler(void);
+#endif
 void LPUART3_DriverIRQHandler(void)
 {
     s_lpuartIsr[3](LPUART3, s_lpuartHandle[3]);
@@ -2055,20 +2085,26 @@ void LPUART3_DriverIRQHandler(void)
 
 #if defined(LPUART4)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART4_TX_DriverIRQHandler(void);
+#endif
 void LPUART4_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[4](LPUART4, s_lpuartHandle[4]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART4_RX_DriverIRQHandler(void);
+#endif
 void LPUART4_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[4](LPUART4, s_lpuartHandle[4]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART4_DriverIRQHandler(void);
+#endif
 void LPUART4_DriverIRQHandler(void)
 {
     s_lpuartIsr[4](LPUART4, s_lpuartHandle[4]);
@@ -2079,20 +2115,26 @@ void LPUART4_DriverIRQHandler(void)
 
 #if defined(LPUART5)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART5_TX_DriverIRQHandler(void);
+#endif
 void LPUART5_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[5](LPUART5, s_lpuartHandle[5]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART5_RX_DriverIRQHandler(void);
+#endif
 void LPUART5_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[5](LPUART5, s_lpuartHandle[5]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART5_DriverIRQHandler(void);
+#endif
 void LPUART5_DriverIRQHandler(void)
 {
     s_lpuartIsr[5](LPUART5, s_lpuartHandle[5]);
@@ -2103,20 +2145,26 @@ void LPUART5_DriverIRQHandler(void)
 
 #if defined(LPUART6)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART6_TX_DriverIRQHandler(void);
+#endif
 void LPUART6_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[6](LPUART6, s_lpuartHandle[6]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART6_RX_DriverIRQHandler(void);
+#endif
 void LPUART6_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[6](LPUART6, s_lpuartHandle[6]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART6_DriverIRQHandler(void);
+#endif
 void LPUART6_DriverIRQHandler(void)
 {
     s_lpuartIsr[6](LPUART6, s_lpuartHandle[6]);
@@ -2127,20 +2175,26 @@ void LPUART6_DriverIRQHandler(void)
 
 #if defined(LPUART7)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART7_TX_DriverIRQHandler(void);
+#endif
 void LPUART7_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[7](LPUART7, s_lpuartHandle[7]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART7_RX_DriverIRQHandler(void);
+#endif
 void LPUART7_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[7](LPUART7, s_lpuartHandle[7]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART7_DriverIRQHandler(void);
+#endif
 void LPUART7_DriverIRQHandler(void)
 {
     s_lpuartIsr[7](LPUART7, s_lpuartHandle[7]);
@@ -2151,20 +2205,26 @@ void LPUART7_DriverIRQHandler(void)
 
 #if defined(LPUART8)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART8_TX_DriverIRQHandler(void);
+#endif
 void LPUART8_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[8](LPUART8, s_lpuartHandle[8]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART8_RX_DriverIRQHandler(void);
+#endif
 void LPUART8_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[8](LPUART8, s_lpuartHandle[8]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART8_DriverIRQHandler(void);
+#endif
 void LPUART8_DriverIRQHandler(void)
 {
     s_lpuartIsr[8](LPUART8, s_lpuartHandle[8]);
@@ -2175,20 +2235,26 @@ void LPUART8_DriverIRQHandler(void)
 
 #if defined(LPUART9)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART9_TX_DriverIRQHandler(void);
+#endif
 void LPUART9_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[9](LPUART9, s_lpuartHandle[9]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART9_RX_DriverIRQHandler(void);
+#endif
 void LPUART9_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[9](LPUART9, s_lpuartHandle[9]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART9_DriverIRQHandler(void);
+#endif
 void LPUART9_DriverIRQHandler(void)
 {
     s_lpuartIsr[9](LPUART9, s_lpuartHandle[9]);
@@ -2199,20 +2265,26 @@ void LPUART9_DriverIRQHandler(void)
 
 #if defined(LPUART10)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART10_TX_DriverIRQHandler(void);
+#endif
 void LPUART10_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[10](LPUART10, s_lpuartHandle[10]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART10_RX_DriverIRQHandler(void);
+#endif
 void LPUART10_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[10](LPUART10, s_lpuartHandle[10]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART10_DriverIRQHandler(void);
+#endif
 void LPUART10_DriverIRQHandler(void)
 {
     s_lpuartIsr[10](LPUART10, s_lpuartHandle[10]);
@@ -2223,20 +2295,26 @@ void LPUART10_DriverIRQHandler(void)
 
 #if defined(LPUART11)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART11_TX_DriverIRQHandler(void);
+#endif
 void LPUART11_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[11](LPUART11, s_lpuartHandle[11]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART11_RX_DriverIRQHandler(void);
+#endif
 void LPUART11_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[11](LPUART11, s_lpuartHandle[11]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART11_DriverIRQHandler(void);
+#endif
 void LPUART11_DriverIRQHandler(void)
 {
     s_lpuartIsr[11](LPUART11, s_lpuartHandle[11]);
@@ -2247,20 +2325,26 @@ void LPUART11_DriverIRQHandler(void)
 
 #if defined(LPUART12)
 #if defined(FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ) && FSL_FEATURE_LPUART_HAS_SEPARATE_RX_TX_IRQ
+#ifndef __rtems__
 void LPUART12_TX_DriverIRQHandler(void);
+#endif
 void LPUART12_TX_DriverIRQHandler(void)
 {
     s_lpuartIsr[12](LPUART12, s_lpuartHandle[12]);
     SDK_ISR_EXIT_BARRIER;
 }
+#ifndef __rtems__
 void LPUART12_RX_DriverIRQHandler(void);
+#endif
 void LPUART12_RX_DriverIRQHandler(void)
 {
     s_lpuartIsr[12](LPUART12, s_lpuartHandle[12]);
     SDK_ISR_EXIT_BARRIER;
 }
 #else
+#ifndef __rtems__
 void LPUART12_DriverIRQHandler(void);
+#endif
 void LPUART12_DriverIRQHandler(void)
 {
     s_lpuartIsr[12](LPUART12, s_lpuartHandle[12]);
@@ -2270,7 +2354,9 @@ void LPUART12_DriverIRQHandler(void)
 #endif
 
 #if defined(CM4_0__LPUART)
+#ifndef __rtems__
 void M4_0_LPUART_DriverIRQHandler(void);
+#endif
 void M4_0_LPUART_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(CM4_0__LPUART)](CM4_0__LPUART, s_lpuartHandle[LPUART_GetInstance(CM4_0__LPUART)]);
@@ -2279,7 +2365,9 @@ void M4_0_LPUART_DriverIRQHandler(void)
 #endif
 
 #if defined(CM4_1__LPUART)
+#ifndef __rtems__
 void M4_1_LPUART_DriverIRQHandler(void);
+#endif
 void M4_1_LPUART_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(CM4_1__LPUART)](CM4_1__LPUART, s_lpuartHandle[LPUART_GetInstance(CM4_1__LPUART)]);
@@ -2288,7 +2376,9 @@ void M4_1_LPUART_DriverIRQHandler(void)
 #endif
 
 #if defined(CM4__LPUART)
+#ifndef __rtems__
 void M4_LPUART_DriverIRQHandler(void);
+#endif
 void M4_LPUART_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(CM4__LPUART)](CM4__LPUART, s_lpuartHandle[LPUART_GetInstance(CM4__LPUART)]);
@@ -2297,7 +2387,9 @@ void M4_LPUART_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__LPUART0)
+#ifndef __rtems__
 void DMA_UART0_INT_DriverIRQHandler(void);
+#endif
 void DMA_UART0_INT_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(DMA__LPUART0)](DMA__LPUART0, s_lpuartHandle[LPUART_GetInstance(DMA__LPUART0)]);
@@ -2306,7 +2398,9 @@ void DMA_UART0_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__LPUART1)
+#ifndef __rtems__
 void DMA_UART1_INT_DriverIRQHandler(void);
+#endif
 void DMA_UART1_INT_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(DMA__LPUART1)](DMA__LPUART1, s_lpuartHandle[LPUART_GetInstance(DMA__LPUART1)]);
@@ -2315,7 +2409,9 @@ void DMA_UART1_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__LPUART2)
+#ifndef __rtems__
 void DMA_UART2_INT_DriverIRQHandler(void);
+#endif
 void DMA_UART2_INT_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(DMA__LPUART2)](DMA__LPUART2, s_lpuartHandle[LPUART_GetInstance(DMA__LPUART2)]);
@@ -2324,7 +2420,9 @@ void DMA_UART2_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__LPUART3)
+#ifndef __rtems__
 void DMA_UART3_INT_DriverIRQHandler(void);
+#endif
 void DMA_UART3_INT_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(DMA__LPUART3)](DMA__LPUART3, s_lpuartHandle[LPUART_GetInstance(DMA__LPUART3)]);
@@ -2333,7 +2431,9 @@ void DMA_UART3_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(DMA__LPUART4)
+#ifndef __rtems__
 void DMA_UART4_INT_DriverIRQHandler(void);
+#endif
 void DMA_UART4_INT_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(DMA__LPUART4)](DMA__LPUART4, s_lpuartHandle[LPUART_GetInstance(DMA__LPUART4)]);
@@ -2342,7 +2442,9 @@ void DMA_UART4_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__LPUART0)
+#ifndef __rtems__
 void ADMA_UART0_INT_DriverIRQHandler(void);
+#endif
 void ADMA_UART0_INT_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(ADMA__LPUART0)](ADMA__LPUART0, s_lpuartHandle[LPUART_GetInstance(ADMA__LPUART0)]);
@@ -2351,7 +2453,9 @@ void ADMA_UART0_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__LPUART1)
+#ifndef __rtems__
 void ADMA_UART1_INT_DriverIRQHandler(void);
+#endif
 void ADMA_UART1_INT_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(ADMA__LPUART1)](ADMA__LPUART1, s_lpuartHandle[LPUART_GetInstance(ADMA__LPUART1)]);
@@ -2360,7 +2464,9 @@ void ADMA_UART1_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__LPUART2)
+#ifndef __rtems__
 void ADMA_UART2_INT_DriverIRQHandler(void);
+#endif
 void ADMA_UART2_INT_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(ADMA__LPUART2)](ADMA__LPUART2, s_lpuartHandle[LPUART_GetInstance(ADMA__LPUART2)]);
@@ -2369,7 +2475,9 @@ void ADMA_UART2_INT_DriverIRQHandler(void)
 #endif
 
 #if defined(ADMA__LPUART3)
+#ifndef __rtems__
 void ADMA_UART3_INT_DriverIRQHandler(void);
+#endif
 void ADMA_UART3_INT_DriverIRQHandler(void)
 {
     s_lpuartIsr[LPUART_GetInstance(ADMA__LPUART3)](ADMA__LPUART3, s_lpuartHandle[LPUART_GetInstance(ADMA__LPUART3)]);
