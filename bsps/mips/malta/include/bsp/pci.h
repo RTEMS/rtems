@@ -58,9 +58,6 @@ struct pcibridge
 
 void FixupPCI( const struct _int_map *, int (*swizzler)(int,int) );
 
-/* FIXME: This probably belongs into rtems/pci.h */
-extern unsigned char pci_bus_count(void);
-
 int indirect_pci_read_config_byte(
   unsigned char bus,
   unsigned char slot,
@@ -115,7 +112,6 @@ int FindPCIbridge( int mybus, struct pcibridge *pb );
 extern const pci_config_access_functions pci_indirect_functions;
 
 void     pci_out_le32( uint32_t base, uint32_t addr, uint32_t val);
-void     pci_out_32( uint32_t base, uint32_t addr, uint32_t val);
 uint8_t  pci_in_8    ( uint32_t base, uint32_t addr );
 int16_t  pci_in_le16 ( uint32_t base, uint32_t addr );
 uint32_t pci_in_le32 ( uint32_t base, uint32_t addr );
