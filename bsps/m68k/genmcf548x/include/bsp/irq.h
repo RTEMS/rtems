@@ -106,12 +106,6 @@
 
 #define BSP_INTERRUPT_CUSTOM_VALID_VECTOR
 
-static inline bool bsp_interrupt_is_valid_vector(rtems_vector_number vector)
-{
-  return 1 <= vector
-    && vector < (rtems_vector_number) BSP_INTERRUPT_VECTOR_COUNT;
-}
-
 void mcf548x_interrupt_vector_install(rtems_vector_number vector);
 
 void mcf548x_interrupt_vector_remove(rtems_vector_number vector);

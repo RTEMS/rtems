@@ -33,6 +33,12 @@ void asm_default_interrupt(void);
 
 typedef void (*void_func)(void);
 
+bool bsp_interrupt_is_valid_vector(rtems_vector_number vector)
+{
+  return 1 <= vector
+    && vector < (rtems_vector_number) BSP_INTERRUPT_VECTOR_COUNT;
+}
+
 static uint32_t vector_to_reg(rtems_vector_number vector)
 {
   return ((vector + 32U) >> 5) & 0x1;
