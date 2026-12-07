@@ -221,7 +221,6 @@ unsigned short BSP_irq_suspend_i8259s(unsigned short mask);
 void BSP_irq_resume_i8259s(unsigned short in_progress_save);
 
 extern void BSP_rtems_irq_mng_init(unsigned cpuId);
-extern void BSP_i8259s_init(void);
 
 /* Stuff in irq_supp.h should eventually go into <rtems/irq.h> */
 #include <bsp/irq_supp.h>
