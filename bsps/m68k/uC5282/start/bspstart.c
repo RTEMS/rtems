@@ -345,7 +345,6 @@ do {                                                   \
 } while (0)
 
 #define syscall_1(type,name,d1type,d1)                      \
-type bsp_##name(d1type d1);                                 \
 type bsp_##name(d1type d1)                                  \
 {                                                           \
    long ret;                                                \
@@ -360,7 +359,6 @@ type bsp_##name(d1type d1)                                  \
 }
 
 #define syscall_2(type,name,d1type,d1,d2type,d2)            \
-type bsp_##name(d1type d1, d2type d2);                      \
 type bsp_##name(d1type d1, d2type d2)                       \
 {                                                           \
    long ret;                                                \
@@ -377,7 +375,6 @@ type bsp_##name(d1type d1, d2type d2)                       \
 }
 
 #define syscall_3(type,name,d1type,d1,d2type,d2,d3type,d3)  \
-type bsp_##name(d1type d1, d2type d2, d3type d3);           \
 type bsp_##name(d1type d1, d2type d2, d3type d3)            \
 {                                                           \
    long ret;                                                \
