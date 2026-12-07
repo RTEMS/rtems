@@ -66,18 +66,37 @@ Status_Control _Objects_Name_to_id_u32(
   if (
     node == OBJECTS_SEARCH_ALL_NODES || _Objects_Is_local_node_search( node )
   ) {
+    Objects_Id      minimum_id;
     Objects_Maximum maximum;
     Objects_Maximum index;
 
+    minimum_id = _Objects_Get_minimum_id( information->maximum_id );
     maximum = _Objects_Get_maximum_index( information );
 
     for ( index = 0; index < maximum; ++index ) {
+      ISR_lock_Context       lock_context;
       const Objects_Control *the_object;
+      bool                   found;
 
-      the_object = information->local_table[ index ];
+      the_object = _Objects_Get(
+        minimum_id + index,
+        &lock_context,
+        information
+      );
 
-      if ( the_object != NULL && name == the_object->name.name_u32 ) {
+      if ( the_object == NULL ) {
+        continue;
+      }
+
+      found = ( name == the_object->name.name_u32 );
+
+      if ( found ) {
         *id = the_object->id;
+      }
+
+      _ISR_lock_ISR_enable( &lock_context );
+
+      if ( found ) {
         _Assert( name != 0 );
         return STATUS_SUCCESSFUL;
       }

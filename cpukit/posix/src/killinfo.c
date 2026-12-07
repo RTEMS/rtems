@@ -83,7 +83,7 @@ int _POSIX_signals_Send( pid_t pid, int sig, const union sigval *value )
   uint32_t                    index;
   uint32_t                    maximum;
   Objects_Information        *the_info;
-  Objects_Control           **object_table;
+  Objects_Id                  minimum_id;
   Thread_Control             *the_thread;
   Thread_Control             *interested;
   Priority_Control            interested_priority;
@@ -235,14 +235,19 @@ int _POSIX_signals_Send( pid_t pid, int sig, const union sigval *value )
     }
 
     maximum = _Objects_Get_maximum_index( the_info );
-    object_table = the_info->local_table;
+    minimum_id = _Objects_Get_minimum_id( the_info->maximum_id );
 
     for ( index = 0; index < maximum; ++index ) {
-      the_thread = (Thread_Control *) object_table[ index ];
+      ISR_lock_Context lock_context;
+
+      the_thread = (Thread_Control *)
+        _Objects_Get( minimum_id + index, &lock_context, the_info );
 
       if ( !the_thread ) {
         continue;
       }
+
+      _ISR_lock_ISR_enable( &lock_context );
 
       #if defined( DEBUG_SIGNAL_PROCESSING )
       printk(

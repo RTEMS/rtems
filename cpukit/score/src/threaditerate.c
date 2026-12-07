@@ -46,6 +46,7 @@ void _Thread_Iterate( Thread_Visitor visitor, void *arg )
 
   for ( api_index = 1; api_index <= OBJECTS_APIS_LAST; ++api_index ) {
     const Objects_Information *information;
+    Objects_Id                 minimum_id;
     Objects_Maximum            maximum;
     Objects_Maximum            index;
 
@@ -56,15 +57,20 @@ void _Thread_Iterate( Thread_Visitor visitor, void *arg )
       continue;
     }
 
+    minimum_id = _Objects_Get_minimum_id( information->maximum_id );
     maximum = _Objects_Get_maximum_index( information );
 
     for ( index = 0; index < maximum; ++index ) {
-      Thread_Control *the_thread;
+      ISR_lock_Context lock_context;
+      Thread_Control  *the_thread;
 
-      the_thread = (Thread_Control *) information->local_table[ index ];
+      the_thread = (Thread_Control *)
+        _Objects_Get( minimum_id + index, &lock_context, information );
 
       if ( the_thread != NULL ) {
         bool done;
+
+        _ISR_lock_ISR_enable( &lock_context );
 
         done = ( *visitor )( the_thread, arg );
 
