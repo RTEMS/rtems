@@ -37,6 +37,7 @@
 #include <bsp.h>
 #include <clock.h>
 
+#include <bsp/fatal.h>
 #include <rtems/sysinit.h>
 #include <rtems/score/cpu.h>
 
@@ -49,12 +50,12 @@ uint64_t amd64_tsc_frequency( void )
 
 uint32_t _CPU_Counter_frequency( void )
 {
-  return (uint32_t) amd64_tsc_ticks_per_sec;
+  return (uint32_t) ( amd64_tsc_ticks_per_sec >> AMD64_CPU_COUNTER_SHIFT );
 }
 
 CPU_Counter_ticks _CPU_Counter_read( void )
 {
-  return (CPU_Counter_ticks) amd64_rdtsc();
+  return (CPU_Counter_ticks) ( amd64_rdtsc() >> AMD64_CPU_COUNTER_SHIFT );
 }
 
 /*
@@ -86,6 +87,14 @@ static void amd64_counter_initialize( void )
   rtems_interrupt_local_enable( level );
 
   amd64_tsc_ticks_per_sec = ( end - begin ) * PIT_CALIBRATE_DIVIDER;
+
+  /*
+   * The frequency of the CPU counter is a 32-bit value.  A faster time stamp
+   * counter needs a larger value of the BSP option AMD64_CPU_COUNTER_SHIFT.
+   */
+  if ( ( amd64_tsc_ticks_per_sec >> AMD64_CPU_COUNTER_SHIFT ) > UINT32_MAX ) {
+    bsp_fatal( AMD64_FATAL_CPU_COUNTER_FREQUENCY );
+  }
 }
 
 /*

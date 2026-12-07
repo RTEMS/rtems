@@ -1,0 +1,24 @@
+SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
+actions:
+  - get-integer: null
+  - assert-ge: 0
+  - assert-le: 31
+  - env-assign: null
+  - format-and-define: null
+build-type: option
+copyrights:
+  - Copyright (C) 2026 embedded brains GmbH & Co. KG
+default:
+  - enabled-by: true
+    value: 0
+description: |
+  Defines the right shift of the time stamp counter for the CPU counter.  The
+  frequency of the CPU counter is the frequency of the time stamp counter
+  divided by two to the power of this value.  It has to be below 2^32 Hz.  A
+  processor with a time stamp counter above 4.295 GHz needs at least a value
+  of one.
+enabled-by: true
+format: '{}'
+links: []
+name: AMD64_CPU_COUNTER_SHIFT
+type: build
