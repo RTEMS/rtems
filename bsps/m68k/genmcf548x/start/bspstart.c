@@ -45,8 +45,6 @@
 #include <bsp.h>
 #include <bsp/bootcard.h>
 
-extern uint32_t _CPU_cacr_shadow;
-
 /*
 * These labels (!) are defined in the linker command file or when the linker is
 * invoked.
