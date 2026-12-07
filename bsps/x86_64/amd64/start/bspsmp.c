@@ -38,8 +38,11 @@
 #include <apic.h>
 #include <assert.h>
 #include <bsp.h>
+#include <bsp/fatal.h>
 #include <bsp/irq.h>
 #include <smp.h>
+#include <rtems/score/atomic.h>
+#include <rtems/score/cpu_asm.h>
 #include <libcpu/page.h>
 #include <rtems/score/idt.h>
 
@@ -49,6 +52,100 @@ extern void _Trampoline_start(void);
 extern const uint64_t _Trampoline_size;
 
 static bool has_ap_started = false;
+
+#define IA32_TSC_ADJUST 0x3b
+
+#define TSC_WARP_TEST_ROUNDS 1000
+
+static bool has_tsc_adjust;
+
+static uint64_t boot_tsc_adjust;
+
+/* The processor which reads the time stamp counter next, 0 is the boot one */
+static Atomic_Uint tsc_warp_test_turn;
+
+static uint64_t tsc_warp_test_last;
+
+static bool has_tsc_warp;
+
+static bool cpu_has_tsc_adjust(void)
+{
+  uint32_t eax;
+  uint32_t ebx;
+  uint32_t ecx;
+  uint32_t edx;
+
+  __asm__ volatile ("cpuid"
+                    : "=a" (eax), "=b" (ebx), "=c" (ecx), "=d" (edx)
+                    : "a" (0), "c" (0));
+
+  if (eax < 7) {
+    return false;
+  }
+
+  __asm__ volatile ("cpuid"
+                    : "=a" (eax), "=b" (ebx), "=c" (ecx), "=d" (edx)
+                    : "a" (7), "c" (0));
+
+  /* Bit 1 of EBX of leaf 7 indicates the IA32_TSC_ADJUST MSR */
+  return (ebx & (UINT32_C(1) << 1)) != 0;
+}
+
+/*
+ * The RDTSC instruction waits until the load of the turn variable has
+ * completed.  The MFENCE instruction ensures this on AMD processors and the
+ * LFENCE instruction ensures this on Intel processors.
+ */
+static uint64_t read_tsc_ordered(void)
+{
+  uint32_t low;
+  uint32_t high;
+
+  __asm__ volatile (
+    "mfence; lfence; rdtsc" : "=a" (low), "=d" (high) : : "memory"
+  );
+
+  return ((uint64_t) high << 32) | low;
+}
+
+/*
+ * The boot processor and the new processor read the time stamp counter in
+ * turn.  A value below the previous value of the other processor is a warp.
+ */
+static void tsc_warp_test(unsigned int self)
+{
+  for (uint32_t i = 0; i < TSC_WARP_TEST_ROUNDS; ++i) {
+    uint64_t now;
+
+    while (
+      _Atomic_Load_uint(&tsc_warp_test_turn, ATOMIC_ORDER_ACQUIRE) != self
+    ) {
+      amd64_spinwait();
+    }
+
+    now = read_tsc_ordered();
+
+    if (now < tsc_warp_test_last) {
+      has_tsc_warp = true;
+    }
+
+    tsc_warp_test_last = now;
+    _Atomic_Store_uint(&tsc_warp_test_turn, 1 - self, ATOMIC_ORDER_RELEASE);
+  }
+}
+
+static void check_tsc_warp(void)
+{
+  tsc_warp_test(0);
+
+  while (_Atomic_Load_uint(&tsc_warp_test_turn, ATOMIC_ORDER_ACQUIRE) != 0) {
+    amd64_spinwait();
+  }
+
+  if (has_tsc_warp) {
+    bsp_fatal(AMD64_FATAL_TSC_NOT_SYNCHRONIZED);
+  }
+}
 
 /**
  * @brief Copies the trampoline code to the address where APs will boot from.
@@ -102,8 +199,18 @@ void _CPU_SMP_Prepare_start_multitasking(void)
 bool _CPU_SMP_Start_processor(uint32_t cpu_index)
 {
   has_ap_started = false;
+  has_tsc_warp = false;
+  tsc_warp_test_last = 0;
+  _Atomic_Store_uint(&tsc_warp_test_turn, 0, ATOMIC_ORDER_RELAXED);
+
   lapic_start_ap(cpu_index, TRAMPOLINE_PAGE_VECTOR);
-  return wait_for_ap(WAIT_FOR_AP_TIMEOUT_MS);
+
+  if (!wait_for_ap(WAIT_FOR_AP_TIMEOUT_MS)) {
+    return false;
+  }
+
+  check_tsc_warp();
+  return true;
 }
 
 uint32_t _CPU_SMP_Get_current_processor(void)
@@ -114,6 +221,12 @@ uint32_t _CPU_SMP_Get_current_processor(void)
 
 uint32_t _CPU_SMP_Initialize(void)
 {
+  has_tsc_adjust = cpu_has_tsc_adjust();
+
+  if (has_tsc_adjust) {
+    boot_tsc_adjust = rdmsr(IA32_TSC_ADJUST);
+  }
+
   copy_trampoline();
   return lapic_get_num_of_procesors();
 }
@@ -139,7 +252,16 @@ void _CPU_SMP_Send_interrupt(uint32_t target_processor_index)
 
 void smp_init_ap(void)
 {
+  if (has_tsc_adjust) {
+    wrmsr(
+      IA32_TSC_ADJUST,
+      (uint32_t) boot_tsc_adjust,
+      (uint32_t) (boot_tsc_adjust >> 32)
+    );
+  }
+
   has_ap_started = true;
+  tsc_warp_test(1);
 
   Context_Control_fp* null_fp_context_p = &_CPU_Null_fp_context;
   _CPU_Context_restore_fp(&null_fp_context_p);

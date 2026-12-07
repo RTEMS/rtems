@@ -242,6 +242,7 @@ typedef enum {
 
   /* AMD64 fatal codes */
   AMD64_FATAL_CPU_COUNTER_FREQUENCY = BSP_FATAL_CODE_BLOCK(22),
+  AMD64_FATAL_TSC_NOT_SYNCHRONIZED,
 
 } bsp_fatal_code;
 
