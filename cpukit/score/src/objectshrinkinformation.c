@@ -42,6 +42,8 @@
 #include <rtems/score/objectimpl.h>
 #include <rtems/score/assert.h>
 #include <rtems/score/chainimpl.h>
+#include <rtems/score/smpimpl.h>
+#include <rtems/score/threaddispatch.h>
 #include <rtems/score/wkspace.h>
 
 void _Objects_Free_objects_block(
@@ -54,6 +56,9 @@ void _Objects_Free_objects_block(
   Objects_Maximum   index_end;
   Chain_Node       *node;
   const Chain_Node *tail;
+#if defined( RTEMS_SMP )
+  Per_CPU_Control *cpu_self;
+#endif
 
   objects_per_block = information->objects_per_block;
 
@@ -85,6 +90,18 @@ void _Objects_Free_objects_block(
       _Chain_Extract_unprotected( &object->Node );
     }
   }
+
+#if defined( RTEMS_SMP )
+  /*
+   * _Objects_Get() returns an object with interrupts disabled.  A processor
+   * performs the job of _SMP_Synchronize() with interrupts enabled.  After the
+   * synchronization, no processor uses an object of the block through an
+   * object pointer which _Objects_Get() returned.
+   */
+  cpu_self = _Thread_Dispatch_disable();
+  _SMP_Synchronize();
+  _Thread_Dispatch_enable( cpu_self );
+#endif
 
   /*
    *  Free the memory and reset the structures in the object' information
