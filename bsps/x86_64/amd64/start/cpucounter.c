@@ -38,8 +38,10 @@
 #include <clock.h>
 
 #include <bsp/fatal.h>
+#include <rtems/bspIo.h>
 #include <rtems/sysinit.h>
 #include <rtems/score/cpu.h>
+#include <rtems/score/cpu_asm.h>
 
 static uint64_t amd64_tsc_ticks_per_sec;
 
@@ -57,6 +59,39 @@ CPU_Counter_ticks _CPU_Counter_read( void )
 {
   return (CPU_Counter_ticks) ( amd64_rdtsc() >> AMD64_CPU_COUNTER_SHIFT );
 }
+
+#ifdef RTEMS_SMP
+static bool amd64_tsc_is_invariant( void )
+{
+  uint32_t eax;
+  uint32_t ebx;
+  uint32_t ecx;
+  uint32_t edx;
+
+  cpuid( 0x80000000, &eax, &ebx, &ecx, &edx );
+
+  if ( eax < 0x80000007 ) {
+    return false;
+  }
+
+  cpuid( 0x80000007, &eax, &ebx, &ecx, &edx );
+
+  /* Bit 8 of EDX is the invariant TSC flag */
+  return ( edx & ( UINT32_C( 1 ) << 8 ) ) != 0;
+}
+
+/*
+ * The processors read the time stamp counter for the timecounter and the CPU
+ * counter.  The time stays consistent only if the counter runs at a constant
+ * rate on all processors.
+ */
+static void amd64_tsc_check_invariant( void )
+{
+  if ( !amd64_tsc_is_invariant() ) {
+    printk( "warning: the time stamp counter is not invariant\n" );
+  }
+}
+#endif
 
 /*
  * Channel 2 of the PIT is gated by software and drives no interrupt, so the
@@ -95,6 +130,10 @@ static void amd64_counter_initialize( void )
   if ( ( amd64_tsc_ticks_per_sec >> AMD64_CPU_COUNTER_SHIFT ) > UINT32_MAX ) {
     bsp_fatal( AMD64_FATAL_CPU_COUNTER_FREQUENCY );
   }
+
+#ifdef RTEMS_SMP
+  amd64_tsc_check_invariant();
+#endif
 }
 
 /*
