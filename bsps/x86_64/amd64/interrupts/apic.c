@@ -359,9 +359,17 @@ uint32_t lapic_get_num_of_procesors(void)
 
 void lapic_send_ipi(uint32_t target_cpu_index, uint8_t isr_vector)
 {
+  rtems_interrupt_level level;
   uint8_t target_lapic_id = cpu_to_lapic_map[target_cpu_index];
+
+  /*
+   * An interrupt handler may send an IPI as well.  It must not write the ICR
+   * between the two writes of send_ipi().
+   */
+  rtems_interrupt_local_disable(level);
   send_ipi(target_lapic_id, isr_vector);
   wait_ipi();
+  rtems_interrupt_local_enable(level);
 }
 
 /**
