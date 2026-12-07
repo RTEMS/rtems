@@ -273,7 +273,6 @@ int BSP_irq_enabled_at_i8259s        	(const rtems_irq_number irqLine);
 int BSP_i8259s_int_process(void);
 
 extern void BSP_rtems_irq_mng_init(unsigned cpuId);
-extern void BSP_i8259s_init(void);
 
 /** @} */
 
