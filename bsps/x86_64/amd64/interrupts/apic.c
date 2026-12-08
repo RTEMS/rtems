@@ -115,6 +115,8 @@ static bool parse_madt(void)
     return false;
   }
 
+  bsp_lapic_base = (uint32_t*) ((uintptr_t) madt->Address);
+
 #ifdef RTEMS_SMP
   /* Ensure the boot processor is cpu index 0 */
   uint8_t lapic_id = lapic_get_id();
@@ -122,7 +124,6 @@ static bool parse_madt(void)
   cpu_to_lapic_map[lapic_count++] = lapic_id;
 #endif
 
-  bsp_lapic_base = (uint32_t*) ((uintptr_t) madt->Address);
   acpi_walk_subtables(
     (ACPI_TABLE_HEADER*) madt,
     sizeof(ACPI_TABLE_MADT),
