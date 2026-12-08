@@ -14,7 +14,7 @@
 		cpu@0 {
 			bus-handle = <0x1>;
 			clock-frequency = <0x5f5e100>;
-			clocks = <0x2>;
+			clocks = <&clk_cpu>;
 			compatible = "xlnx,microblaze-11.0";
 			d-cache-baseaddr = <0x80000000>;
 			d-cache-highaddr = <0xffffffff>;
@@ -154,7 +154,7 @@
 		#address-cells = <0x1>;
 		#size-cells = <0x0>;
 
-		clk_cpu@0 {
+		clk_cpu: clk_cpu@0 {
 			#clock-cells = <0x0>;
 			clock-frequency = <0x5f5e100>;
 			clock-output-names = "clk_cpu";
@@ -163,7 +163,7 @@
 			phandle = <0x2>;
 		};
 
-		clk_bus_0@1 {
+		clk_bus_0: clk_bus_0@1 {
 			#clock-cells = <0x0>;
 			clock-frequency = <0x5f5e100>;
 			clock-output-names = "clk_bus_0";
@@ -242,7 +242,7 @@
 			axistream-control-connected = <0x6>;
 			clock-frequency = <0x5f5e100>;
 			clock-names = "s_axi_lite_aclk";
-			clocks = <0x7>;
+			clocks = <&clk_bus_0>;
 			compatible = "xlnx,eth-dma";
 			interrupt-names = "mm2s_introut", "s2mm_introut";
 			interrupt-parent = <0x3>;
@@ -258,7 +258,7 @@
 			#gpio-cells = <0x3>;
 			clock-frequency = <0x5f5e100>;
 			clock-names = "s_axi_aclk";
-			clocks = <0x7>;
+			clocks = <&clk_bus_0>;
 			compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
 			gpio-controller;
 			reg = <0x40000000 0x10000>;
@@ -280,7 +280,7 @@
 			#gpio-cells = <0x3>;
 			clock-frequency = <0x5f5e100>;
 			clock-names = "s_axi_aclk";
-			clocks = <0x7>;
+			clocks = <&clk_bus_0>;
 			compatible = "xlnx,axi-gpio-2.0", "xlnx,xps-gpio-1.00.a";
 			gpio-controller;
 			reg = <0x40010000 0x10000>;
@@ -302,7 +302,7 @@
 			#address-cells = <0x1>;
 			#size-cells = <0x0>;
 			clock-frequency = <0x5f5e100>;
-			clocks = <0x7>;
+			clocks = <&clk_bus_0>;
 			compatible = "xlnx,axi-iic-2.0", "xlnx,xps-iic-2.00.a";
 			interrupt-names = "iic2intc_irpt";
 			interrupt-parent = <0x3>;
@@ -328,7 +328,7 @@
 			};
 		};
 
-		axi_quad_spi@44a00000 {
+		spi@44a00000 {
 			bits-per-word = <0x8>;
 			compatible = "xlnx,axi-quad-spi-3.2", "xlnx,xps-spi-2.00.a";
 			fifo-size = <0x100>;
@@ -376,7 +376,7 @@
 
 		timer@41c00000 {
 			clock-frequency = <0x5f5e100>;
-			clocks = <0x7>;
+			clocks = <&clk_bus_0>;
 			compatible = "xlnx,axi-timer-2.0", "xlnx,xps-timer-1.00.a";
 			interrupt-names = "interrupt";
 			interrupt-parent = <0x3>;
@@ -392,7 +392,7 @@
 
 		serial@40600000 {
 			clock-frequency = <0x5f5e100>;
-			clocks = <0x7>;
+			clocks = <&clk_bus_0>;
 			compatible = "xlnx,axi-uartlite-2.0", "xlnx,xps-uartlite-1.00.a";
 			current-speed = <0x1c200>;
 			device_type = "serial";
@@ -433,7 +433,7 @@
 		ethernet0 = "/amba_pl/ethernet@40c00000";
 		i2c0 = "/amba_pl/i2c@40800000";
 		serial0 = "/amba_pl/serial@40600000";
-		spi0 = "/amba_pl/axi_quad_spi@44a00000";
+		spi0 = "/amba_pl/spi@44a00000";
 	};
 
 	memory@80000000 {
