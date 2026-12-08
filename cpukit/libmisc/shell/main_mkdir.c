@@ -55,15 +55,17 @@ static int rtems_shell_main_mkdir(
 {
   char *dir;
   int n;
+  int saved_errno = 0;
 
   n = 1;
   while (n<argc) {
     dir = argv[n++];
     if (mkdir(dir,S_IRWXU|S_IRWXG|S_IRWXO)) {
-      fprintf(stderr, "mkdir '%s' failed:%s\n", dir, strerror(errno));
+      saved_errno = errno;
+      fprintf(stderr, "mkdir '%s' failed:%s\n", dir, strerror(saved_errno));
     }
   }
-  return errno;
+  return saved_errno;
 }
 
 rtems_shell_cmd_t rtems_shell_MKDIR_Command = {
