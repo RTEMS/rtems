@@ -26,7 +26,6 @@ enabled-by:
   - powerpc
   - not: bsps/powerpc/mpc55xxevb
   - not: bsps/powerpc/qoriq
-  - not: bsps/powerpc/ss555
   - not: bsps/powerpc/t32mppc
 links: []
 name: BUILD_LIBDEBUGGER
