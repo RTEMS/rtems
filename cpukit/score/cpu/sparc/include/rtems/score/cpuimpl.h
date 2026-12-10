@@ -190,6 +190,14 @@
 extern "C" {
 #endif
 
+/*
+ * Soft-float builds (-msoft-float) omit hardware FPU state, 
+ * causing the following error
+ * error: struct has no members [-Werror=pedantic]
+ * (issue 5843)
+ */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
 typedef struct {
 #if ( SPARC_HAS_FPU == 1 )
   /**
@@ -212,6 +220,7 @@ typedef struct {
 #endif
 #endif
 } CPU_Per_CPU_control;
+#pragma GCC diagnostic pop
 
 /**
  * @brief The pointer to the current per-CPU control is available via register
