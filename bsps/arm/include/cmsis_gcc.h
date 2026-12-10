@@ -130,6 +130,10 @@
 
 #ifndef __PROGRAM_START
 
+#ifdef __rtems__
+#include <bsp/start.h>
+#endif /* __rtems__ */
+
 /**
   \brief   Initializes data and bss sections
   \details This default implementations initialized all data and additional bss
@@ -142,8 +146,9 @@ __STATIC_FORCEINLINE __NO_RETURN void __cmsis_start(void)
 #ifdef __rtems__
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wnested-externs"
-#endif /* __rtems__ */
+#else
   extern void _start(void) __NO_RETURN;
+#endif /* __rtems__ */
 
   typedef struct __copy_table {
     uint32_t const* src;

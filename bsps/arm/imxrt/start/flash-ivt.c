@@ -27,8 +27,7 @@
 
 #include <bsp/flash-headers.h>
 #include <bspopts.h>
-
-void _start(void);
+#include <bsp/start.h>
 
 const ivt imxrt_image_vector_table = {
   .hdr = IVT_HEADER,
