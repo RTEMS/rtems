@@ -76,7 +76,7 @@ void bsp_start( void )
  * registers the LEON2 AMBA bus driver as root driver into the
  * driver manager.
  *
- * The structues here are declared weak so that the user can override
+ * The structures here are declared weak so that the user can override
  * the configuration and add custom cores in the RTEMS project.
  */
 #ifdef RTEMS_DRVMGR_STARTUP
@@ -84,14 +84,14 @@ void bsp_start( void )
 #include <drvmgr/leon2_amba_bus.h>
 
 /* All drivers included by BSP, this is overridden by the user by including
- * the devmgr_confdefs.h. No specifc drivers needed by BSP since IRQ/TIMER/UART
+ * the devmgr_confdefs.h. No specific drivers needed by BSP since IRQ/TIMER/UART
  * is not drvmgr drivers.
  */
 drvmgr_drv_reg_func drvmgr_drivers[] __attribute__(( weak )) = {
   NULL /* End array with NULL */
 };
 
-/* Defines what cores are avilable on the bus in addition to the standard
+/* Defines what cores are available on the bus in addition to the standard
  * LEON2 peripherals.
  */
 struct leon2_core leon2_amba_custom_cores[]
@@ -106,7 +106,7 @@ struct leon2_bus leon2_bus_config __attribute__(( weak )) = {
 };
 
 /* Driver resources on LEON2 AMBA bus. Used to set options for particular
- * LEON2 cores, it is up to the driver to look at the configuration paramters
+ * LEON2 cores, it is up to the driver to look at the configuration parameters
  * once started.
  */
 struct drvmgr_bus_res leon2_amba_res __attribute__(( weak )) = {
