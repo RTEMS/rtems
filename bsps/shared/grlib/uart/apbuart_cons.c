@@ -260,7 +260,7 @@ int apbuart_init1( struct drvmgr_dev *dev )
    */
 #if defined( RTEMS_MULTIPROCESSING ) && defined( LEON3 )
   if (
-    drvmgr_on_rootbus( dev ) && dev->minor_drv != LEON3_Cpu_Index &&
+    drvmgr_on_rootbus( dev ) && (uint32_t) dev->minor_drv != LEON3_Cpu_Index &&
     drvmgr_keys_get( dev, NULL ) != 0
   ) {
     /* User hasn't configured on-chip APBUART, leave it untouched */
