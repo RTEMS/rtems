@@ -126,6 +126,11 @@ void _Timecounter_Tick_simple(
 );
 
 /**
+ * @brief The current timecounter.
+ */
+extern struct timecounter *_Timecounter;
+
+/**
  * @brief Handler doing the NTP update second processing shall have this type.
  *
  * @param[in, out] adjustment is the NTP time adjustment.

@@ -100,7 +100,9 @@ struct timecounter {
 #endif /* __rtems__ */
 };
 
+#ifndef __rtems__
 extern struct timecounter *timecounter;
+#endif /* __rtems__ */
 extern int tc_min_ticktock_freq; /*
 				  * Minimal tc_ticktock() call frequency,
 				  * required to handle counter wraps.
