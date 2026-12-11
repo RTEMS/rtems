@@ -87,7 +87,12 @@ bool bsp_interrupt_is_valid_vector(rtems_vector_number vector)
 
 static inline uint32_t bsp_irq_current_cpu(void)
 {
+#if defined(RTEMS_SMP)
+  /* The SMP support indexes the registers by the processor index */
+  return rtems_scheduler_get_processor();
+#else
   return read_csr(mhartid);
+#endif
 }
 
 rtems_status_code bsp_interrupt_get_attributes(
