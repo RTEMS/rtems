@@ -40,6 +40,14 @@
 #include <grlib/l2c.h>
 #include <grlib/grlib_impl.h>
 
+#if defined( LEON3 )
+/* The cache manager support of the LEON3 BSP uses the same lock */
+#define L2C_LOCK leon3_l2c_lock
+#else
+RTEMS_INTERRUPT_LOCK_DEFINE( static, l2c_lock, "L2C" )
+#define L2C_LOCK l2c_lock
+#endif
+
 /*#define STATIC*/
 #define STATIC static
 
@@ -401,9 +409,9 @@ static void REG_WRITE( volatile uint32_t *addr, unsigned int val )
 {
   SPIN_IRQFLAGS( irqflags );
 
-  SPIN_LOCK_IRQ( &leon3_l2c_lock, irqflags );
+  SPIN_LOCK_IRQ( &L2C_LOCK, irqflags );
   *addr = val;
-  SPIN_UNLOCK_IRQ( &leon3_l2c_lock, irqflags );
+  SPIN_UNLOCK_IRQ( &L2C_LOCK, irqflags );
 }
 
 static unsigned int REG_READ( volatile uint32_t *addr )
@@ -411,9 +419,9 @@ static unsigned int REG_READ( volatile uint32_t *addr )
   SPIN_IRQFLAGS( irqflags );
   unsigned int val;
 
-  SPIN_LOCK_IRQ( &leon3_l2c_lock, irqflags );
+  SPIN_LOCK_IRQ( &L2C_LOCK, irqflags );
   val = *addr;
-  SPIN_UNLOCK_IRQ( &leon3_l2c_lock, irqflags );
+  SPIN_UNLOCK_IRQ( &L2C_LOCK, irqflags );
   return val;
 }
 
@@ -433,9 +441,9 @@ static void REG_WRITE_ATOMIC( volatile uint32_t *addr, unsigned int val )
 {
   SPIN_IRQFLAGS( irqflags );
 
-  SPIN_LOCK_IRQ( &leon3_l2c_lock, irqflags );
+  SPIN_LOCK_IRQ( &L2C_LOCK, irqflags );
   atomic_swap32( (uint32_t *) addr, val );
-  SPIN_UNLOCK_IRQ( &leon3_l2c_lock, irqflags );
+  SPIN_UNLOCK_IRQ( &L2C_LOCK, irqflags );
 }
 
 #else
