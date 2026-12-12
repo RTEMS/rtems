@@ -32,9 +32,11 @@
 #include "tmacros.h"
 
 #include <stdio.h>
+#include <string.h>
 
 #include <dlfcn.h>
 
+#include <rtems/rtl/rtl-allocator.h>
 #include <rtems/rtl/rtl-trace.h>
 
 #include "dl-load.h"
@@ -52,11 +54,37 @@
  #define DL_DEBUG_TRACE 0
 #endif
 
+static rtems_rtl_allocator dl_prev_alloc;
+
+/*
+ * Poison new RTL allocations with non-zero bytes to ensure section
+ * loading and unwinding (e.g. .eh_frame termination) do not rely on
+ * zero-initialized heap memory.
+ */
+static void dl_dirty_alloc(
+  rtems_rtl_alloc_cmd cmd,
+  rtems_rtl_alloc_tag tag,
+  void              **address,
+  size_t              size
+)
+{
+  void *prev = address != NULL ? *address : NULL;
+  bool  fresh_alloc;
+
+  dl_prev_alloc( cmd, tag, address, size );
+  fresh_alloc = cmd == RTEMS_RTL_ALLOC_NEW ||
+                ( cmd == RTEMS_RTL_ALLOC_RESIZE && prev == NULL );
+  if ( fresh_alloc && address != NULL && *address != NULL ) {
+    memset( *address, 0xaa, size );
+  }
+}
+
 int dl_load_test( void )
 {
   void       *handle;
   const char *err;
   void ( *func )( bool );
+  int         closed;
 #if __i386__
   /*
    * std::runtime_error destructor locks up in atomics.
@@ -70,12 +98,15 @@ int dl_load_test( void )
   rtems_rtl_trace_set_mask( DL_DEBUG_TRACE );
 #endif
 
+  dl_prev_alloc = rtems_rtl_alloc_hook( dl_dirty_alloc );
+
   handle = dlopen( "/dl05-o5.o", RTLD_GLOBAL | RTLD_NOW );
   if ( handle == NULL ) {
     err = dlerror();
     if ( err != NULL ) {
       printf( "dlopen: %s\n", err );
     }
+    rtems_rtl_alloc_hook( dl_prev_alloc );
   }
   rtems_test_assert( handle != NULL );
 
@@ -85,6 +116,8 @@ int dl_load_test( void )
     if ( err ) {
       printf( "dlsym: %s\n", err );
     }
+    dlclose( handle );
+    rtems_rtl_alloc_hook( dl_prev_alloc );
   }
   rtems_test_assert( func != NULL );
 
@@ -92,7 +125,9 @@ int dl_load_test( void )
 
   func( throw_runtime );
 
-  rtems_test_assert( dlclose( handle ) == 0 );
+  closed = dlclose( handle );
+  rtems_rtl_alloc_hook( dl_prev_alloc );
+  rtems_test_assert( closed == 0 );
 
   return 0;
 }

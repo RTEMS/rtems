@@ -1397,6 +1397,9 @@ static bool rtems_rtl_elf_parse_sections(rtems_rtl_obj* obj, int fd,
       if (rtems_rtl_elf_unwind_parse(obj, name, flags)) {
         flags &= ~(RTEMS_RTL_OBJ_SECT_TEXT | RTEMS_RTL_OBJ_SECT_CONST);
         flags |= RTEMS_RTL_OBJ_SECT_EH;
+        if (strcmp(name, ".eh_frame") == 0) {
+          flags |= RTEMS_RTL_OBJ_SECT_ZERO_TERM;
+        }
       }
 
       /*

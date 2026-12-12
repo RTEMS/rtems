@@ -292,13 +292,24 @@ typedef struct {
   size_t size;   /**< The size of all section fragments. */
 } rtems_rtl_obj_sect_summer_data;
 
+/**
+ * Extra trailing zero-terminator bytes required in memory after a section
+ * (for example, DWARF2 .eh_frame expects a 32-bit zero length terminator).
+ */
+static size_t rtems_rtl_obj_sect_term_size(const rtems_rtl_obj_sect* sect) {
+  if ((sect->flags & RTEMS_RTL_OBJ_SECT_ZERO_TERM) != 0) {
+    return sizeof(uint32_t);
+  }
+  return 0;
+}
+
 static bool rtems_rtl_obj_sect_summer(rtems_chain_node* node, void* data) {
   rtems_rtl_obj_sect* sect = (rtems_rtl_obj_sect*)node;
   if ((sect->flags & RTEMS_RTL_OBJ_SECT_ARCH_ALLOC) == 0) {
     rtems_rtl_obj_sect_summer_data* summer = data;
     if ((sect->flags & summer->mask) == summer->mask) {
-      summer->size =
-          rtems_rtl_obj_align(summer->size, sect->alignment) + sect->size;
+      summer->size = rtems_rtl_obj_align(summer->size, sect->alignment) +
+                     sect->size + rtems_rtl_obj_sect_term_size(sect);
     }
   }
   return true;
@@ -883,7 +894,7 @@ static void rtems_rtl_obj_sections_locate(uint32_t mask,
         if ((sect->flags & RTEMS_RTL_OBJ_SECT_ARCH_ALLOC) == 0) {
           base_offset = rtems_rtl_obj_align(base_offset, sect->alignment);
           sect->base = base + base_offset;
-          base_offset += sect->size;
+          base_offset += sect->size + rtems_rtl_obj_sect_term_size(sect);
         }
 
         if (rtems_rtl_trace(RTEMS_RTL_TRACE_LOAD_SECT)) {
@@ -1100,9 +1111,14 @@ rtems_rtl_obj_sections_loader(uint32_t mask, rtems_rtl_alloc_tag tag,
             rtems_rtl_alloc_wr_disable(tag, base);
             return false;
           }
+          size_t term_size = rtems_rtl_obj_sect_term_size(sect);
+          if (term_size > 0) {
+            memset(sect->base + sect->size, 0, term_size);
+          }
         } else if ((sect->flags & RTEMS_RTL_OBJ_SECT_ZERO) ==
                    RTEMS_RTL_OBJ_SECT_ZERO) {
-          memset(sect->base, 0, sect->size);
+          memset(sect->base, 0,
+                 sect->size + rtems_rtl_obj_sect_term_size(sect));
         } else {
           /*
            * This section is not to be loaded, clear the base.

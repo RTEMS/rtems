@@ -135,6 +135,8 @@ typedef struct rtems_rtl_loader_table {
 #define RTEMS_RTL_OBJ_SECT_LOCD (1 << 18) /**< Section has been located. */
 #define RTEMS_RTL_OBJ_SECT_ARCH_ALLOC                                          \
   (1 << 19) /**< Section use arch allocator. */
+#define RTEMS_RTL_OBJ_SECT_ZERO_TERM                                           \
+  (1 << 20) /**< Append a 32-bit zero terminator. */
 
 /**
  * Section types mask.
