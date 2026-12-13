@@ -181,6 +181,7 @@ BSP_START_TEXT_SECTION static inline void riscv_mmu_add_subtable(
   uintptr_t *table;
   uintptr_t index;
   int level;
+  size_t subtable_span;
 
   switch ( control->va_bits ) {
     case SV57:
@@ -230,7 +231,14 @@ BSP_START_TEXT_SECTION static inline void riscv_mmu_add_subtable(
     _Assert( table[ index ] == (uintptr_t) subtable );
   }
 
-  /* TODO: check that size fits in the root index PTE */
+  subtable_span = ( (size_t) 1 << RISCV_PGLEVEL_BITS ) * two_MiB;
+
+  /* Ensure that region start and end are in the same subtable */
+  if ( RTEMS_ALIGN_DOWN( address, subtable_span ) !=
+       RTEMS_ALIGN_DOWN( address + size - 1, subtable_span )
+    ) {
+      bsp_fatal( RISCV_FATAL_MMU_CANNOT_MAP_BLOCK );
+  }
   riscv_map_megapages( control, subtable, address, size, flags, 1, two_MiB );
 }
 
