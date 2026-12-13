@@ -30,6 +30,9 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
+#ifndef SPEDFSCHED03_SYSTEM_H
+#define SPEDFSCHED03_SYSTEM_H
+
 #include <tmacros.h>
 
 /* functions */
@@ -82,4 +85,5 @@ TEST_EXTERN uint32_t            Periods[ 1 + NUM_PERIODIC_TASKS ];
 TEST_EXTERN uint32_t            Phases[ 1 + NUM_TASKS ];
 TEST_EXTERN uint32_t            Execution[ 1 + NUM_TASKS ];
 
+#endif /* SPEDFSCHED03_SYSTEM_H */
 /* end of include file */

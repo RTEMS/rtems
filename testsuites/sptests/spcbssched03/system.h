@@ -30,6 +30,9 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
+#ifndef SPCBSSCHED03_SYSTEM_H
+#define SPCBSSCHED03_SYSTEM_H
+
 #include <tmacros.h>
 
 /* functions */
@@ -83,4 +86,5 @@ TEST_EXTERN uint32_t            Phases[ 1 + NUM_TASKS ];
 TEST_EXTERN uint32_t            Execution[ 1 + NUM_TASKS ];
 TEST_EXTERN bool                Violating_task[ 1 + NUM_PERIODIC_TASKS ];
 
+#endif /* SPCBSSCHED03_SYSTEM_H */
 /* end of include file */
