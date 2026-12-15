@@ -66,7 +66,7 @@ static void uart_bridge_slave_service(intercom_packet *packet, void *arg)
   uart_bridge_slave_context *ctx = arg;
   struct rtems_termios_tty *tty = ctx->tty;
 
-  /* Workaround for https://www.rtems.org/bugzilla/show_bug.cgi?id=1736 */
+  /* Workaround for https://gitlab.rtems.org/rtems/rtos/rtems/-/work_items/1736 */
   rtems_mode prev_mode = disable_preemption();
 
   rtems_termios_enqueue_raw_characters(tty, packet->data, (int) packet->size);
@@ -92,7 +92,7 @@ static void transmit_task(rtems_task_argument arg)
     );
     assert(sc == RTEMS_SUCCESSFUL);
 
-    /* Workaround for https://www.rtems.org/bugzilla/show_bug.cgi?id=1736 */
+    /* Workaround for https://gitlab.rtems.org/rtems/rtos/rtems/-/work_items/1736 */
     rtems_mode prev_mode = disable_preemption();
 
     size_t size = packet->size;
