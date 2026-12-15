@@ -1,5 +1,5 @@
 /*
- * RTEMS Project (http://www.rtems.org/)
+ * RTEMS Project https://www.rtems.org/
  *
  * Copyright 2007 Chris Johns (chrisj@rtems.org)
  */

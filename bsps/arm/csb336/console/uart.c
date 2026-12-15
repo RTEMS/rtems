@@ -8,7 +8,7 @@
  *
  * The license and distribution terms for this file may be
  * found in the file LICENSE in this distribution or at
- *    http://www.rtems.org/license
+ *    https://www.rtems.org/license
  */
 #include <bsp.h>
 #include <rtems/libio.h>

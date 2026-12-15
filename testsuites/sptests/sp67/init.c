@@ -11,7 +11,7 @@
  *  Based upon test code posted on the RTEMS User's Mailing List
  *  by Sergio Faustino <sergio.faustino@edisoft.pt>:
  *
- *    http://www.rtems.org/pipermail/rtems-users/2009-June/005540.html
+ *    https://www.rtems.org/pipermail/rtems-users/2009-June/005540.html
  *
  * Copyright (C) 2008. On-Line Applications Research Corporation (OAR).
  *

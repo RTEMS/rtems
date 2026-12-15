@@ -38,7 +38,7 @@
  * worded better please post a report or patch to an RTEMS mailing list
  * or raise a bug report:
  *
- * https://www.rtems.org/bugs.html
+ * https://www.rtems.org/
  *
  * For information on updating and regenerating please refer to the How-To
  * section in the Software Requirements Engineering chapter of the
