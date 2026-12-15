@@ -279,6 +279,7 @@ int pthread_create(
   );
   _ISR_lock_ISR_enable( &lock_context );
   if ( status != STATUS_SUCCESSFUL ) {
+    _Objects_Close( &_POSIX_Threads_Information.Objects, &the_thread->Object );
     _Thread_Free( &_POSIX_Threads_Information, the_thread );
     _RTEMS_Unlock_allocator();
     return EINVAL;

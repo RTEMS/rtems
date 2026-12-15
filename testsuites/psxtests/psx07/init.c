@@ -26,6 +26,7 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
+#define _GNU_SOURCE
 #ifdef HAVE_CONFIG_H
 #include "config.h"
 #endif
@@ -67,6 +68,61 @@ void print_schedparam( char *prefix, struct sched_param *schedparam )
 #else
   printf( "%s_POSIX_SPORADIC_SERVER is not defined\n", prefix );
 #endif
+}
+
+static pthread_t created_thread_id;
+
+static bool thread_create_extension(
+  rtems_tcb *executing,
+  rtems_tcb *created
+)
+{
+  (void) executing;
+  created_thread_id = created->Object.id;
+  return true;
+}
+
+static void test_affinity_error( void )
+{
+  static const rtems_extensions_table ext_table = {
+    .thread_create = thread_create_extension
+  };
+  rtems_id          ext_id;
+  rtems_status_code rsc;
+  pthread_attr_t    attr;
+  cpu_set_t         cpuset;
+  pthread_t         thread;
+  int               status;
+
+  puts( "Init - pthread_create - EINVAL (invalid affinity)" );
+
+  rsc = rtems_extension_create(
+    rtems_build_name( 'A', 'F', 'F', 'I' ),
+    &ext_table,
+    &ext_id
+  );
+  directive_failed( rsc, "rtems_extension_create" );
+
+  status = pthread_attr_init( &attr );
+  rtems_test_assert( status == 0 );
+
+  CPU_ZERO( &cpuset );
+  status = pthread_attr_setaffinity_np( &attr, sizeof( cpuset ), &cpuset );
+  rtems_test_assert( status == 0 );
+
+  created_thread_id = 0;
+  status = pthread_create( &thread, &attr, Task_1, NULL );
+  rtems_test_assert( status == EINVAL );
+  rtems_test_assert( created_thread_id != 0 );
+
+  status = pthread_detach( created_thread_id );
+  rtems_test_assert( status == ESRCH );
+
+  status = pthread_attr_destroy( &attr );
+  rtems_test_assert( status == 0 );
+
+  rsc = rtems_extension_delete( ext_id );
+  directive_failed( rsc, "rtems_extension_delete" );
 }
 
 void *POSIX_Init( void *argument )
@@ -694,6 +750,8 @@ void *POSIX_Init( void *argument )
   status = pthread_join( Task2_id, NULL );
   posix_service_failed( status, " pthread_join" );
 #endif
+
+test_affinity_error();
 
   TEST_END();
   rtems_test_exit( 0 );

@@ -148,4 +148,5 @@ Time elapsed Task_2:  8 (seconds)
 Time elapsed Task_2:  9 (seconds)
 Time elapsed Task_2: 10 (seconds)
 Task_2 - exitting
+Init - pthread_create - EINVAL (invalid affinity)
 *** END OF POSIX TEST 7 ***
