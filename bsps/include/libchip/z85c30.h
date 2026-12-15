@@ -26,7 +26,7 @@
  *
  *  The license and distribution terms for this file may in
  *  the file LICENSE in this distribution or at
- *  http://www.rtems.org/license/LICENSE.
+ *  https://www.rtems.org/license/
  */
 
 #ifndef __Z85C30_H

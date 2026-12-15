@@ -6,7 +6,7 @@
  *
  *  The license and distribution terms for this file may be
  *  found in the file LICENSE in this distribution or at
- *  http://www.rtems.org/license/LICENSE.
+ *  https://www.rtems.org/license/
  */
 
 /* Can't use the original crtn.asm from Altera because it doesn't

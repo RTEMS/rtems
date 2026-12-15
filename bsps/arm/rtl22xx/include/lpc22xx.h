@@ -7,7 +7,7 @@
  *
  *  The license and distribution terms for this file may be
  *  found in the file LICENSE in this distribution or at
- *  http://www.rtems.org/license/LICENSE.
+ *  https://www.rtems.org/license/
  */
 #ifndef __LPC22XX_H__
 #define __LPC22XX_H__

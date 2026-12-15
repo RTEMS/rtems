@@ -8,7 +8,7 @@
  * Copyright (c)  2006 by Ray<rayx.cn@gmail.com>  to support LPC ARM
  *  The license and distribution terms for this file may be
  *  found in the file LICENSE in this distribution or at
- *  http://www.rtems.org/license/LICENSE.
+ *  https://www.rtems.org/license/
  */
 
 #include <rtems/score/armv4.h>

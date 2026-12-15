@@ -13,7 +13,7 @@
  *
  * The license and distribution terms for this file may be
  * found in the file LICENSE in this distribution or at
- * http://www.rtems.org/license/LICENSE.
+ * https://www.rtems.org/license/
  *
  * S. Kate Feng 2003-2007 : Modified it to support the mvme5500 BSP.
  *
