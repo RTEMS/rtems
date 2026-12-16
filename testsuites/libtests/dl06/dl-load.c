@@ -35,18 +35,68 @@
 
 #include "dl-load.h"
 
+#include <tmacros.h>
+
+#include <rtems/rtl/rtl-shell.h>
+#include <rtems/rtl/rtl-trace.h>
+
+#define TEST_TRACE 0
+#if TEST_TRACE
+ #define DEBUG_TRACE                                                          \
+  ( RTEMS_RTL_TRACE_DETAIL | RTEMS_RTL_TRACE_WARNING | RTEMS_RTL_TRACE_LOAD | \
+    RTEMS_RTL_TRACE_UNLOAD | RTEMS_RTL_TRACE_LOAD_SECT |                      \
+    RTEMS_RTL_TRACE_SYMBOL | RTEMS_RTL_TRACE_RELOC |                          \
+    RTEMS_RTL_TRACE_ALLOCATOR | RTEMS_RTL_TRACE_UNRESOLVED |                  \
+    RTEMS_RTL_TRACE_ARCHIVES | RTEMS_RTL_TRACE_GLOBAL_SYM |                   \
+    RTEMS_RTL_TRACE_DEPENDENCY )
+ #define DL_DEBUG_TRACING 1
+ #define DL_DEBUG_TRACE DEBUG_TRACE /* RTEMS_RTL_TRACE_ALL */
+ #define DL_RTL_CMDS    1
+#else
+ #define DL_DEBUG_TRACE 0
+ #define DL_RTL_CMDS    0
+#endif
+
 typedef int ( *call_t )( int argc, const char *argv[] );
 
 static const char *call_args[] = { "1", "2", "3", "4" };
 
+static void dl_load_dump( void )
+{
+#if DL_RTL_CMDS
+  char *list[] = { "rtl", "list", NULL };
+  char *sym[] = { "rtl", "sym", NULL };
+  printf( "RTL List:\n" );
+  rtems_rtl_shell_command( 2, list );
+  printf( "RTL Sym:\n" );
+  rtems_rtl_shell_command( 2, sym );
+#endif
+}
+
+static void dl_check_resolved( void *handle, bool has_unresolved )
+{
+  int unresolved = 0;
+  rtems_test_assert( dlinfo( handle, RTLD_DI_UNRESOLVED, &unresolved ) == 0 );
+  if ( has_unresolved ) {
+    if ( unresolved == 0 ) {
+      dl_load_dump();
+      rtems_test_assert( unresolved != 0 );
+    }
+  } else {
+    if ( unresolved != 0 ) {
+      dl_load_dump();
+      rtems_test_assert( unresolved == 0 );
+    }
+  }
+}
+
 static void *dl_load_obj( const char *name )
 {
   void *handle;
-  int   unresolved;
   char *message = "loaded";
 
-#if DL06_DEBUG_TRACING
-  rtems_rtl_trace_set_mask( RTEMS_RTL_TRACE_ALL );
+#if DL_DEBUG_TRACING
+  rtems_rtl_trace_set_mask( DL_DEBUG_TRACE );
 #endif
 
   printf( "\nload: %s\n", name );
@@ -57,11 +107,7 @@ static void *dl_load_obj( const char *name )
     return NULL;
   }
 
-  if ( dlinfo( handle, RTLD_DI_UNRESOLVED, &unresolved ) < 0 ) {
-    message = "dlinfo error checking unresolved status";
-  } else if ( unresolved ) {
-    message = "has unresolved externals";
-  }
+  dl_check_resolved( handle, false );
 
   printf( "handle: %p %s\n", handle, message );
 

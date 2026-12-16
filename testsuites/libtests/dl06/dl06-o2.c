@@ -40,7 +40,8 @@
 
 void dl_o2_func1( unsigned short s[ 7 ] )
 {
-  printf( "libm: lcong48\n" ) lcong48( s );
+  (void) s;
+  printf( "libc: strtoul: %lu\n", strtoul( "1234", NULL, 0 ));
 }
 
 double dl_o2_func2( double d1, double d2 )
