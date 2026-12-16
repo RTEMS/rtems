@@ -42,7 +42,7 @@ content: |
 
   INCLUDE linkcmds.armv4
 copyrights:
-- Copyright (C) 2026 Airbus Defence and Space
+  - Copyright (C) 2026 Airbus Defence and Space
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

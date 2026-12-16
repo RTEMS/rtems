@@ -1,17 +1,17 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- define: null
-- script: |
-    kinds = ["TEXT", "GRAPHIC", "BOTH", "AUTO"]
-    if value not in kinds:
-       conf.fatal("Preferred EFI console '{}' is not one of {}".format(value, kinds))
+  - get-string: null
+  - define: null
+  - script: |
+      kinds = ["TEXT", "GRAPHIC", "BOTH", "AUTO"]
+      if value not in kinds:
+         conf.fatal("Preferred EFI console '{}' is not one of {}".format(value, kinds))
 build-type: option
 copyrights:
-- Copyright (C) 2023 Karel Gardas
+  - Copyright (C) 2023 Karel Gardas
 default:
-- enabled-by: true
-  value: AUTO
+  - enabled-by: true
+    value: AUTO
 description: |
   Select preferred EFI console. Possible values are TEXT, GRAPHIC, BOTH and AUTO. The TEXT here will instruct RTEMS to use EFI simple text output protocol. By default
   EFI also forwards such text output to configured serial port. Details depends on the target platform EFI configuration.

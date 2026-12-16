@@ -2,18 +2,18 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- RTEMS_SMP
+  - RTEMS_SMP
 features: c cprogram
 includes: []
 ldflags: []
 links: []
 source:
-- testsuites/smptests/smp07/init.c
-- testsuites/support/src/locked_print.c
+  - testsuites/smptests/smp07/init.c
+  - testsuites/support/src/locked_print.c
 stlib: []
 target: testsuites/smptests/smp07.exe
 type: build

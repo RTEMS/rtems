@@ -2,15 +2,15 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- __RTEMS_ADA__
+  - __RTEMS_ADA__
 includes: []
 install: []
 links: []
 source:
-- cpukit/libgnat/ada_intrsupp.c
-- cpukit/libgnat/adasupp.c
+  - cpukit/libgnat/ada_intrsupp.c
+  - cpukit/libgnat/adasupp.c
 type: build

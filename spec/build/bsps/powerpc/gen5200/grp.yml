@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: group
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -10,62 +10,62 @@ includes: []
 install: []
 ldflags: []
 links:
-- role: build-dependency
-  uid: ../../linkcmds
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../crti
-- role: build-dependency
-  uid: ../crtn
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: obj
-- role: build-dependency
-  uid: optbenchirq
-- role: build-dependency
-  uid: optenirqnest
-- role: build-dependency
-  uid: optgpiomsk
-- role: build-dependency
-  uid: optgpioval
-- role: build-dependency
-  uid: opticecube
-- role: build-dependency
-  uid: optpm520cr825
-- role: build-dependency
-  uid: optpm520ze30
-- role: build-dependency
-  uid: optprintkminor
-- role: build-dependency
-  uid: optpscgps
-- role: build-dependency
-  uid: optsinglechar
-- role: build-dependency
-  uid: optuartmsk
-- role: build-dependency
-  uid: optuartstermirq
-- role: build-dependency
-  uid: optuboot
-- role: build-dependency
-  uid: optubootenvbase
-- role: build-dependency
-  uid: optubootenvsize
-- role: build-dependency
-  uid: start
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../obj
-- role: build-dependency
-  uid: ../objexc
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: ../../linkcmds
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../crti
+  - role: build-dependency
+    uid: ../crtn
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: obj
+  - role: build-dependency
+    uid: optbenchirq
+  - role: build-dependency
+    uid: optenirqnest
+  - role: build-dependency
+    uid: optgpiomsk
+  - role: build-dependency
+    uid: optgpioval
+  - role: build-dependency
+    uid: opticecube
+  - role: build-dependency
+    uid: optpm520cr825
+  - role: build-dependency
+    uid: optpm520ze30
+  - role: build-dependency
+    uid: optprintkminor
+  - role: build-dependency
+    uid: optpscgps
+  - role: build-dependency
+    uid: optsinglechar
+  - role: build-dependency
+    uid: optuartmsk
+  - role: build-dependency
+    uid: optuartstermirq
+  - role: build-dependency
+    uid: optuboot
+  - role: build-dependency
+    uid: optubootenvbase
+  - role: build-dependency
+    uid: optubootenvsize
+  - role: build-dependency
+    uid: start
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../obj
+  - role: build-dependency
+    uid: ../objexc
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../../bspopts
 type: build
 use-after: []
 use-before: []

@@ -2,43 +2,43 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/riscv/riscv/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/riscv/riscv/include/bsp/fe310-uart.h
-  - bsps/riscv/riscv/include/bsp/irq.h
-  - bsps/riscv/riscv/include/bsp/irqimpl.h
-  - bsps/riscv/riscv/include/bsp/riscv.h
-  - bsps/riscv/riscv/include/bsp/k210.h
-- destination: ${BSP_INCLUDEDIR}/dev/serial
-  source:
-  - bsps/riscv/riscv/include/dev/serial/htif.h
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/riscv/riscv/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/riscv/riscv/include/bsp/fe310-uart.h
+      - bsps/riscv/riscv/include/bsp/irq.h
+      - bsps/riscv/riscv/include/bsp/irqimpl.h
+      - bsps/riscv/riscv/include/bsp/riscv.h
+      - bsps/riscv/riscv/include/bsp/k210.h
+  - destination: ${BSP_INCLUDEDIR}/dev/serial
+    source:
+      - bsps/riscv/riscv/include/dev/serial/htif.h
 links: []
 source:
-- bsps/riscv/riscv/console/console-config.c
-- bsps/riscv/riscv/console/fe310-uart.c
-- bsps/riscv/riscv/console/htif.c
-- bsps/riscv/riscv/start/bsp_fatal_halt.c
-- bsps/riscv/riscv/start/bspstart.c
-- bsps/riscv/shared/clock/clockdrv.c
-- bsps/riscv/shared/fdt/riscv-fdt-irq.c
-- bsps/riscv/shared/fdt/riscv-fdt.c
-- bsps/riscv/shared/irq/irq.c
-- bsps/riscv/shared/start/bspgetworkarea.c
-- bsps/riscv/shared/start/sendipi.c
-- bsps/shared/cache/nocache.c
-- bsps/shared/dev/btimer/btimer-cpucounter.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/serial/console-termios.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/start/bsp-fdt.c
-- bsps/shared/start/gettargethash-default.c
+  - bsps/riscv/riscv/console/console-config.c
+  - bsps/riscv/riscv/console/fe310-uart.c
+  - bsps/riscv/riscv/console/htif.c
+  - bsps/riscv/riscv/start/bsp_fatal_halt.c
+  - bsps/riscv/riscv/start/bspstart.c
+  - bsps/riscv/shared/clock/clockdrv.c
+  - bsps/riscv/shared/fdt/riscv-fdt-irq.c
+  - bsps/riscv/shared/fdt/riscv-fdt.c
+  - bsps/riscv/shared/irq/irq.c
+  - bsps/riscv/shared/start/bspgetworkarea.c
+  - bsps/riscv/shared/start/sendipi.c
+  - bsps/shared/cache/nocache.c
+  - bsps/shared/dev/btimer/btimer-cpucounter.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/serial/console-termios.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/start/bsp-fdt.c
+  - bsps/shared/start/gettargethash-default.c
 type: build

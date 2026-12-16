@@ -2,19 +2,19 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- RTEMS_MULTIPROCESSING
+  - RTEMS_MULTIPROCESSING
 features: c cprogram
 includes: []
 ldflags: []
 links: []
 source:
-- testsuites/mptests/mp05/asr.c
-- testsuites/mptests/mp05/init1.c
-- testsuites/mptests/mp05/task1.c
+  - testsuites/mptests/mp05/asr.c
+  - testsuites/mptests/mp05/init1.c
+  - testsuites/mptests/mp05/task1.c
 stlib: []
 target: testsuites/mptests/mp05_node1.exe
 type: build

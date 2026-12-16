@@ -31,7 +31,7 @@ content: |
 
   INCLUDE linkcmds.base
 copyrights:
-- Copyright (C) 2026 Kinsey Moore <wkmoore@gmail.com>
+  - Copyright (C) 2026 Kinsey Moore <wkmoore@gmail.com>
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

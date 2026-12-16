@@ -1,24 +1,24 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-append: null
+  - get-string: null
+  - split: null
+  - env-append: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: x86_64/amd64efi
-  value:
-  - -fshort-wchar
-  - -maccumulate-outgoing-args
-  - -fno-stack-protector
-  - -fno-stack-check
-  - -mno-red-zone
-  - -mcmodel=large
-- enabled-by: true
-  value:
-  - -mno-red-zone
-  - -mcmodel=large
+  - enabled-by: x86_64/amd64efi
+    value:
+      - -fshort-wchar
+      - -maccumulate-outgoing-args
+      - -fno-stack-protector
+      - -fno-stack-check
+      - -mno-red-zone
+      - -mcmodel=large
+  - enabled-by: true
+    value:
+      - -mno-red-zone
+      - -mcmodel=large
 description: |
   ABI flags
 enabled-by: true

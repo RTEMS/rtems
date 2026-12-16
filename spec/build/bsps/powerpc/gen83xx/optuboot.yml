@@ -1,18 +1,18 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-boolean: null
-- define-condition: null
+  - get-boolean: null
+  - define-condition: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - powerpc/mpc8309som
-  - powerpc/mpc8313erdb
-  - powerpc/mpc8349eamds
-  value: true
-- enabled-by: true
-  value: false
+  - enabled-by:
+      - powerpc/mpc8309som
+      - powerpc/mpc8313erdb
+      - powerpc/mpc8349eamds
+    value: true
+  - enabled-by: true
+    value: false
 description: |
   if defined, enables U-Boot support
 enabled-by: true

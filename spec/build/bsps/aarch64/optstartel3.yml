@@ -1,17 +1,17 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-boolean: null
-- define-condition: null
+  - get-boolean: null
+  - define-condition: null
 build-type: option
 copyrights:
-- Copyright (C) 2024 embedded brains GmbH & Co. KG
+  - Copyright (C) 2024 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - bsps/aarch64/xilinx-zynqmp
-  - bsps/aarch64/xen
-  value: false
-- enabled-by: true
-  value: true
+  - enabled-by:
+      - bsps/aarch64/xilinx-zynqmp
+      - bsps/aarch64/xen
+    value: false
+  - enabled-by: true
+    value: true
 description: |
   If this option is defined, then starting the system in exception level 3
   (EL3) is supported.

@@ -1,18 +1,18 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-boolean: null
-- env-assign: null
-- define-condition: null
+  - get-boolean: null
+  - env-assign: null
+  - define-condition: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - arm/stm32h747i-disco-m4
-  - arm/stm32h757i-eval-m4
-  value: false
-- enabled-by: true
-  value: true
+  - enabled-by:
+      - arm/stm32h747i-disco-m4
+      - arm/stm32h757i-eval-m4
+    value: false
+  - enabled-by: true
+    value: true
 description: |
   Enable the alignment of the size of the combined start and text sections and
   the rodata section to meet MPU region alignment requirements.  This increases

@@ -2,38 +2,38 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2021 embedded brains GmbH & Co. KG
+  - Copyright (C) 2021 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: RTEMS_SMP
 features: c cprogram
 includes: []
 ldflags:
-- -Wl,--wrap=_Rate_monotonic_Timeout
-- -Wl,--wrap=_Scheduler_EDF_SMP_Yield
-- -Wl,--wrap=_Thread_queue_Path_acquire
-- -Wl,--wrap=_Thread_Timeout
-- -Wl,--wrap=_Timer_Routine_adaptor
-- -Wl,--wrap=_Watchdog_Wait_for_service_stop
+  - -Wl,--wrap=_Rate_monotonic_Timeout
+  - -Wl,--wrap=_Scheduler_EDF_SMP_Yield
+  - -Wl,--wrap=_Thread_queue_Path_acquire
+  - -Wl,--wrap=_Thread_Timeout
+  - -Wl,--wrap=_Timer_Routine_adaptor
+  - -Wl,--wrap=_Watchdog_Wait_for_service_stop
 links: []
 source:
-- testsuites/validation/tc-acfg-scheduler-edf-smp.c
-- testsuites/validation/tc-intr-smp-only.c
-- testsuites/validation/tc-ratemon-timeout-smp.c
-- testsuites/validation/tc-scheduler-smp-only.c
-- testsuites/validation/tc-sched-smp.c
-- testsuites/validation/tc-sched-smp-edf.c
-- testsuites/validation/tc-sched-smp-edf-set-affinity.c
-- testsuites/validation/tc-score-smp-per-cpu-jobs.c
-- testsuites/validation/tc-score-smp-thread.c
-- testsuites/validation/tc-score-thread-timeout-smp.c
-- testsuites/validation/tc-score-tq-smp.c
-- testsuites/validation/tc-sem-smp.c
-- testsuites/validation/tc-sem-mrsp-obtain.c
-- testsuites/validation/tc-task-smp.c
-- testsuites/validation/tc-timer-delete-during-clock-set.c
-- testsuites/validation/tc-timer-delete-during-tickle.c
-- testsuites/validation/ts-validation-smp-only-0.c
+  - testsuites/validation/tc-acfg-scheduler-edf-smp.c
+  - testsuites/validation/tc-intr-smp-only.c
+  - testsuites/validation/tc-ratemon-timeout-smp.c
+  - testsuites/validation/tc-scheduler-smp-only.c
+  - testsuites/validation/tc-sched-smp.c
+  - testsuites/validation/tc-sched-smp-edf.c
+  - testsuites/validation/tc-sched-smp-edf-set-affinity.c
+  - testsuites/validation/tc-score-smp-per-cpu-jobs.c
+  - testsuites/validation/tc-score-smp-thread.c
+  - testsuites/validation/tc-score-thread-timeout-smp.c
+  - testsuites/validation/tc-score-tq-smp.c
+  - testsuites/validation/tc-sem-smp.c
+  - testsuites/validation/tc-sem-mrsp-obtain.c
+  - testsuites/validation/tc-task-smp.c
+  - testsuites/validation/tc-timer-delete-during-clock-set.c
+  - testsuites/validation/tc-timer-delete-during-tickle.c
+  - testsuites/validation/ts-validation-smp-only-0.c
 stlib: []
 target: testsuites/validation/ts-validation-smp-only-0.exe
 type: build

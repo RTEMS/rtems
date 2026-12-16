@@ -1,17 +1,17 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- assert-in-set:
-  - ERROR
-  - IGNORE
-  - WARNING
-- env-assign: null
+  - get-string: null
+  - assert-in-set:
+      - ERROR
+      - IGNORE
+      - WARNING
+  - env-assign: null
 build-type: option
 copyrights:
-- Copyright (C) 2026 embedded brains GmbH & Co. KG
+  - Copyright (C) 2026 embedded brains GmbH & Co. KG
 default:
-- enabled-by: true
-  value: WARNING
+  - enabled-by: true
+    value: WARNING
 description: |
   There are dependencies between the RTEMS sources and external interfaces
   provided by Newlib and GCC.  For example, POSIX API interfaces may change due

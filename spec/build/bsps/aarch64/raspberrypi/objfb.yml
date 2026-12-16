@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2026 Shaunak Datar
+  - Copyright (C) 2026 Shaunak Datar
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -10,5 +10,5 @@ includes: []
 install: []
 links: []
 source:
-- bsps/aarch64/raspberrypi/framebuffer/raspberrypi-fb.c
+  - bsps/aarch64/raspberrypi/framebuffer/raspberrypi-fb.c
 type: build

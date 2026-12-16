@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: script
 cflags: []
 copyrights:
-- Copyright (C) 2024 Ranulfo Raphael
+  - Copyright (C) 2024 Ranulfo Raphael
 cppflags: []
 do-build: |
   path = "testsuites/libtests/dl12/"
@@ -30,11 +30,11 @@ do-build: |
   self.link_cc(bld, bic, objs, "testsuites/libtests/dl12.exe")
 do-configure: null
 enabled-by:
-- and:
-  - not: TEST_DL12_EXCLUDE
-  - BUILD_LIBDL
+  - and:
+      - not: TEST_DL12_EXCLUDE
+      - BUILD_LIBDL
 includes:
-- testsuites/libtests/dl12
+  - testsuites/libtests/dl12
 ldflags: []
 links: []
 prepare-build: null

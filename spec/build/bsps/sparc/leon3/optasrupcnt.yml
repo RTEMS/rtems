@@ -1,17 +1,17 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 copyrights:
-- Copyright (C) 2021 embedded brains GmbH & Co. KG
+  - Copyright (C) 2021 embedded brains GmbH & Co. KG
 actions:
-- get-boolean: null
-- define-condition: null
+  - get-boolean: null
+  - define-condition: null
 build-type: option
 default:
-- enabled-by:
-  - sparc/gr740
-  - sparc/gr765
-  value: true
-- enabled-by: true
-  value: false
+  - enabled-by:
+      - sparc/gr740
+      - sparc/gr765
+    value: true
+  - enabled-by: true
+    value: false
 enabled-by: true
 links: []
 name: LEON3_HAS_ASR_22_23_UP_COUNTER

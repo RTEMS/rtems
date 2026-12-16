@@ -1,25 +1,25 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - bsps/powerpc/motorola_powerpc
-  - bsps/powerpc/mvme2700
-  - m68k/m5484FireEngine
-  - powerpc/beatnik
-  - powerpc/hsc_cm01
-  - powerpc/mvme2100
-  - powerpc/mvme3100
-  - powerpc/mvme5100
-  value: 9600
-- enabled-by: m68k/COBRA5475
-  value: 19200
-- enabled-by: true
-  value: 115200
+  - enabled-by:
+      - bsps/powerpc/motorola_powerpc
+      - bsps/powerpc/mvme2700
+      - m68k/m5484FireEngine
+      - powerpc/beatnik
+      - powerpc/hsc_cm01
+      - powerpc/mvme2100
+      - powerpc/mvme3100
+      - powerpc/mvme5100
+    value: 9600
+  - enabled-by: m68k/COBRA5475
+    value: 19200
+  - enabled-by: true
+    value: 115200
 description: |
   Default baud for console and other serial devices.
 enabled-by: true

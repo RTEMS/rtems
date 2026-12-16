@@ -1,14 +1,14 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- set-test-state:
-    reason: |
-      Expected to fail due to GCC issues.
-    state: expected-fail
-    tests:
-    - dl05
+  - set-test-state:
+      reason: |
+        Expected to fail due to GCC issues.
+      state: expected-fail
+      tests:
+        - dl05
 build-type: option
 copyrights:
-- Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
+  - Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
 default: []
 description: ''
 enabled-by: true

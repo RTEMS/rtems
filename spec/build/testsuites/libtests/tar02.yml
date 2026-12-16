@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: script
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 do-build: |
   path = "testsuites/libtests/tar02/"
@@ -15,9 +15,9 @@ do-build: |
   self.link_cc(bld, bic, objs, "testsuites/libtests/tar02.exe")
 do-configure: null
 enabled-by:
-- not: TEST_TAR02_EXCLUDE
+  - not: TEST_TAR02_EXCLUDE
 includes:
-- testsuites/libtests/tar02
+  - testsuites/libtests/tar02
 ldflags: []
 links: []
 prepare-build: null
@@ -26,5 +26,5 @@ stlib: []
 target: testsuites/libtests/tar02.exe
 type: build
 use-after:
-- z
+  - z
 use-before: []

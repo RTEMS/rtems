@@ -1,15 +1,15 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-boolean: null
-- define-condition: null
+  - get-boolean: null
+  - define-condition: null
 build-type: option
 copyrights:
-- Copyright (C) 2026 embedded brains GmbH & Co. KG
+  - Copyright (C) 2026 embedded brains GmbH & Co. KG
 default:
-- enabled-by: riscv/gr765
-  value: true
-- enabled-by: true
-  value: false
+  - enabled-by: riscv/gr765
+    value: true
+  - enabled-by: true
+    value: false
 description: |
   If this option is enabled, then the frequency of the processor local bus is
   defined by the GPTIMER at GRLIB_GPTIMER_BASE.  The boot loader shall

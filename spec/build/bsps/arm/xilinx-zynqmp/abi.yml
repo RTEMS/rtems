@@ -1,19 +1,19 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-append: null
+  - get-string: null
+  - split: null
+  - env-append: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: true
-  value:
-  - -march=armv7-a
-  - -mthumb
-  - -mfpu=neon
-  - -mfloat-abi=hard
-  - -mtune=cortex-a53
+  - enabled-by: true
+    value:
+      - -march=armv7-a
+      - -mthumb
+      - -mfpu=neon
+      - -mfloat-abi=hard
+      - -mtune=cortex-a53
 description: |
   ABI flags
 enabled-by: true

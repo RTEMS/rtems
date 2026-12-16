@@ -2,54 +2,54 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
+  - Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
 cppflags: []
 cxxflags: []
 enabled-by: true
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/microblaze/microblaze_fpga/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/microblaze/microblaze_fpga/include/bsp/irq.h
-  - bsps/microblaze/microblaze_fpga/include/bsp/jffs2_qspi.h
-  - bsps/microblaze/microblaze_fpga/include/bsp/microblaze-timer.h
-  - bsps/microblaze/microblaze_fpga/include/bsp/microblaze-gpio.h
-  - bsps/microblaze/include/bsp/microblaze-fdt-support.h
-  - bsps/microblaze/microblaze_fpga/include/bsp/xil-compat.h
-  - bsps/include/bsp/xil-compat-common.h
-  - bsps/microblaze/include/dev/serial/uartlite.h
-  - bsps/microblaze/include/dev/serial/uartlite_l.h
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/microblaze/microblaze_fpga/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/microblaze/microblaze_fpga/include/bsp/irq.h
+      - bsps/microblaze/microblaze_fpga/include/bsp/jffs2_qspi.h
+      - bsps/microblaze/microblaze_fpga/include/bsp/microblaze-timer.h
+      - bsps/microblaze/microblaze_fpga/include/bsp/microblaze-gpio.h
+      - bsps/microblaze/include/bsp/microblaze-fdt-support.h
+      - bsps/microblaze/microblaze_fpga/include/bsp/xil-compat.h
+      - bsps/include/bsp/xil-compat-common.h
+      - bsps/microblaze/include/dev/serial/uartlite.h
+      - bsps/microblaze/include/dev/serial/uartlite_l.h
 links: []
 source:
-- bsps/microblaze/microblaze_fpga/clock/clock.c
-- bsps/microblaze/microblaze_fpga/console/console-io.c
-- bsps/microblaze/microblaze_fpga/console/debug-io.c
-- bsps/microblaze/microblaze_fpga/fs/jffs2_qspi.c
-- bsps/microblaze/microblaze_fpga/gpio/microblaze-gpio.c
-- bsps/microblaze/microblaze_fpga/irq/irq.c
-- bsps/microblaze/microblaze_fpga/start/_debug_sw_break_handler.S
-- bsps/microblaze/microblaze_fpga/start/_exception_handler.S
-- bsps/microblaze/microblaze_fpga/start/_interrupt_handler.S
-- bsps/microblaze/microblaze_fpga/start/bspreset.c
-- bsps/microblaze/microblaze_fpga/start/bspstart.c
-- bsps/microblaze/microblaze_fpga/start/cpucounter.c
-- bsps/microblaze/microblaze_fpga/start/crtinit.S
-- bsps/microblaze/microblaze_fpga/start/microblaze_enable_dcache.S
-- bsps/microblaze/microblaze_fpga/start/microblaze_enable_icache.S
-- bsps/microblaze/microblaze_fpga/start/microblaze_invalidate_dcache.S
-- bsps/microblaze/microblaze_fpga/start/microblaze_invalidate_icache.S
-- bsps/microblaze/microblaze_fpga/start/microblaze_invalidate_dcache_range.S
-- bsps/microblaze/shared/btimer/btimer.c
-- bsps/microblaze/shared/dev/serial/uartlite.c
-- bsps/microblaze/shared/dev/serial/uartlite_l.c
-- bsps/microblaze/shared/fdt/microblaze-fdt-support.c
-- bsps/shared/cache/nocache.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/serial/console-termios.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
+  - bsps/microblaze/microblaze_fpga/clock/clock.c
+  - bsps/microblaze/microblaze_fpga/console/console-io.c
+  - bsps/microblaze/microblaze_fpga/console/debug-io.c
+  - bsps/microblaze/microblaze_fpga/fs/jffs2_qspi.c
+  - bsps/microblaze/microblaze_fpga/gpio/microblaze-gpio.c
+  - bsps/microblaze/microblaze_fpga/irq/irq.c
+  - bsps/microblaze/microblaze_fpga/start/_debug_sw_break_handler.S
+  - bsps/microblaze/microblaze_fpga/start/_exception_handler.S
+  - bsps/microblaze/microblaze_fpga/start/_interrupt_handler.S
+  - bsps/microblaze/microblaze_fpga/start/bspreset.c
+  - bsps/microblaze/microblaze_fpga/start/bspstart.c
+  - bsps/microblaze/microblaze_fpga/start/cpucounter.c
+  - bsps/microblaze/microblaze_fpga/start/crtinit.S
+  - bsps/microblaze/microblaze_fpga/start/microblaze_enable_dcache.S
+  - bsps/microblaze/microblaze_fpga/start/microblaze_enable_icache.S
+  - bsps/microblaze/microblaze_fpga/start/microblaze_invalidate_dcache.S
+  - bsps/microblaze/microblaze_fpga/start/microblaze_invalidate_icache.S
+  - bsps/microblaze/microblaze_fpga/start/microblaze_invalidate_dcache_range.S
+  - bsps/microblaze/shared/btimer/btimer.c
+  - bsps/microblaze/shared/dev/serial/uartlite.c
+  - bsps/microblaze/shared/dev/serial/uartlite_l.c
+  - bsps/microblaze/shared/fdt/microblaze-fdt-support.c
+  - bsps/shared/cache/nocache.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/serial/console-termios.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
 type: build

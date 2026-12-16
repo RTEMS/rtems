@@ -86,7 +86,7 @@ content: |
 
   INCLUDE linkcmds.base
 copyrights:
-- Copyright (C) 2025 On-Line Applications Research (OAR)
+  - Copyright (C) 2025 On-Line Applications Research (OAR)
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

@@ -35,8 +35,8 @@ content: |
 
   INCLUDE linkcmds.base
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
-- Copyright (C) 2026 Intel Corporation
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2026 Intel Corporation
 enabled-by: RISCV_RNMI_VECTOR_ADDRESS
 install-path: ${BSP_LIBDIR}
 links: []

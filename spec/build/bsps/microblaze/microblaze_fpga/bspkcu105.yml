@@ -4,19 +4,19 @@ bsp: kcu105
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
+  - Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
 cppflags: []
 enabled-by: true
 family: microblaze_fpga
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: tstkcu105_qemu
-- role: build-dependency
-  uid: ../../opto0
-- role: build-dependency
-  uid: grp
+  - role: build-dependency
+    uid: tstkcu105_qemu
+  - role: build-dependency
+    uid: ../../opto0
+  - role: build-dependency
+    uid: grp
 source:
-- bsps/shared/start/bspreset-loop.c
+  - bsps/shared/start/bspreset-loop.c
 type: build

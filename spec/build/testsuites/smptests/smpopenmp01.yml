@@ -1,20 +1,20 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags:
-- -fopenmp
+  - -fopenmp
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- RTEMS_SMP
+  - RTEMS_SMP
 features: c cprogram
 includes: []
 ldflags:
-- -fopenmp
+  - -fopenmp
 links: []
 source:
-- testsuites/smptests/smpopenmp01/init.c
+  - testsuites/smptests/smpopenmp01/init.c
 stlib: []
 target: testsuites/smptests/smpopenmp01.exe
 type: build

@@ -4,16 +4,16 @@ bsp: xilinx_zynq_zybo_z7
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2023 B. Moessner
+  - Copyright (C) 2023 B. Moessner
 cppflags: []
 enabled-by: true
 family: xilinx-zynq
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: grp
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: grp
 source: []
 type: build

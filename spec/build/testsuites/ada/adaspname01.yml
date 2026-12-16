@@ -3,21 +3,21 @@ ada-main: testsuites/ada/sptests/spname01/spname01.adb
 ada-object-directory: testsuites/ada/sptests/spname01
 adaflags: []
 adaincludes:
-- cpukit/include/adainclude
-- testsuites/ada/support
+  - cpukit/include/adainclude
+  - testsuites/ada/support
 build-type: ada-test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- RTEMS_POSIX_API
+  - RTEMS_POSIX_API
 includes: []
 ldflags: []
 links: []
 source:
-- testsuites/ada/sptests/spname01/init.c
+  - testsuites/ada/sptests/spname01/init.c
 stlib: []
 target: testsuites/ada/ada_spname01.exe
 type: build

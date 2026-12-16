@@ -5,8 +5,8 @@ enabled-by: []
 header: ''
 level: 1.0
 links:
-- string-option: null
-- integer-option: null
+  - string-option: null
+  - integer-option: null
 normative: true
 order: 0
 ref: ''

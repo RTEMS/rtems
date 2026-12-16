@@ -4,68 +4,68 @@ bsp: erc32
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: erc32
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/sparc/erc32/include/bsp.h
-  - bsps/sparc/erc32/include/erc32.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/sparc/erc32/include/bsp/irq.h
-  - bsps/sparc/erc32/include/bsp/irqimpl.h
-  - bsps/sparc/include/bsp/sparc-counter.h
-- destination: ${BSP_LIBDIR}
-  source:
-  - bsps/sparc/erc32/start/linkcmds
-  - bsps/sparc/shared/start/linkcmds.base
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/sparc/erc32/include/bsp.h
+      - bsps/sparc/erc32/include/erc32.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/sparc/erc32/include/bsp/irq.h
+      - bsps/sparc/erc32/include/bsp/irqimpl.h
+      - bsps/sparc/include/bsp/sparc-counter.h
+  - destination: ${BSP_LIBDIR}
+    source:
+      - bsps/sparc/erc32/start/linkcmds
+      - bsps/sparc/shared/start/linkcmds.base
 links:
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../objmem
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: objsmp
-- role: build-dependency
-  uid: optconirq
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../start
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../objmem
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: objsmp
+  - role: build-dependency
+    uid: optconirq
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../start
+  - role: build-dependency
+    uid: ../../bspopts
 source:
-- bsps/shared/cache/nocache.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/serial/legacy-console-control.c
-- bsps/shared/dev/serial/legacy-console-select.c
-- bsps/shared/dev/serial/legacy-console.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
-- bsps/sparc/erc32/btimer/btimer.c
-- bsps/sparc/erc32/clock/ckinit.c
-- bsps/sparc/erc32/console/debugputs.c
-- bsps/sparc/erc32/console/erc32_console.c
-- bsps/sparc/erc32/gnatsupp/gnatsupp.c
-- bsps/sparc/erc32/start/boardinit.S
-- bsps/sparc/erc32/start/bspdelay.c
-- bsps/sparc/erc32/start/bspidle.c
-- bsps/sparc/erc32/start/bspstart.c
-- bsps/sparc/erc32/start/erc32mec.c
-- bsps/sparc/shared/gnatcommon.c
-- bsps/sparc/shared/irq/bsp_isr_handler.c
-- bsps/sparc/shared/irq/irq-shared.c
-- bsps/sparc/shared/start/bsp_fatal_exit.c
-- bsps/sparc/shared/start/sparc-counter-asm.S
+  - bsps/shared/cache/nocache.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/serial/legacy-console-control.c
+  - bsps/shared/dev/serial/legacy-console-select.c
+  - bsps/shared/dev/serial/legacy-console.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
+  - bsps/sparc/erc32/btimer/btimer.c
+  - bsps/sparc/erc32/clock/ckinit.c
+  - bsps/sparc/erc32/console/debugputs.c
+  - bsps/sparc/erc32/console/erc32_console.c
+  - bsps/sparc/erc32/gnatsupp/gnatsupp.c
+  - bsps/sparc/erc32/start/boardinit.S
+  - bsps/sparc/erc32/start/bspdelay.c
+  - bsps/sparc/erc32/start/bspidle.c
+  - bsps/sparc/erc32/start/bspstart.c
+  - bsps/sparc/erc32/start/erc32mec.c
+  - bsps/sparc/shared/gnatcommon.c
+  - bsps/sparc/shared/irq/bsp_isr_handler.c
+  - bsps/sparc/shared/irq/irq-shared.c
+  - bsps/sparc/shared/start/bsp_fatal_exit.c
+  - bsps/sparc/shared/start/sparc-counter-asm.S
 type: build

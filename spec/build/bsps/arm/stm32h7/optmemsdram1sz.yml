@@ -1,22 +1,22 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- env-assign: null
+  - get-integer: null
+  - env-assign: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - arm/nucleo-h743zi
-  - arm/nucleo-h755zi
-  - arm/stm32h747i-disco
-  - arm/stm32h747i-disco-m4
-  - arm/stm32h757i-eval
-  - arm/stm32h757i-eval-m4
-  - arm/stm32h7b3i-dk
-  value: 0x00000000
-- enabled-by: true
-  value: 0x02000000
+  - enabled-by:
+      - arm/nucleo-h743zi
+      - arm/nucleo-h755zi
+      - arm/stm32h747i-disco
+      - arm/stm32h747i-disco-m4
+      - arm/stm32h757i-eval
+      - arm/stm32h757i-eval-m4
+      - arm/stm32h7b3i-dk
+    value: 0x00000000
+  - enabled-by: true
+    value: 0x02000000
 description: |
   Size of the SDRAM 1 in bytes.
 enabled-by: true

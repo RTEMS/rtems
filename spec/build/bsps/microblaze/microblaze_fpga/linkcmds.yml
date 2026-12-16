@@ -242,7 +242,7 @@ content: |
     HeapSize = 0;
   }
 copyrights:
-- Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
+  - Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

@@ -1,15 +1,15 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- assert-uint64: null
-- assert-aligned: 4
-- format-and-define: null
+  - get-integer: null
+  - assert-uint64: null
+  - assert-aligned: 4
+  - format-and-define: null
 build-type: option
 copyrights:
-- Copyright (C) 2026 Intel Corporation
+  - Copyright (C) 2026 Intel Corporation
 default:
-- enabled-by: true
-  value: 0x0
+  - enabled-by: true
+    value: 0x0
 description: |
   external RNMI vector register address for BSPs that use a memory-mapped
   RNMI vector target register

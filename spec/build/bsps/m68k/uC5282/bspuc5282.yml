@@ -4,52 +4,52 @@ bsp: uC5282
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: uC5282
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/m68k/uC5282/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/m68k/uC5282/include/bsp/irq.h
-- destination: ${BSP_LIBDIR}
-  source:
-  - bsps/m68k/uC5282/start/linkcmds
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/m68k/uC5282/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/m68k/uC5282/include/bsp/irq.h
+  - destination: ${BSP_LIBDIR}
+    source:
+      - bsps/m68k/uC5282/start/linkcmds
 links:
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: start
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: start
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: ../../bspopts
 source:
-- bsps/m68k/shared/cache/cache-mcf5282.c
-- bsps/m68k/shared/m68kidle.c
-- bsps/m68k/shared/memProbe.c
-- bsps/m68k/uC5282/btimer/btimer.c
-- bsps/m68k/uC5282/clock/clock.c
-- bsps/m68k/uC5282/console/console.c
-- bsps/m68k/uC5282/start/bspreset.c
-- bsps/m68k/uC5282/start/bspstart.c
-- bsps/m68k/uC5282/start/init5282.c
-- bsps/m68k/uC5282/irq/irq.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
-- bsps/shared/atomics/__atomic_test_and_set.c
+  - bsps/m68k/shared/cache/cache-mcf5282.c
+  - bsps/m68k/shared/m68kidle.c
+  - bsps/m68k/shared/memProbe.c
+  - bsps/m68k/uC5282/btimer/btimer.c
+  - bsps/m68k/uC5282/clock/clock.c
+  - bsps/m68k/uC5282/console/console.c
+  - bsps/m68k/uC5282/start/bspreset.c
+  - bsps/m68k/uC5282/start/bspstart.c
+  - bsps/m68k/uC5282/start/init5282.c
+  - bsps/m68k/uC5282/irq/irq.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
+  - bsps/shared/atomics/__atomic_test_and_set.c
 type: build

@@ -1,40 +1,40 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- set-test-state:
-    reason: null
-    state: exclude
-    tests:
-    - block08
-    - capture
-    - fileio
-    - iostream
-    - ostream
-    - psxaio01
-    - psxaio02
-    - psxaio03
-    - psxaio04
-    - psxaio05
-    - psxaio06
-    - psxsignal07
-    - rcxx01
-    - sp16
-    - sp25
-    - sp42
-    - sp48
-    - sp71
-    - spregionerr01
-    - sptimecounter02
-    - sptimecounter03
-    - tmcontext01
-    - top
-    - utf8proc01
+  - set-test-state:
+      reason: null
+      state: exclude
+      tests:
+        - block08
+        - capture
+        - fileio
+        - iostream
+        - ostream
+        - psxaio01
+        - psxaio02
+        - psxaio03
+        - psxaio04
+        - psxaio05
+        - psxaio06
+        - psxsignal07
+        - rcxx01
+        - sp16
+        - sp25
+        - sp42
+        - sp48
+        - sp71
+        - spregionerr01
+        - sptimecounter02
+        - sptimecounter03
+        - tmcontext01
+        - top
+        - utf8proc01
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default: []
 description: ''
 enabled-by: true
 links:
-- role: build-dependency
-  uid: ../../tstsmallmem
+  - role: build-dependency
+    uid: ../../tstsmallmem
 type: build

@@ -1,13 +1,13 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 copyrights:
-- Copyright (C) 2023 embedded brains GmbH & Co. KG
+  - Copyright (C) 2023 embedded brains GmbH & Co. KG
 actions:
-- get-integer: null
-- format-and-define: null
+  - get-integer: null
+  - format-and-define: null
 build-type: option
 default:
-- enabled-by: sparc/gr712rc
-  value: 0x90000000
+  - enabled-by: sparc/gr712rc
+    value: 0x90000000
 enabled-by: true
 format: '{:#010x}'
 links: []

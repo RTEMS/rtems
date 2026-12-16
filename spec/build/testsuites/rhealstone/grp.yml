@@ -2,32 +2,32 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: group
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: BUILD_RHEALSTONE
 includes:
-- testsuites/support/include
-- testsuites/tmtests/include
+  - testsuites/support/include
+  - testsuites/tmtests/include
 install: []
 ldflags:
-- -Wl,--wrap=printf
-- -Wl,--wrap=puts
-- -Wl,--wrap=putchar
+  - -Wl,--wrap=printf
+  - -Wl,--wrap=puts
+  - -Wl,--wrap=putchar
 links:
-- role: build-dependency
-  uid: rhdeadlockbrk
-- role: build-dependency
-  uid: rhilatency
-- role: build-dependency
-  uid: rhmlatency
-- role: build-dependency
-  uid: rhsemshuffle
-- role: build-dependency
-  uid: rhtaskpreempt
-- role: build-dependency
-  uid: rhtaskswitch
+  - role: build-dependency
+    uid: rhdeadlockbrk
+  - role: build-dependency
+    uid: rhilatency
+  - role: build-dependency
+    uid: rhmlatency
+  - role: build-dependency
+    uid: rhsemshuffle
+  - role: build-dependency
+    uid: rhtaskpreempt
+  - role: build-dependency
+    uid: rhtaskswitch
 type: build
 use-after:
-- rtemstest
+  - rtemstest
 use-before: []

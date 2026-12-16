@@ -1,16 +1,16 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-append: null
+  - get-string: null
+  - split: null
+  - env-append: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: true
-  value:
-  - -mcpu=5307
-  - -D_LDBL_EQ_DBL=1
+  - enabled-by: true
+    value:
+      - -mcpu=5307
+      - -D_LDBL_EQ_DBL=1
 description: |
   ABI flags
 enabled-by: true

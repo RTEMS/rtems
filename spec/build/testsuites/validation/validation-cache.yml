@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2021 embedded brains GmbH & Co. KG
+  - Copyright (C) 2021 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -10,13 +10,13 @@ features: c cprogram
 includes: []
 ldflags: []
 links:
-- role: build-dependency
-  uid: objcachedisabledata
-- role: build-dependency
-  uid: objcachenodisabledata
+  - role: build-dependency
+    uid: objcachedisabledata
+  - role: build-dependency
+    uid: objcachenodisabledata
 source:
-- testsuites/validation/tc-cache.c
-- testsuites/validation/ts-validation-cache.c
+  - testsuites/validation/tc-cache.c
+  - testsuites/validation/ts-validation-cache.c
 stlib: []
 target: testsuites/validation/ts-validation-cache.exe
 type: build

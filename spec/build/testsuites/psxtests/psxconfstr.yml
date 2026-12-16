@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 Eshan Dhawan (eshandhawan51@gmail.com)
+  - Copyright (C) 2020 Eshan Dhawan (eshandhawan51@gmail.com)
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -11,9 +11,9 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/psxtests/psxconfstr/init.c
+  - testsuites/psxtests/psxconfstr/init.c
 stlib:
-- m
+  - m
 target: testsuites/psxtests/psxconfstr.exe
 type: build
 use-after: []

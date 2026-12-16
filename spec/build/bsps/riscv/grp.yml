@@ -2,19 +2,19 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: group
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/include/bsp/linker-symbols.h
-  - bsps/riscv/include/bsp/linker-symbols-arch.h
-  - bsps/riscv/include/bsp/riscv-fdt-irq.h
-  - bsps/riscv/include/bsp/riscv-fdt.h
-  - bsps/riscv/include/bsp/start.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/include/bsp/linker-symbols.h
+      - bsps/riscv/include/bsp/linker-symbols-arch.h
+      - bsps/riscv/include/bsp/riscv-fdt-irq.h
+      - bsps/riscv/include/bsp/riscv-fdt.h
+      - bsps/riscv/include/bsp/start.h
 ldflags: []
 links: []
 type: build

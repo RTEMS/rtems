@@ -1,20 +1,20 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - powerpc/gwlcfm
-  - powerpc/mpc5643l_evb
-  - powerpc/mpc5674fevb
-  value: 40000000
-- enabled-by: powerpc/mpc5668g
-  value: 25000000
-- enabled-by: true
-  value: 8000000
+  - enabled-by:
+      - powerpc/gwlcfm
+      - powerpc/mpc5643l_evb
+      - powerpc/mpc5674fevb
+    value: 40000000
+  - enabled-by: powerpc/mpc5668g
+    value: 25000000
+  - enabled-by: true
+    value: 8000000
 description: |
   None
 enabled-by: true

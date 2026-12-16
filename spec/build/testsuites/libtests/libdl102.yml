@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: library
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -11,8 +11,8 @@ install: []
 install-path: null
 links: []
 source:
-- testsuites/libtests/dl10-o3.c
-- testsuites/libtests/dl10-o5.c
-- testsuites/libtests/dl10-o6.c
+  - testsuites/libtests/dl10-o3.c
+  - testsuites/libtests/dl10-o5.c
+  - testsuites/libtests/dl10-o6.c
 target: dl10_2
 type: build

@@ -26,7 +26,7 @@ content: |
 
   INCLUDE linkcmds.base
 copyrights:
-- Copyright (C) 2024 Kevin Kirspel
+  - Copyright (C) 2024 Kevin Kirspel
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: script
 cflags: []
 copyrights:
-- Copyright (C) 2023 On-Line Applications Research (OAR)
+  - Copyright (C) 2023 On-Line Applications Research (OAR)
 cppflags: []
 do-build: |
   path = "testsuites/libtests/dl11/"
@@ -23,11 +23,11 @@ do-build: |
   self.link_cc(bld, bic, objs, "testsuites/libtests/dl11.exe")
 do-configure: null
 enabled-by:
-- and:
-  - not: TEST_DL11_EXCLUDE
-  - BUILD_LIBDL
+  - and:
+      - not: TEST_DL11_EXCLUDE
+      - BUILD_LIBDL
 includes:
-- testsuites/libtests/dl11
+  - testsuites/libtests/dl11
 ldflags: []
 links: []
 prepare-build: null

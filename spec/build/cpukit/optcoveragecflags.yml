@@ -1,17 +1,17 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-assign: null
+  - get-string: null
+  - split: null
+  - env-assign: null
 build-type: option
 copyrights:
-- Copyright (C) 2021 embedded brains GmbH & Co. KG
+  - Copyright (C) 2021 embedded brains GmbH & Co. KG
 default:
-- enabled-by: true
-  value:
-  - --coverage
-  - -fprofile-info-section=.rtemsroset.gcov_info.content
-  - -fprofile-update=atomic
+  - enabled-by: true
+    value:
+      - --coverage
+      - -fprofile-info-section=.rtemsroset.gcov_info.content
+      - -fprofile-update=atomic
 description: |
   Compiler flags recommended for components which should generate coverage
   information.

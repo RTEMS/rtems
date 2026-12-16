@@ -2,23 +2,23 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
 features: c cprogram
 includes:
-- cpukit/libfs/src/ftpfs
+  - cpukit/libfs/src/ftpfs
 ldflags:
-- -Wl,--wrap=close
+  - -Wl,--wrap=close
 links: []
 source:
-- testsuites/fstests/tftpfs/init.c
-- testsuites/fstests/tftpfs/tftpfs_udp_network_fake.c
-- testsuites/fstests/tftpfs/tftpfs_interactions.c
+  - testsuites/fstests/tftpfs/init.c
+  - testsuites/fstests/tftpfs/tftpfs_udp_network_fake.c
+  - testsuites/fstests/tftpfs/tftpfs_interactions.c
 stlib: []
 target: testsuites/fstests/tftpfs.exe
 type: build
 use-after: []
 use-before:
-- tftpfs
+  - tftpfs

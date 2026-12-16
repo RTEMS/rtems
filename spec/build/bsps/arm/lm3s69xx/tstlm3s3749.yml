@@ -1,48 +1,48 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- set-test-state:
-    reason: null
-    state: exclude
-    tests:
-    - capture
-    - cdtest
-    - fdt01
-    - fileio
-    - fsdosfsformat01
-    - fsrfsbitmap01
-    - iostream
-    - math
-    - mdosfsfserror
-    - mdosfsfsrdwr
-    - monitor
-    - monitor02
-    - paranoia
-    - psxmsgq01
-    - rcxx01
-    - record01
-    - rtems
-    - shell01
-    - spcxx01
-    - sptls02
-    - syscall01
-    - ttest01
-    - utf8proc01
-- set-test-state:
-    reason: "These are too large to link with Debug enabled"
-    state: exclude
-    tests:
-    - mdosfsfsrename
-    - mdosfsfsrenameexisting
-    - mdosfsfsrenamemaxlinks
+  - set-test-state:
+      reason: null
+      state: exclude
+      tests:
+        - capture
+        - cdtest
+        - fdt01
+        - fileio
+        - fsdosfsformat01
+        - fsrfsbitmap01
+        - iostream
+        - math
+        - mdosfsfserror
+        - mdosfsfsrdwr
+        - monitor
+        - monitor02
+        - paranoia
+        - psxmsgq01
+        - rcxx01
+        - record01
+        - rtems
+        - shell01
+        - spcxx01
+        - sptls02
+        - syscall01
+        - ttest01
+        - utf8proc01
+  - set-test-state:
+      reason: "These are too large to link with Debug enabled"
+      state: exclude
+      tests:
+        - mdosfsfsrename
+        - mdosfsfsrenameexisting
+        - mdosfsfsrenamemaxlinks
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default: []
 description: ''
 enabled-by: true
 links:
-- role: build-dependency
-  uid: ../../tstnorfs
-- role: build-dependency
-  uid: ../../tstsmallmem
+  - role: build-dependency
+    uid: ../../tstnorfs
+  - role: build-dependency
+    uid: ../../tstsmallmem
 type: build

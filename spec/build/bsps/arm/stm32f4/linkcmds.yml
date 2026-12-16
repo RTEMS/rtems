@@ -3,7 +3,7 @@ build-type: config-file
 content: |
   INCLUDE ${STM32F4_LINKCMDS}
 copyrights:
-- Copyright (C) 2026 Santosh Bala <santmartian@gmail.com>
+  - Copyright (C) 2026 Santosh Bala <santmartian@gmail.com>
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

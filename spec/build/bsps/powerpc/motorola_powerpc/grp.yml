@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: group
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -10,50 +10,50 @@ includes: []
 install: []
 ldflags: []
 links:
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../crti
-- role: build-dependency
-  uid: ../crtn
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: obj
-- role: build-dependency
-  uid: optmpc603e
-- role: build-dependency
-  uid: optmpc750
-- role: build-dependency
-  uid: optmvme2307
-- role: build-dependency
-  uid: optqemu
-- role: build-dependency
-  uid: optsbrk
-- role: build-dependency
-  uid: boot
-- role: build-dependency
-  uid: qemufakerom
-- role: build-dependency
-  uid: ../obj
-- role: build-dependency
-  uid: ../objexc
-- role: build-dependency
-  uid: ../objmem
-- role: build-dependency
-  uid: ../objvme
-- role: build-dependency
-  uid: ../start
-- role: build-dependency
-  uid: ../vecentry
-- role: build-dependency
-  uid: ../../bspopts
-- role: build-dependency
-  uid: optincludes
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../crti
+  - role: build-dependency
+    uid: ../crtn
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: obj
+  - role: build-dependency
+    uid: optmpc603e
+  - role: build-dependency
+    uid: optmpc750
+  - role: build-dependency
+    uid: optmvme2307
+  - role: build-dependency
+    uid: optqemu
+  - role: build-dependency
+    uid: optsbrk
+  - role: build-dependency
+    uid: boot
+  - role: build-dependency
+    uid: qemufakerom
+  - role: build-dependency
+    uid: ../obj
+  - role: build-dependency
+    uid: ../objexc
+  - role: build-dependency
+    uid: ../objmem
+  - role: build-dependency
+    uid: ../objvme
+  - role: build-dependency
+    uid: ../start
+  - role: build-dependency
+    uid: ../vecentry
+  - role: build-dependency
+    uid: ../../bspopts
+  - role: build-dependency
+    uid: optincludes
 type: build
 use-after: []
 use-before: []

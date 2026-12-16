@@ -1,22 +1,22 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: library
 cflags:
-- ${COVERAGE_COMPILER_FLAGS}
+  - ${COVERAGE_COMPILER_FLAGS}
 copyrights:
-- Copyright (C) 2020, 2022 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020, 2022 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags:
-- ${COVERAGE_COMPILER_FLAGS}
+  - ${COVERAGE_COMPILER_FLAGS}
 enabled-by: true
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}/rtems
-  source:
-  - cpukit/include/rtems/tftp.h
+  - destination: ${BSP_INCLUDEDIR}/rtems
+    source:
+      - cpukit/include/rtems/tftp.h
 install-path: ${BSP_LIBDIR}
 links: []
 source:
-- cpukit/libfs/src/ftpfs/tftpDriver.c
-- cpukit/libfs/src/ftpfs/tftpfs.c
+  - cpukit/libfs/src/ftpfs/tftpDriver.c
+  - cpukit/libfs/src/ftpfs/tftpfs.c
 target: tftpfs
 type: build

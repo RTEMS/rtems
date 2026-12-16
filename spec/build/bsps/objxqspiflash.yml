@@ -2,17 +2,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2023 Aaron Nyholm
+  - Copyright (C) 2023 Aaron Nyholm
 cppflags: []
 cxxflags: []
 enabled-by: true
 includes:
-- bsps/include/dev/spi/
+  - bsps/include/dev/spi/
 install:
-- destination: ${BSP_INCLUDEDIR}/dev/spi
-  source:
-  - bsps/include/dev/spi/xqspi_flash.h
+  - destination: ${BSP_INCLUDEDIR}/dev/spi
+    source:
+      - bsps/include/dev/spi/xqspi_flash.h
 links: []
 source:
-- bsps/shared/dev/spi/xqspi_flash.c
+  - bsps/shared/dev/spi/xqspi_flash.c
 type: build

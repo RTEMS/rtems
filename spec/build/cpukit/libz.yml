@@ -1,37 +1,37 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: library
 cflags:
-- ${COVERAGE_COMPILER_FLAGS}
+  - ${COVERAGE_COMPILER_FLAGS}
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags:
-- ${COVERAGE_COMPILER_FLAGS}
+  - ${COVERAGE_COMPILER_FLAGS}
 enabled-by: true
 includes:
-- contrib/cpukit/libz
+  - contrib/cpukit/libz
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - contrib/cpukit/zlib/zconf.h
-  - contrib/cpukit/zlib/zlib.h
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - contrib/cpukit/zlib/zconf.h
+      - contrib/cpukit/zlib/zlib.h
 install-path: ${BSP_LIBDIR}
 links: []
 source:
-- contrib/cpukit/zlib/adler32.c
-- contrib/cpukit/zlib/compress.c
-- contrib/cpukit/zlib/crc32.c
-- contrib/cpukit/zlib/deflate.c
-- contrib/cpukit/zlib/gzclose.c
-- contrib/cpukit/zlib/gzlib.c
-- contrib/cpukit/zlib/gzread.c
-- contrib/cpukit/zlib/gzwrite.c
-- contrib/cpukit/zlib/infback.c
-- contrib/cpukit/zlib/inffast.c
-- contrib/cpukit/zlib/inflate.c
-- contrib/cpukit/zlib/inftrees.c
-- contrib/cpukit/zlib/trees.c
-- contrib/cpukit/zlib/uncompr.c
-- contrib/cpukit/zlib/zutil.c
+  - contrib/cpukit/zlib/adler32.c
+  - contrib/cpukit/zlib/compress.c
+  - contrib/cpukit/zlib/crc32.c
+  - contrib/cpukit/zlib/deflate.c
+  - contrib/cpukit/zlib/gzclose.c
+  - contrib/cpukit/zlib/gzlib.c
+  - contrib/cpukit/zlib/gzread.c
+  - contrib/cpukit/zlib/gzwrite.c
+  - contrib/cpukit/zlib/infback.c
+  - contrib/cpukit/zlib/inffast.c
+  - contrib/cpukit/zlib/inflate.c
+  - contrib/cpukit/zlib/inftrees.c
+  - contrib/cpukit/zlib/trees.c
+  - contrib/cpukit/zlib/uncompr.c
+  - contrib/cpukit/zlib/zutil.c
 target: z
 type: build

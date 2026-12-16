@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -11,9 +11,9 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/psxtmtests/psxtmsem01/init.c
-- testsuites/support/src/tmtests_empty_function.c
-- testsuites/support/src/tmtests_support.c
+  - testsuites/psxtmtests/psxtmsem01/init.c
+  - testsuites/support/src/tmtests_empty_function.c
+  - testsuites/support/src/tmtests_support.c
 stlib: []
 target: testsuites/psxtmtests/psxtmsem01.exe
 type: build

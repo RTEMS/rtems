@@ -34,7 +34,7 @@ content: |
   stm32u5_memory_octospi_2_end = ORIGIN (OCTOSPI_2) + LENGTH (OCTOSPI_2);
   stm32u5_memory_octospi_2_size = LENGTH (OCTOSPI_2);
 copyrights:
-- Copyright (C) 2024 embedded brains GmbH & Co. KG
+  - Copyright (C) 2024 embedded brains GmbH & Co. KG
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

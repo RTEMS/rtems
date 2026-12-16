@@ -1,26 +1,26 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2022 embedded brains GmbH & Co. KG
+  - Copyright (C) 2022 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - aarch64/a53_ilp32_qemu
-  - aarch64/a53_lp64_qemu
-  - aarch64/a72_ilp32_qemu
-  - aarch64/a72_lp64_qemu
-  - aarch64/frdm_imx93
-  - aarch64/raspberrypi4b
-  - aarch64/rk3399_rockpro64
-  - aarch64/versal_aiedge
-  - aarch64/versal_qemu
-  - aarch64/versal_vck190
-  - bsps/aarch64/xilinx-zynqmp
-  value: null
-- enabled-by: true
-  value: 0x00000002
+  - enabled-by:
+      - aarch64/a53_ilp32_qemu
+      - aarch64/a53_lp64_qemu
+      - aarch64/a72_ilp32_qemu
+      - aarch64/a72_lp64_qemu
+      - aarch64/frdm_imx93
+      - aarch64/raspberrypi4b
+      - aarch64/rk3399_rockpro64
+      - aarch64/versal_aiedge
+      - aarch64/versal_qemu
+      - aarch64/versal_vck190
+      - bsps/aarch64/xilinx-zynqmp
+    value: null
+  - enabled-by: true
+    value: 0x00000002
 description: |
   Defines the initial value of the ICC_BPR0 register of the ARM GIC CPU
   Interface.  The value is optional.  If it is not defined, then the register

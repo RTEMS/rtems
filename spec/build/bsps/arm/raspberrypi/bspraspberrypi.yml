@@ -4,18 +4,18 @@ bsp: raspberrypi
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: raspberrypi
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: ../optsyncdmblinkflags
-- role: build-dependency
-  uid: grp
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: ../optsyncdmblinkflags
+  - role: build-dependency
+    uid: grp
 source: []
 type: build

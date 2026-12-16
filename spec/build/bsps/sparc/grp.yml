@@ -2,22 +2,22 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: group
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/sparc/include/bsp/gnatcommon.h
-  - bsps/sparc/include/bsp/gr_leon4_n2x.h
-- destination: ${BSP_INCLUDEDIR}/drvmgr
-  source:
-  - bsps/sparc/include/drvmgr/leon2_amba_bus.h
-- destination: ${BSP_INCLUDEDIR}/grlib
-  source:
-  - bsps/sparc/include/grlib/io.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/sparc/include/bsp/gnatcommon.h
+      - bsps/sparc/include/bsp/gr_leon4_n2x.h
+  - destination: ${BSP_INCLUDEDIR}/drvmgr
+    source:
+      - bsps/sparc/include/drvmgr/leon2_amba_bus.h
+  - destination: ${BSP_INCLUDEDIR}/grlib
+    source:
+      - bsps/sparc/include/grlib/io.h
 ldflags: []
 links: []
 type: build

@@ -1,16 +1,16 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-assign: null
+  - get-string: null
+  - split: null
+  - env-assign: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: true
-  value:
-  - -O1
-  - -g
+  - enabled-by: true
+    value:
+      - -O1
+      - -g
 description: |
   Default optimization flags for C and C++ compilers.
 enabled-by: true

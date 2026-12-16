@@ -1,13 +1,13 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2026 Ran Hong
+  - Copyright (C) 2026 Ran Hong
 default:
-- enabled-by: true
-  value: 0xfff00000
+  - enabled-by: true
+    value: 0xfff00000
 description: |
   Base address of U-Boot environment variables
 

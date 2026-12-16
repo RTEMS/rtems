@@ -1,20 +1,20 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-boolean: null
-- env-enable: null
-- define-condition: null
+  - get-boolean: null
+  - env-enable: null
+  - define-condition: null
 build-type: option
 copyrights:
-- Copyright (C) 2021 On-Line Applications Research (OAR)
+  - Copyright (C) 2021 On-Line Applications Research (OAR)
 default:
-- enabled-by: true
-  value: true
+  - enabled-by: true
+    value: true
 description: |
   Enable the RTEMS Exception Extensions for manipulating and acting on exception
   frames.
 enabled-by:
-- aarch64
-- microblaze
+  - aarch64
+  - microblaze
 links: []
 name: RTEMS_EXCEPTION_EXTENSIONS
 type: build

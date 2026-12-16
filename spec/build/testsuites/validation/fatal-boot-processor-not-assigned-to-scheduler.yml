@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2021 embedded brains GmbH & Co. KG
+  - Copyright (C) 2021 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: RTEMS_SMP
@@ -11,8 +11,8 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/validation/tr-fatal-boot-processor-not-assigned-to-scheduler.c
-- testsuites/validation/ts-fatal-boot-processor-not-assigned-to-scheduler.c
+  - testsuites/validation/tr-fatal-boot-processor-not-assigned-to-scheduler.c
+  - testsuites/validation/ts-fatal-boot-processor-not-assigned-to-scheduler.c
 stlib: []
 target: testsuites/validation/ts-fatal-boot-processor-not-assigned-to-scheduler.exe
 type: build

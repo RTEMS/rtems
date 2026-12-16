@@ -2,17 +2,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 asflags: []
 build-type: start-file
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 includes: []
 install-path: ${BSP_LIBDIR}
 links:
-- role: build-dependency
-  uid: optstartvecaddralign
-- role: build-dependency
-  uid: optstartvecresvslot
+  - role: build-dependency
+    uid: optstartvecaddralign
+  - role: build-dependency
+    uid: optstartvecresvslot
 source:
-- bsps/arm/shared/start/start.S
+  - bsps/arm/shared/start/start.S
 target: start.o
 type: build

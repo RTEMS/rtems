@@ -1,49 +1,49 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-append: null
+  - get-string: null
+  - split: null
+  - env-append: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: riscv/gr765
-  value:
-  - -march=rv64imafdc
-  - -mabi=lp64d
-  - -mcmodel=medany
-  - -mstrict-align
-- enabled-by: riscv/gr801
-  value:
-  - -march=rv64imafdc
-  - -mabi=lp64d
-  - -mcmodel=medany
-  - -mstrict-align
-- enabled-by: riscv/noelgp64
-  value:
-  - -march=rv64imafdc
-  - -mabi=lp64d
-  - -mcmodel=medany
-  - -mstrict-align
-- enabled-by: riscv/noelmcl64
-  value:
-  - -march=rv64ima
-  - -mabi=lp64
-  - -mcmodel=medany
-- enabled-by: riscv/noelgp32
-  value:
-  - -march=rv32imafd
-  - -mabi=ilp32d
-- enabled-by: riscv/noelmcl32
-  value:
-  - -march=rv32ima
-  - -mabi=ilp32
-- enabled-by: true
-  value:
-  - -march=rv64imafdc
-  - -mabi=lp64d
-  - -mcmodel=medany
-  - -mstrict-align
+  - enabled-by: riscv/gr765
+    value:
+      - -march=rv64imafdc
+      - -mabi=lp64d
+      - -mcmodel=medany
+      - -mstrict-align
+  - enabled-by: riscv/gr801
+    value:
+      - -march=rv64imafdc
+      - -mabi=lp64d
+      - -mcmodel=medany
+      - -mstrict-align
+  - enabled-by: riscv/noelgp64
+    value:
+      - -march=rv64imafdc
+      - -mabi=lp64d
+      - -mcmodel=medany
+      - -mstrict-align
+  - enabled-by: riscv/noelmcl64
+    value:
+      - -march=rv64ima
+      - -mabi=lp64
+      - -mcmodel=medany
+  - enabled-by: riscv/noelgp32
+    value:
+      - -march=rv32imafd
+      - -mabi=ilp32d
+  - enabled-by: riscv/noelmcl32
+    value:
+      - -march=rv32ima
+      - -mabi=ilp32
+  - enabled-by: true
+    value:
+      - -march=rv64imafdc
+      - -mabi=lp64d
+      - -mcmodel=medany
+      - -mstrict-align
 description: |
   ABI flags
 enabled-by: true

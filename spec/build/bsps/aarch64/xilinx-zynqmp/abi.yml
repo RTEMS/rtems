@@ -1,29 +1,29 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-append: null
+  - get-string: null
+  - split: null
+  - env-append: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 On-Line Applications Research (OAR)
+  - Copyright (C) 2020 On-Line Applications Research (OAR)
 default:
-- enabled-by:
-  - aarch64/zynqmp_apu_ilp32
-  - aarch64/zynqmp_qemu_ilp32
-  value:
-  - -mabi=ilp32
-  - -Wno-deprecated
-  - -Wno-error=deprecated
-  - -mno-outline-atomics
-  - -mcpu=cortex-a53
-  - -mfix-cortex-a53-835769
-  - -mfix-cortex-a53-843419
-- enabled-by: true
-  value:
-  - -mno-outline-atomics
-  - -mcpu=cortex-a53
-  - -mfix-cortex-a53-835769
-  - -mfix-cortex-a53-843419
+  - enabled-by:
+      - aarch64/zynqmp_apu_ilp32
+      - aarch64/zynqmp_qemu_ilp32
+    value:
+      - -mabi=ilp32
+      - -Wno-deprecated
+      - -Wno-error=deprecated
+      - -mno-outline-atomics
+      - -mcpu=cortex-a53
+      - -mfix-cortex-a53-835769
+      - -mfix-cortex-a53-843419
+  - enabled-by: true
+    value:
+      - -mno-outline-atomics
+      - -mcpu=cortex-a53
+      - -mfix-cortex-a53-835769
+      - -mfix-cortex-a53-843419
 description: |
   ABI flags
 enabled-by: true

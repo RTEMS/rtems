@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -11,11 +11,11 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/validation/tc-acfg-appl-needs-clock-driver.c
-- testsuites/validation/tc-event-send-receive.c
-- testsuites/validation/tc-thread-idle-body-no-return.c
-- testsuites/validation/tr-event-send-receive.c
-- testsuites/validation/ts-validation-0.c
+  - testsuites/validation/tc-acfg-appl-needs-clock-driver.c
+  - testsuites/validation/tc-event-send-receive.c
+  - testsuites/validation/tc-thread-idle-body-no-return.c
+  - testsuites/validation/tr-event-send-receive.c
+  - testsuites/validation/ts-validation-0.c
 stlib: []
 target: testsuites/validation/ts-validation-0.exe
 type: build

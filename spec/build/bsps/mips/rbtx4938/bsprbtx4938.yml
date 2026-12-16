@@ -4,62 +4,62 @@ bsp: rbtx4938
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: rbtx4938
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/mips/rbtx4938/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/mips/rbtx4938/include/bsp/irq.h
-- destination: ${BSP_LIBDIR}
-  source:
-  - bsps/mips/rbtx4938/start/linkcmds
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/mips/rbtx4938/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/mips/rbtx4938/include/bsp/irq.h
+  - destination: ${BSP_LIBDIR}
+    source:
+      - bsps/mips/rbtx4938/start/linkcmds
 links:
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: start
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: start
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: ../../bspopts
 source:
-- bsps/mips/rbtx4938/clock/clockdrv.c
-- bsps/mips/rbtx4938/console/console-io.c
-- bsps/mips/rbtx4938/irq/vectorisrs.c
-- bsps/mips/rbtx4938/start/bspstart.c
-- bsps/mips/rbtx4938/start/inittlb.c
-- bsps/mips/shared/irq/exception.S
-- bsps/mips/shared/irq/installisrentries.c
-- bsps/mips/shared/irq/interruptmask_TX49.c
-- bsps/mips/shared/irq/irq.c
-- bsps/mips/shared/irq/irqstubs.c
-- bsps/mips/shared/irq/isr_entries.S
-- bsps/mips/shared/irq/vectorexceptions.c
-- bsps/mips/shared/liblnk/lnklib.S
-- bsps/mips/shared/liblnk/pmon.S
-- bsps/mips/shared/start/idtmem.S
-- bsps/mips/shared/start/idttlb.S
-- bsps/mips/shared/timer/gettime.S
-- bsps/mips/shared/timer/timer.c
-- bsps/shared/cache/nocache.c
-- bsps/shared/dev/cpucounter/cpucounterfrequency.c
-- bsps/shared/dev/cpucounter/cpucounterread.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/start/bspreset-loop.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
+  - bsps/mips/rbtx4938/clock/clockdrv.c
+  - bsps/mips/rbtx4938/console/console-io.c
+  - bsps/mips/rbtx4938/irq/vectorisrs.c
+  - bsps/mips/rbtx4938/start/bspstart.c
+  - bsps/mips/rbtx4938/start/inittlb.c
+  - bsps/mips/shared/irq/exception.S
+  - bsps/mips/shared/irq/installisrentries.c
+  - bsps/mips/shared/irq/interruptmask_TX49.c
+  - bsps/mips/shared/irq/irq.c
+  - bsps/mips/shared/irq/irqstubs.c
+  - bsps/mips/shared/irq/isr_entries.S
+  - bsps/mips/shared/irq/vectorexceptions.c
+  - bsps/mips/shared/liblnk/lnklib.S
+  - bsps/mips/shared/liblnk/pmon.S
+  - bsps/mips/shared/start/idtmem.S
+  - bsps/mips/shared/start/idttlb.S
+  - bsps/mips/shared/timer/gettime.S
+  - bsps/mips/shared/timer/timer.c
+  - bsps/shared/cache/nocache.c
+  - bsps/shared/dev/cpucounter/cpucounterfrequency.c
+  - bsps/shared/dev/cpucounter/cpucounterread.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/start/bspreset-loop.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
 type: build

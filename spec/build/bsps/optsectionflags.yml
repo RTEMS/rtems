@@ -1,16 +1,16 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string:
-- split:
-- env-assign:
+  - get-string:
+  - split:
+  - env-assign:
 build-type: option
 copyrights:
-- Copyright (C) 2026 Shivam Deolankar
+  - Copyright (C) 2026 Shivam Deolankar
 default:
-- enabled-by: true
-  value:
-  - -ffunction-sections
-  - -fdata-sections
+  - enabled-by: true
+    value:
+      - -ffunction-sections
+      - -fdata-sections
 description: |
   Section layout flags required for correct linker garbage collection.
   These flags are separated from OPTIMIZATION_FLAGS so that users may

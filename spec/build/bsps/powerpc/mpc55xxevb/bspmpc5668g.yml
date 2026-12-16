@@ -4,18 +4,18 @@ bsp: mpc5668g
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: mpc55xxevb
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: grp
-- role: build-dependency
-  uid: ../../tstsmallmem
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: grp
+  - role: build-dependency
+    uid: ../../tstsmallmem
 source: []
 type: build

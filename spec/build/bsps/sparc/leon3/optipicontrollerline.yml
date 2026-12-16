@@ -1,16 +1,16 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- assert-in-set:
-  - 13
-  - 14
-- format-and-define: null
+  - get-integer: null
+  - assert-in-set:
+      - 13
+      - 14
+  - format-and-define: null
 build-type: option
 copyrights:
-- Copyright (C) 2026 embedded brains GmbH & Co. KG
+  - Copyright (C) 2026 embedded brains GmbH & Co. KG
 default:
-- enabled-by: true
-  value: 14
+  - enabled-by: true
+    value: 14
 description: |
   This option defines the controller line of the inter-processor interrupt.
   Only a BSP which uses the interrupt map uses the option.  The BSP maps bus

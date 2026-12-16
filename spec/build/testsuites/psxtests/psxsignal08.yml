@@ -2,18 +2,18 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- RTEMS_POSIX_API
+  - RTEMS_POSIX_API
 features: c cprogram
 includes: []
 ldflags: []
 links: []
 source:
-- testsuites/psxtests/psxsignal08/main.c
-- testsuites/psxtests/psxsignal08/rtems_config.c
+  - testsuites/psxtests/psxsignal08/main.c
+  - testsuites/psxtests/psxsignal08/rtems_config.c
 stlib: []
 target: testsuites/psxtests/psxsignal08.exe
 type: build

@@ -4,16 +4,16 @@ bsp: gr765
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2026 Frontgrade Gaisler AB
+  - Copyright (C) 2026 Frontgrade Gaisler AB
 cppflags: []
 enabled-by: true
 family: leon3
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: grp
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: grp
 source: []
 type: build

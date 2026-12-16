@@ -2,19 +2,19 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- and:
-  - RTEMS_SMP
-  - RTEMS_POSIX_API
+  - and:
+      - RTEMS_SMP
+      - RTEMS_POSIX_API
 features: c cprogram
 includes: []
 ldflags: []
 links: []
 source:
-- testsuites/smptests/smppsxsignal01/init.c
+  - testsuites/smptests/smppsxsignal01/init.c
 stlib: []
 target: testsuites/smptests/smppsxsignal01.exe
 type: build

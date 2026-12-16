@@ -1,30 +1,30 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags:
-- -Wno-shift-count-overflow
+  - -Wno-shift-count-overflow
 copyrights:
-- Copyright (C) 2022 On-Line Applications Research (OAR)
+  - Copyright (C) 2022 On-Line Applications Research (OAR)
 cppflags: []
 cxxflags: []
 enabled-by: true
 includes:
-- bsps/include/dev/nand/
+  - bsps/include/dev/nand/
 install:
-- destination: ${BSP_INCLUDEDIR}/dev/flash
-  source:
-  - bsps/include/dev/flash/xnandpsu_flashdev.h
-- destination: ${BSP_INCLUDEDIR}/dev/nand
-  source:
-  - bsps/include/dev/nand/xnandpsu_bbm.h
-  - bsps/include/dev/nand/xnandpsu.h
-  - bsps/include/dev/nand/xnandpsu_hw.h
-  - bsps/include/dev/nand/xnandpsu_onfi.h
+  - destination: ${BSP_INCLUDEDIR}/dev/flash
+    source:
+      - bsps/include/dev/flash/xnandpsu_flashdev.h
+  - destination: ${BSP_INCLUDEDIR}/dev/nand
+    source:
+      - bsps/include/dev/nand/xnandpsu_bbm.h
+      - bsps/include/dev/nand/xnandpsu.h
+      - bsps/include/dev/nand/xnandpsu_hw.h
+      - bsps/include/dev/nand/xnandpsu_onfi.h
 links:
-- role: build-dependency
-  uid: optnandpsuchips
+  - role: build-dependency
+    uid: optnandpsuchips
 source:
-- bsps/shared/dev/nand/xnandpsu_bbm.c
-- bsps/shared/dev/nand/xnandpsu.c
-- bsps/shared/dev/nand/xnandpsu_onfi.c
-- bsps/shared/dev/flash/xnandpsu_flashdev.c
+  - bsps/shared/dev/nand/xnandpsu_bbm.c
+  - bsps/shared/dev/nand/xnandpsu.c
+  - bsps/shared/dev/nand/xnandpsu_onfi.c
+  - bsps/shared/dev/flash/xnandpsu_flashdev.c
 type: build

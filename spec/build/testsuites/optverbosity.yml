@@ -1,24 +1,24 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- script: |
-    verbosities = {
-        "Verbose": "T_VERBOSE",
-        "Normal": "T_NORMAL",
-        "Quiet": "T_QUIET",
-    }
-    name = self.data["name"]
-    try:
-        conf.define(name, verbosities[value], quote=False)
-    except KeyError:
-        conf.fatal("The value of {} shall be one of {}".format(
-                   name, verbosities.keys()))
+  - get-string: null
+  - script: |
+      verbosities = {
+          "Verbose": "T_VERBOSE",
+          "Normal": "T_NORMAL",
+          "Quiet": "T_QUIET",
+      }
+      name = self.data["name"]
+      try:
+          conf.define(name, verbosities[value], quote=False)
+      except KeyError:
+          conf.fatal("The value of {} shall be one of {}".format(
+                     name, verbosities.keys()))
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: true
-  value: Normal
+  - enabled-by: true
+    value: Normal
 description: |
   Sets the test verbosity of the RTEMS Test Framework.  Valid values are
   "Verbose", "Normal", and "Quiet".  For normal test runs you can use a

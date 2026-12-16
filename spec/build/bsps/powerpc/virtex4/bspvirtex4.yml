@@ -4,67 +4,67 @@ bsp: virtex4
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: virtex4
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/powerpc/virtex4/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/powerpc/virtex4/include/bsp/irq.h
-  - bsps/powerpc/virtex4/include/bsp/mmu.h
-- destination: ${BSP_LIBDIR}
-  source:
-  - bsps/powerpc/virtex4/start/linkcmds
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/powerpc/virtex4/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/powerpc/virtex4/include/bsp/irq.h
+      - bsps/powerpc/virtex4/include/bsp/mmu.h
+  - destination: ${BSP_LIBDIR}
+    source:
+      - bsps/powerpc/virtex4/start/linkcmds
 links:
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirqdflt
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: ../crti
-- role: build-dependency
-  uid: ../crtn
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../obj
-- role: build-dependency
-  uid: ../objexc
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: optppccachedata
-- role: build-dependency
-  uid: optsprg
-- role: build-dependency
-  uid: optvecbase
-- role: build-dependency
-  uid: start
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirqdflt
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: ../crti
+  - role: build-dependency
+    uid: ../crtn
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../obj
+  - role: build-dependency
+    uid: ../objexc
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: optppccachedata
+  - role: build-dependency
+    uid: optsprg
+  - role: build-dependency
+    uid: optvecbase
+  - role: build-dependency
+    uid: start
+  - role: build-dependency
+    uid: ../../bspopts
 source:
-- bsps/powerpc/shared/btimer/btimer-ppc-dec.c
-- bsps/powerpc/shared/cache/cache.c
-- bsps/powerpc/shared/clock/clock-ppc403.c
-- bsps/powerpc/shared/start/memcpy.c
-- bsps/powerpc/shared/start/zerobss.c
-- bsps/powerpc/virtex4/irq/irq_init.c
-- bsps/powerpc/virtex4/start/bspstart.c
-- bsps/powerpc/virtex4/start/dummy_console.c
-- bsps/powerpc/virtex4/start/mmu.c
-- bsps/powerpc/virtex4/start/start.S
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/serial/printk-dummy.c
-- bsps/shared/start/bspreset-loop.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
+  - bsps/powerpc/shared/btimer/btimer-ppc-dec.c
+  - bsps/powerpc/shared/cache/cache.c
+  - bsps/powerpc/shared/clock/clock-ppc403.c
+  - bsps/powerpc/shared/start/memcpy.c
+  - bsps/powerpc/shared/start/zerobss.c
+  - bsps/powerpc/virtex4/irq/irq_init.c
+  - bsps/powerpc/virtex4/start/bspstart.c
+  - bsps/powerpc/virtex4/start/dummy_console.c
+  - bsps/powerpc/virtex4/start/mmu.c
+  - bsps/powerpc/virtex4/start/start.S
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/serial/printk-dummy.c
+  - bsps/shared/start/bspreset-loop.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
 type: build

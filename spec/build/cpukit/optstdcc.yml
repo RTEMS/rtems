@@ -1,20 +1,20 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-assign: null
-- env-append: CFLAGS
+  - get-string: null
+  - split: null
+  - env-assign: null
+  - env-append: CFLAGS
 build-type: option
 copyrights:
-- Copyright (C) 2026 On-Line Applications Research Corporation
+  - Copyright (C) 2026 On-Line Applications Research Corporation
 default:
-- enabled-by:
-  - microblaze
-  value:
-  - -std=gnu2x -D_BSD_SOURCE
-- enabled-by: true
-  value:
-  - -std=gnu23 -D_BSD_SOURCE
+  - enabled-by:
+      - microblaze
+    value:
+      - -std=gnu2x -D_BSD_SOURCE
+  - enabled-by: true
+    value:
+      - -std=gnu23 -D_BSD_SOURCE
 description: |
   Specifies the C Language version and additional APIs available to
   the program. gnuNN allows GCC extensions and POSIX APIs. Switching

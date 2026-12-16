@@ -1,61 +1,61 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-boolean: null
-- env-enable: null
-- define-condition: null
+  - get-boolean: null
+  - env-enable: null
+  - define-condition: null
 build-type: option
 copyrights:
-- Copyright (C) 2023 B. Moessner
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2023 B. Moessner
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: true
-  value: false
+  - enabled-by: true
+    value: false
 description: |
   Enable the Symmetric Multiprocessing (SMP) support
 enabled-by:
-- aarch64/raspberrypi4b
-- aarch64/raspberrypi5
-- arm/altcycv_devkit
-- arm/fvp_cortex_r52
-- arm/imx7
-- arm/raspberrypi2
-- arm/realview_pbx_a9_qemu
-- arm/xilinx_zynqmp_ultra96
-- bsps/aarch64/xilinx-zynqmp
-- bsps/aarch64/xen
-- bsps/arm/xilinx-zynq
-- bsps/powerpc/qoriq
-- i386/pc586sse
-- i386/pc686
-- riscv/beaglevfire
-- riscv/griscv
-- riscv/grv32imac
-- riscv/grv32imafdc
-- riscv/mpfs64imafdc
-- riscv/noelgp32
-- riscv/noelmcl32
-- riscv/noelgp64
-- riscv/noelmcl64
-- riscv/gr765
-- riscv/gr801
-- riscv/rv32iac
-- riscv/rv32imac
-- riscv/rv32imafc
-- riscv/rv32imafd
-- riscv/rv32imafdc
-- riscv/rv64imac
-- riscv/rv64imac_medany
-- riscv/rv64imafd
-- riscv/rv64imafdc
-- riscv/rv64imafdc_medany
-- riscv/rv64imafdc_smrnmi
-- riscv/rv64imafd_medany
-- riscv/kendrytek210
-- sparc/gr712rc
-- sparc/gr740
-- sparc/gr765
-- sparc/leon3
-- x86_64/amd64
+  - aarch64/raspberrypi4b
+  - aarch64/raspberrypi5
+  - arm/altcycv_devkit
+  - arm/fvp_cortex_r52
+  - arm/imx7
+  - arm/raspberrypi2
+  - arm/realview_pbx_a9_qemu
+  - arm/xilinx_zynqmp_ultra96
+  - bsps/aarch64/xilinx-zynqmp
+  - bsps/aarch64/xen
+  - bsps/arm/xilinx-zynq
+  - bsps/powerpc/qoriq
+  - i386/pc586sse
+  - i386/pc686
+  - riscv/beaglevfire
+  - riscv/griscv
+  - riscv/grv32imac
+  - riscv/grv32imafdc
+  - riscv/mpfs64imafdc
+  - riscv/noelgp32
+  - riscv/noelmcl32
+  - riscv/noelgp64
+  - riscv/noelmcl64
+  - riscv/gr765
+  - riscv/gr801
+  - riscv/rv32iac
+  - riscv/rv32imac
+  - riscv/rv32imafc
+  - riscv/rv32imafd
+  - riscv/rv32imafdc
+  - riscv/rv64imac
+  - riscv/rv64imac_medany
+  - riscv/rv64imafd
+  - riscv/rv64imafdc
+  - riscv/rv64imafdc_medany
+  - riscv/rv64imafdc_smrnmi
+  - riscv/rv64imafd_medany
+  - riscv/kendrytek210
+  - sparc/gr712rc
+  - sparc/gr740
+  - sparc/gr765
+  - sparc/leon3
+  - x86_64/amd64
 links: []
 name: RTEMS_SMP
 type: build

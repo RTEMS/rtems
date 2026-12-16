@@ -1,19 +1,19 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- assert-uint32: null
-- env-assign: null
-- format-and-define: null
+  - get-integer: null
+  - assert-uint32: null
+  - env-assign: null
+  - format-and-define: null
 build-type: option
 copyrights:
-- Copyright (C) 2022 On-Line Applications Research (OAR)
+  - Copyright (C) 2022 On-Line Applications Research (OAR)
 default:
-- enabled-by:
-  - microblaze/kcu105
-  - microblaze/kcu105_qemu
-  value: 0x80000000
-- enabled-by: true
-  value: 0x10000000
+  - enabled-by:
+      - microblaze/kcu105
+      - microblaze/kcu105_qemu
+    value: 0x80000000
+  - enabled-by: true
+    value: 0x10000000
 description: |
   length of memory area available to the BSP
 enabled-by: true

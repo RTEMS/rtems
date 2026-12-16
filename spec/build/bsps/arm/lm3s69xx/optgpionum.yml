@@ -1,21 +1,21 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: arm/lm3s3749
-  value: 8
-- enabled-by:
-  - arm/lm3s6965
-  - arm/lm3s6965_qemu
-  value: 7
-- enabled-by: arm/lm4f120
-  value: 6
-- enabled-by: true
-  value: 0
+  - enabled-by: arm/lm3s3749
+    value: 8
+  - enabled-by:
+      - arm/lm3s6965
+      - arm/lm3s6965_qemu
+    value: 7
+  - enabled-by: arm/lm4f120
+    value: 6
+  - enabled-by: true
+    value: 0
 description: |
   number of GPIO blocks supported by MCU
 enabled-by: true

@@ -4,21 +4,21 @@ bsp: zynqmp_cfc400x
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2022 On-Line Applications Research (OAR)
+  - Copyright (C) 2022 On-Line Applications Research (OAR)
 cppflags: []
 enabled-by: true
 family: xilinx-zynqmp
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: grp_hardware
-- role: build-dependency
-  uid: linkcmds_lp64
-- role: build-dependency
-  uid: objfdtcfc400x
+  - role: build-dependency
+    uid: grp_hardware
+  - role: build-dependency
+    uid: linkcmds_lp64
+  - role: build-dependency
+    uid: objfdtcfc400x
 source:
-- bsps/aarch64/xilinx-zynqmp/console/management_cfc400x.c
-- bsps/aarch64/xilinx-zynqmp/start/bspstartecc_hw.c
-- bsps/aarch64/xilinx-zynqmp/start/bspstartecc_cfc400x.c
+  - bsps/aarch64/xilinx-zynqmp/console/management_cfc400x.c
+  - bsps/aarch64/xilinx-zynqmp/start/bspstartecc_hw.c
+  - bsps/aarch64/xilinx-zynqmp/start/bspstartecc_cfc400x.c
 type: build

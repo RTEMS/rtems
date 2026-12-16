@@ -1,30 +1,30 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- assert-uint64: null
-- assert-aligned: 1048576
-- env-assign: null
-- format-and-define: null
+  - get-integer: null
+  - assert-uint64: null
+  - assert-aligned: 1048576
+  - env-assign: null
+  - format-and-define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - riscv/noelgp32
-  - riscv/noelmcl32
-  - riscv/noelgp64
-  - riscv/noelmcl64
-  - riscv/gr765
-  - riscv/gr801
-  value: 0x00000000
-- enabled-by: riscv/griscv
-  value: 0x40000000
-- enabled-by: riscv/beaglevfire
-  value: 0x1000000000
-- enabled-by: riscv/mpfs64imafdc
-  value: 0x1000000000
-- enabled-by: true
-  value: 0x80000000
+  - enabled-by:
+      - riscv/noelgp32
+      - riscv/noelmcl32
+      - riscv/noelgp64
+      - riscv/noelmcl64
+      - riscv/gr765
+      - riscv/gr801
+    value: 0x00000000
+  - enabled-by: riscv/griscv
+    value: 0x40000000
+  - enabled-by: riscv/beaglevfire
+    value: 0x1000000000
+  - enabled-by: riscv/mpfs64imafdc
+    value: 0x1000000000
+  - enabled-by: true
+    value: 0x80000000
 description: ''
 enabled-by: true
 format: '{:#010x}'

@@ -1,9 +1,9 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags:
-- -fno-builtin
+  - -fno-builtin
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -12,8 +12,8 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/libtests/malloctest/init.c
-- testsuites/libtests/malloctest/task1.c
+  - testsuites/libtests/malloctest/init.c
+  - testsuites/libtests/malloctest/task1.c
 stlib: []
 target: testsuites/libtests/malloctest.exe
 type: build

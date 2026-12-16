@@ -1,13 +1,13 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: powerpc/mpc5566evb
-  value: 193
+  - enabled-by: powerpc/mpc5566evb
+    value: 193
 description: |
   IRQ pin for SMSC9218I network interface
 enabled-by: true

@@ -4,100 +4,100 @@ bsp: xilinx_zynqmp_ultra96
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: xilinx-zynqmp
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/arm/xilinx-zynqmp/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/arm/xilinx-zynqmp/include/bsp/irq.h
-- destination: ${BSP_INCLUDEDIR}/dev/clock
-  source:
-  - bsps/include/dev/clock/arm-generic-timer.h
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/arm/xilinx-zynqmp/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/arm/xilinx-zynqmp/include/bsp/irq.h
+  - destination: ${BSP_INCLUDEDIR}/dev/clock
+    source:
+      - bsps/include/dev/clock/arm-generic-timer.h
 links:
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../start
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: objsmp
-- role: build-dependency
-  uid: ../optgtfreq
-- role: build-dependency
-  uid: ../optgtusevirt
-- role: build-dependency
-  uid: optcachedata
-- role: build-dependency
-  uid: optcacheinst
-- role: build-dependency
-  uid: optclkuart
-- role: build-dependency
-  uid: optconirq
-- role: build-dependency
-  uid: optint0len
-- role: build-dependency
-  uid: optint0ori
-- role: build-dependency
-  uid: optint1len
-- role: build-dependency
-  uid: optint1ori
-- role: build-dependency
-  uid: ../optmmusz
-- role: build-dependency
-  uid: optnocachelen
-- role: build-dependency
-  uid: optramlen
-- role: build-dependency
-  uid: optramori
-- role: build-dependency
-  uid: optresetvec
-- role: build-dependency
-  uid: ../../dev/irq/objarmgicv2
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../../objdevserialzynq
-- role: build-dependency
-  uid: ../../objdevspizynq
-- role: build-dependency
-  uid: ../../objdevspixil
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: linkcmds
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../start
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: objsmp
+  - role: build-dependency
+    uid: ../optgtfreq
+  - role: build-dependency
+    uid: ../optgtusevirt
+  - role: build-dependency
+    uid: optcachedata
+  - role: build-dependency
+    uid: optcacheinst
+  - role: build-dependency
+    uid: optclkuart
+  - role: build-dependency
+    uid: optconirq
+  - role: build-dependency
+    uid: optint0len
+  - role: build-dependency
+    uid: optint0ori
+  - role: build-dependency
+    uid: optint1len
+  - role: build-dependency
+    uid: optint1ori
+  - role: build-dependency
+    uid: ../optmmusz
+  - role: build-dependency
+    uid: optnocachelen
+  - role: build-dependency
+    uid: optramlen
+  - role: build-dependency
+    uid: optramori
+  - role: build-dependency
+    uid: optresetvec
+  - role: build-dependency
+    uid: ../../dev/irq/objarmgicv2
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../../objdevserialzynq
+  - role: build-dependency
+    uid: ../../objdevspizynq
+  - role: build-dependency
+    uid: ../../objdevspixil
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: linkcmds
+  - role: build-dependency
+    uid: ../../bspopts
 source:
-- bsps/arm/shared/cache/cache-cp15.c
-- bsps/arm/shared/cache/cache-v7ar-disable-data.S
-- bsps/arm/shared/clock/arm-generic-timer-aarch32.c
-- bsps/arm/shared/cp15/arm-cp15-set-exception-handler.c
-- bsps/arm/shared/cp15/arm-cp15-set-ttb-entries.c
-- bsps/arm/shared/start/bsp-start-memcpy.S
-- bsps/arm/shared/start/bspstarthook0-empty.c
-- bsps/arm/xilinx-zynqmp/console/console-config.c
-- bsps/arm/xilinx-zynqmp/start/bspreset.c
-- bsps/arm/xilinx-zynqmp/start/bspstart.c
-- bsps/arm/xilinx-zynqmp/start/bspstarthooks.c
-- bsps/arm/xilinx-zynqmp/start/bspstartmmu.c
-- bsps/shared/dev/btimer/btimer-cpucounter.c
-- bsps/shared/dev/clock/arm-generic-timer.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/irq/arm-gicv2-zynqmp.c
-- bsps/shared/dev/serial/console-termios.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
-- bsps/shared/start/stackalloc.c
+  - bsps/arm/shared/cache/cache-cp15.c
+  - bsps/arm/shared/cache/cache-v7ar-disable-data.S
+  - bsps/arm/shared/clock/arm-generic-timer-aarch32.c
+  - bsps/arm/shared/cp15/arm-cp15-set-exception-handler.c
+  - bsps/arm/shared/cp15/arm-cp15-set-ttb-entries.c
+  - bsps/arm/shared/start/bsp-start-memcpy.S
+  - bsps/arm/shared/start/bspstarthook0-empty.c
+  - bsps/arm/xilinx-zynqmp/console/console-config.c
+  - bsps/arm/xilinx-zynqmp/start/bspreset.c
+  - bsps/arm/xilinx-zynqmp/start/bspstart.c
+  - bsps/arm/xilinx-zynqmp/start/bspstarthooks.c
+  - bsps/arm/xilinx-zynqmp/start/bspstartmmu.c
+  - bsps/shared/dev/btimer/btimer-cpucounter.c
+  - bsps/shared/dev/clock/arm-generic-timer.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/irq/arm-gicv2-zynqmp.c
+  - bsps/shared/dev/serial/console-termios.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
+  - bsps/shared/start/stackalloc.c
 type: build

@@ -4,16 +4,16 @@ bsp: versal_vck190
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2021 Gedare Bloom <gedare@rtems.org>
+  - Copyright (C) 2021 Gedare Bloom <gedare@rtems.org>
 cppflags: []
 enabled-by: true
 family: xilinx-versal
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: grp_vck190
-- role: build-dependency
-  uid: linkcmds_lp64
+  - role: build-dependency
+    uid: grp_vck190
+  - role: build-dependency
+    uid: linkcmds_lp64
 source: []
 type: build

@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: script
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 do-build: |
   path = "testsuites/libtests/dl09/"
@@ -27,13 +27,13 @@ do-build: |
   self.link_cc(bld, bic, objs, "testsuites/libtests/dl09.exe")
 do-configure: null
 enabled-by:
-- and:
-  - not: TEST_DL09_EXCLUDE
-  - BUILD_LIBDL
+  - and:
+      - not: TEST_DL09_EXCLUDE
+      - BUILD_LIBDL
 includes:
-- testsuites/libtests/dl09
+  - testsuites/libtests/dl09
 ldflags:
-- ${LIBDL_TESTS_LDFLAGS}
+  - ${LIBDL_TESTS_LDFLAGS}
 links: []
 prepare-build: null
 prepare-configure: null

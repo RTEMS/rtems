@@ -1,39 +1,39 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- script: |
-    variants = ["STM32H742xx", "STM32H743xx", "STM32H745xx", "STM32H747xx",
-    "STM32H750xx", "STM32H753xx", "STM32H755xx", "STM32H757xx", "STM32H7A3xx",
-    "STM32H7A3xxQ", "STM32H7B0xx", "STM32H7B0xxQ", "STM32H7B3xx", "STM32H7B3xxQ"]
-    if value not in variants:
-        conf.fatal(
-            "STM32H7 chip variant '{}' is not one of {}".format(
-                value, variants
-            )
-        )
-    conf.define_cond(value, True)
+  - get-string: null
+  - script: |
+      variants = ["STM32H742xx", "STM32H743xx", "STM32H745xx", "STM32H747xx",
+      "STM32H750xx", "STM32H753xx", "STM32H755xx", "STM32H757xx", "STM32H7A3xx",
+      "STM32H7A3xxQ", "STM32H7B0xx", "STM32H7B0xxQ", "STM32H7B3xx", "STM32H7B3xxQ"]
+      if value not in variants:
+          conf.fatal(
+              "STM32H7 chip variant '{}' is not one of {}".format(
+                  value, variants
+              )
+          )
+      conf.define_cond(value, True)
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: arm/stm32h7b3i-dk
-  value: STM32H7B3xxQ
-- enabled-by:
-  - arm/stm32h757i-eval
-  - arm/stm32h757i-eval-m4
-  value: STM32H757xx
-- enabled-by:
-  - arm/stm32h747i-disco
-  - arm/stm32h747i-disco-m4
-  value: STM32H747xx
-- enabled-by:
-  - arm/stm32h750b-dk
-  value: STM32H750xx
-- enabled-by:
-  - arm/nucleo-h755zi
-  value: STM32H755xx
-- enabled-by: true
-  value: STM32H743xx
+  - enabled-by: arm/stm32h7b3i-dk
+    value: STM32H7B3xxQ
+  - enabled-by:
+      - arm/stm32h757i-eval
+      - arm/stm32h757i-eval-m4
+    value: STM32H757xx
+  - enabled-by:
+      - arm/stm32h747i-disco
+      - arm/stm32h747i-disco-m4
+    value: STM32H747xx
+  - enabled-by:
+      - arm/stm32h750b-dk
+    value: STM32H750xx
+  - enabled-by:
+      - arm/nucleo-h755zi
+    value: STM32H755xx
+  - enabled-by: true
+    value: STM32H743xx
 description: |
   Select the STM32H7 series chip variant out of STM32H742xx, STM32H743xx,
   STM32H745xx, STM32H747xx, STM32H750xx, STM32H753xx, STM32H755xx, STM32H757xx,

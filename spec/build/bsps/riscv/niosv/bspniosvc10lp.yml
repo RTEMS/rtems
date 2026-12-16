@@ -4,18 +4,18 @@ bsp: niosvc10lp
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2024 Kevin Kirspel
+  - Copyright (C) 2024 Kevin Kirspel
 cppflags: []
 enabled-by: true
 family: niosv
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: grp
-- role: build-dependency
-  uid: objniosvc10lp
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: grp
+  - role: build-dependency
+    uid: objniosvc10lp
 source: []
 type: build

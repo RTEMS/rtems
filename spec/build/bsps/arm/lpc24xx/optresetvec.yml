@@ -1,15 +1,15 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: arm/lpc24xx_ncs_rom_ext
-  value: 0x80000040
-- enabled-by: true
-  value: 0x00000000
+  - enabled-by: arm/lpc24xx_ncs_rom_ext
+    value: 0x80000040
+  - enabled-by: true
+    value: 0x00000000
 description: |
   reset vector address for BSP start
 enabled-by: true

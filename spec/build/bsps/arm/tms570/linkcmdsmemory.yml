@@ -19,7 +19,7 @@ content: |
   tms570_memory_sdram_end = ORIGIN (RAM_EXT) + LENGTH (RAM_EXT);
   tms570_memory_sdram_size = LENGTH (RAM_EXT);
 copyrights:
-- Copyright (C) 2023 embedded brains GmbH & Co. KG
+  - Copyright (C) 2023 embedded brains GmbH & Co. KG
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

@@ -4,16 +4,16 @@ bsp: mvme2600
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2026 Vijay Banerjee
+  - Copyright (C) 2026 Vijay Banerjee
 cppflags: []
 enabled-by: true
 family: mvme2700
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: grp
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: grp
 source: []
 type: build

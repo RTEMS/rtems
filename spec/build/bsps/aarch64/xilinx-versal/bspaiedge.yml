@@ -4,16 +4,16 @@ bsp: versal_aiedge
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2022 Chris Johns <chris@contemporary.software>
+  - Copyright (C) 2022 Chris Johns <chris@contemporary.software>
 cppflags: []
 enabled-by: true
 family: xilinx-versal
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: grp_aiedge
-- role: build-dependency
-  uid: linkcmds_lp64
+  - role: build-dependency
+    uid: grp_aiedge
+  - role: build-dependency
+    uid: linkcmds_lp64
 source: []
 type: build

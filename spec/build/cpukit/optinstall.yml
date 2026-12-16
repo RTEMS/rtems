@@ -1,17 +1,17 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- set-value: ${PREFIX}/${ARCH}-rtems${__RTEMS_MAJOR__}/${BSP_NAME}
-- substitute: null
-- env-assign: BSP_PREFIX
-- set-value: ${BSP_PREFIX}/lib
-- substitute: null
-- env-assign: BSP_LIBDIR
-- set-value: ${BSP_LIBDIR}/include
-- substitute: null
-- env-assign: BSP_INCLUDEDIR
+  - set-value: ${PREFIX}/${ARCH}-rtems${__RTEMS_MAJOR__}/${BSP_NAME}
+  - substitute: null
+  - env-assign: BSP_PREFIX
+  - set-value: ${BSP_PREFIX}/lib
+  - substitute: null
+  - env-assign: BSP_LIBDIR
+  - set-value: ${BSP_LIBDIR}/include
+  - substitute: null
+  - env-assign: BSP_INCLUDEDIR
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default: []
 description: ''
 enabled-by: true

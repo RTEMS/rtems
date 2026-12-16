@@ -4,21 +4,21 @@ bsp: zynqmp_apu_ilp32
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 On-Line Applications Research (OAR)
+  - Copyright (C) 2020 On-Line Applications Research (OAR)
 cppflags: []
 enabled-by: true
 family: xilinx-zynqmp
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: grp_hardware
-- role: build-dependency
-  uid: linkcmds_ilp32
-- role: build-dependency
-  uid: objfdtzynqmp
+  - role: build-dependency
+    uid: grp_hardware
+  - role: build-dependency
+    uid: linkcmds_ilp32
+  - role: build-dependency
+    uid: objfdtzynqmp
 source:
-- bsps/aarch64/xilinx-zynqmp/console/management_apu.c
-- bsps/aarch64/xilinx-zynqmp/start/bspstartecc_hw.c
-- bsps/aarch64/xilinx-zynqmp/start/bspstartecc_zu3eg.c
+  - bsps/aarch64/xilinx-zynqmp/console/management_apu.c
+  - bsps/aarch64/xilinx-zynqmp/start/bspstartecc_hw.c
+  - bsps/aarch64/xilinx-zynqmp/start/bspstartecc_zu3eg.c
 type: build

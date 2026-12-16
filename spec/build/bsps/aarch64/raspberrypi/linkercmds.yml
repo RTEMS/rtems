@@ -79,7 +79,7 @@ content: |
 
   INCLUDE linkcmds.base
 copyrights:
-- Copyright (C) 2022 Mohd Noor Aman
+  - Copyright (C) 2022 Mohd Noor Aman
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

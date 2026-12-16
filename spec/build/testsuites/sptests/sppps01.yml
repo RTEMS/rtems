@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2022 German Aerospace Center (DLR)
+  - Copyright (C) 2022 German Aerospace Center (DLR)
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -11,7 +11,7 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/sptests/sppps01/init.c
+  - testsuites/sptests/sppps01/init.c
 stlib: []
 target: testsuites/sptests/sppps01.exe
 type: build

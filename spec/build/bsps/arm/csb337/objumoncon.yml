@@ -2,14 +2,14 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- ENABLE_UMON_CONSOLE
+  - ENABLE_UMON_CONSOLE
 includes: []
 install: []
 links: []
 source:
-- bsps/arm/csb337/umon/umoncons.c
+  - bsps/arm/csb337/umon/umoncons.c
 type: build

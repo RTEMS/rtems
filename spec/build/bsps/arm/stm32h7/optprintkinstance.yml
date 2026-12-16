@@ -1,19 +1,19 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- define-unquoted: null
+  - get-string: null
+  - define-unquoted: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - arm/nucleo-h743zi
-  - arm/nucleo-h753zi
-  - arm/nucleo-h755zi
-  - arm/stm32h750b-dk
-  value: stm32h7_usart3_instance
-- enabled-by: true
-  value: stm32h7_usart1_instance
+  - enabled-by:
+      - arm/nucleo-h743zi
+      - arm/nucleo-h753zi
+      - arm/nucleo-h755zi
+      - arm/stm32h750b-dk
+    value: stm32h7_usart3_instance
+  - enabled-by: true
+    value: stm32h7_usart1_instance
 description: |
   UART/USART instance used for printk() and getchark().
 enabled-by: true

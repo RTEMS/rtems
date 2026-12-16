@@ -2,254 +2,254 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: group
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: BUILD_FSTESTS
 includes:
-- testsuites/support/include
-- testsuites/fstests/support
+  - testsuites/support/include
+  - testsuites/fstests/support
 install: []
 ldflags:
-- -Wl,--wrap=printf
-- -Wl,--wrap=puts
-- -Wl,--wrap=putchar
+  - -Wl,--wrap=printf
+  - -Wl,--wrap=puts
+  - -Wl,--wrap=putchar
 links:
-- role: build-dependency
-  uid: libdosfs
-- role: build-dependency
-  uid: libimfs
-- role: build-dependency
-  uid: libjffs2
-- role: build-dependency
-  uid: libjffs2nand
-- role: build-dependency
-  uid: libmimfs
-- role: build-dependency
-  uid: librfs
-- role: build-dependency
-  uid: libfatfs
-- role: build-dependency
-  uid: fsbdpart01
-- role: build-dependency
-  uid: fsclose01
-- role: build-dependency
-  uid: fsdosfsformat01
-- role: build-dependency
-  uid: fsdosfsname01
-- role: build-dependency
-  uid: fsdosfsname02
-- role: build-dependency
-  uid: fsdosfssync01
-- role: build-dependency
-  uid: fsdosfswrite01
-- role: build-dependency
-  uid: fsfatfssync01
-- role: build-dependency
-  uid: fsfseeko01
-- role: build-dependency
-  uid: fsimfsconfig01
-- role: build-dependency
-  uid: fsimfsconfig02
-- role: build-dependency
-  uid: fsimfsconfig03
-- role: build-dependency
-  uid: fsimfsgeneric01
-- role: build-dependency
-  uid: fsjffs2empty01
-- role: build-dependency
-  uid: fsjffs2gc01
-- role: build-dependency
-  uid: fsnofs01
-- role: build-dependency
-  uid: fsrfsbitmap01
-- role: build-dependency
-  uid: fsrofs01
-- role: build-dependency
-  uid: imfsfserror
-- role: build-dependency
-  uid: imfsfslink
-- role: build-dependency
-  uid: imfsfspatheval
-- role: build-dependency
-  uid: imfsfspermission
-- role: build-dependency
-  uid: imfsfsrdwr
-- role: build-dependency
-  uid: imfsfsrenameexisting
-- role: build-dependency
-  uid: imfsfsrenamepermexisting
-- role: build-dependency
-  uid: imfsfsrmdirparent
-- role: build-dependency
-  uid: imfsfsscandir01
-- role: build-dependency
-  uid: imfsfssymlink
-- role: build-dependency
-  uid: imfsfstime
-- role: build-dependency
-  uid: jffs2fserror
-- role: build-dependency
-  uid: jffs2fslink
-- role: build-dependency
-  uid: jffs2fspatheval
-- role: build-dependency
-  uid: jffs2fspermission
-- role: build-dependency
-  uid: jffs2fsrdwr
-- role: build-dependency
-  uid: jffs2fsrename
-- role: build-dependency
-  uid: jffs2fsrenameexisting
-- role: build-dependency
-  uid: jffs2fsrenamelongname
-- role: build-dependency
-  uid: jffs2fsrenamemaxlinks
-- role: build-dependency
-  uid: jffs2fsrenamepermexisting
-- role: build-dependency
-  uid: jffs2fsrmdirparent
-- role: build-dependency
-  uid: jffs2fsscandir01
-- role: build-dependency
-  uid: jffs2fssymlink
-- role: build-dependency
-  uid: jffs2fstime
-- role: build-dependency
-  uid: jffs2nandfserror
-- role: build-dependency
-  uid: jffs2nandfslink
-- role: build-dependency
-  uid: jffs2nandfspatheval
-- role: build-dependency
-  uid: jffs2nandfspermission
-- role: build-dependency
-  uid: jffs2nandfsrdwr
-- role: build-dependency
-  uid: jffs2nandfsrename
-- role: build-dependency
-  uid: jffs2nandfsrenameexisting
-- role: build-dependency
-  uid: jffs2nandfsrenamelongname
-- role: build-dependency
-  uid: jffs2nandfsrenamemaxlinks
-- role: build-dependency
-  uid: jffs2nandfsrenamepermexisting
-- role: build-dependency
-  uid: jffs2nandfsrmdirparent
-- role: build-dependency
-  uid: jffs2nandfsscandir01
-- role: build-dependency
-  uid: jffs2nandfssymlink
-- role: build-dependency
-  uid: jffs2nandfstime
-- role: build-dependency
-  uid: mdosfsfserror
-- role: build-dependency
-  uid: mdosfsfspatheval
-- role: build-dependency
-  uid: mdosfsfsrdwr
-- role: build-dependency
-  uid: mdosfsfsrename
-- role: build-dependency
-  uid: mdosfsfsrenameexisting
-- role: build-dependency
-  uid: mdosfsfsrenamelongname
-- role: build-dependency
-  uid: mdosfsfsrenamemaxlinks
-- role: build-dependency
-  uid: mdosfsfsrmdirparent
-- role: build-dependency
-  uid: mdosfsfsscandir01
-- role: build-dependency
-  uid: mdosfsfsstatvfs
-- role: build-dependency
-  uid: mdosfsfstime
-- role: build-dependency
-  uid: mimfsfserror
-- role: build-dependency
-  uid: mimfsfslink
-- role: build-dependency
-  uid: mimfsfspatheval
-- role: build-dependency
-  uid: mimfsfspermission
-- role: build-dependency
-  uid: mimfsfsrdwr
-- role: build-dependency
-  uid: mimfsfsrename
-- role: build-dependency
-  uid: mimfsfsrenameexisting
-- role: build-dependency
-  uid: mimfsfsrenamelongname
-- role: build-dependency
-  uid: mimfsfsrenamemaxlinks
-- role: build-dependency
-  uid: mimfsfsrenamepermexisting
-- role: build-dependency
-  uid: mimfsfsrmdirparent
-- role: build-dependency
-  uid: mimfsfsscandir01
-- role: build-dependency
-  uid: mimfsfssymlink
-- role: build-dependency
-  uid: mimfsfstime
-- role: build-dependency
-  uid: mrfsfserror
-- role: build-dependency
-  uid: mrfsfsfpathconf
-- role: build-dependency
-  uid: mrfsfslink
-- role: build-dependency
-  uid: mrfsfspatheval
-- role: build-dependency
-  uid: mrfsfspermission
-- role: build-dependency
-  uid: mrfsfsrdwr
-- role: build-dependency
-  uid: mrfsfsrename
-- role: build-dependency
-  uid: mrfsfsrenameexisting
-- role: build-dependency
-  uid: mrfsfsrenamelongname
-- role: build-dependency
-  uid: mrfsfsrenamemaxlinks
-- role: build-dependency
-  uid: mrfsfsrenamepermexisting
-- role: build-dependency
-  uid: mrfsfsrmdirparent
-- role: build-dependency
-  uid: mrfsfsscandir01
-- role: build-dependency
-  uid: mrfsfssymlink
-- role: build-dependency
-  uid: mrfsfstime
-- role: build-dependency
-  uid: tftpfs
-- role: build-dependency
-  uid: fsfatfsformat01
-- role: build-dependency
-  uid: fatfsfsrdwr
-- role: build-dependency
-  uid: fatfsfserror
-- role: build-dependency
-  uid: fatfsfspatheval
-- role: build-dependency
-  uid: fatfsfsrename
-- role: build-dependency
-  uid: fatfsfsrenameexisting
-- role: build-dependency
-  uid: fatfsfsrenamelongname
-- role: build-dependency
-  uid: fatfsfsrenamemaxlinks
-- role: build-dependency
-  uid: fatfsfsrmdirparent
-- role: build-dependency
-  uid: fatfsfsscandir01
-- role: build-dependency
-  uid: fatfsfsstatvfs
-- role: build-dependency
-  uid: fatfsfstime
+  - role: build-dependency
+    uid: libdosfs
+  - role: build-dependency
+    uid: libimfs
+  - role: build-dependency
+    uid: libjffs2
+  - role: build-dependency
+    uid: libjffs2nand
+  - role: build-dependency
+    uid: libmimfs
+  - role: build-dependency
+    uid: librfs
+  - role: build-dependency
+    uid: libfatfs
+  - role: build-dependency
+    uid: fsbdpart01
+  - role: build-dependency
+    uid: fsclose01
+  - role: build-dependency
+    uid: fsdosfsformat01
+  - role: build-dependency
+    uid: fsdosfsname01
+  - role: build-dependency
+    uid: fsdosfsname02
+  - role: build-dependency
+    uid: fsdosfssync01
+  - role: build-dependency
+    uid: fsdosfswrite01
+  - role: build-dependency
+    uid: fsfatfssync01
+  - role: build-dependency
+    uid: fsfseeko01
+  - role: build-dependency
+    uid: fsimfsconfig01
+  - role: build-dependency
+    uid: fsimfsconfig02
+  - role: build-dependency
+    uid: fsimfsconfig03
+  - role: build-dependency
+    uid: fsimfsgeneric01
+  - role: build-dependency
+    uid: fsjffs2empty01
+  - role: build-dependency
+    uid: fsjffs2gc01
+  - role: build-dependency
+    uid: fsnofs01
+  - role: build-dependency
+    uid: fsrfsbitmap01
+  - role: build-dependency
+    uid: fsrofs01
+  - role: build-dependency
+    uid: imfsfserror
+  - role: build-dependency
+    uid: imfsfslink
+  - role: build-dependency
+    uid: imfsfspatheval
+  - role: build-dependency
+    uid: imfsfspermission
+  - role: build-dependency
+    uid: imfsfsrdwr
+  - role: build-dependency
+    uid: imfsfsrenameexisting
+  - role: build-dependency
+    uid: imfsfsrenamepermexisting
+  - role: build-dependency
+    uid: imfsfsrmdirparent
+  - role: build-dependency
+    uid: imfsfsscandir01
+  - role: build-dependency
+    uid: imfsfssymlink
+  - role: build-dependency
+    uid: imfsfstime
+  - role: build-dependency
+    uid: jffs2fserror
+  - role: build-dependency
+    uid: jffs2fslink
+  - role: build-dependency
+    uid: jffs2fspatheval
+  - role: build-dependency
+    uid: jffs2fspermission
+  - role: build-dependency
+    uid: jffs2fsrdwr
+  - role: build-dependency
+    uid: jffs2fsrename
+  - role: build-dependency
+    uid: jffs2fsrenameexisting
+  - role: build-dependency
+    uid: jffs2fsrenamelongname
+  - role: build-dependency
+    uid: jffs2fsrenamemaxlinks
+  - role: build-dependency
+    uid: jffs2fsrenamepermexisting
+  - role: build-dependency
+    uid: jffs2fsrmdirparent
+  - role: build-dependency
+    uid: jffs2fsscandir01
+  - role: build-dependency
+    uid: jffs2fssymlink
+  - role: build-dependency
+    uid: jffs2fstime
+  - role: build-dependency
+    uid: jffs2nandfserror
+  - role: build-dependency
+    uid: jffs2nandfslink
+  - role: build-dependency
+    uid: jffs2nandfspatheval
+  - role: build-dependency
+    uid: jffs2nandfspermission
+  - role: build-dependency
+    uid: jffs2nandfsrdwr
+  - role: build-dependency
+    uid: jffs2nandfsrename
+  - role: build-dependency
+    uid: jffs2nandfsrenameexisting
+  - role: build-dependency
+    uid: jffs2nandfsrenamelongname
+  - role: build-dependency
+    uid: jffs2nandfsrenamemaxlinks
+  - role: build-dependency
+    uid: jffs2nandfsrenamepermexisting
+  - role: build-dependency
+    uid: jffs2nandfsrmdirparent
+  - role: build-dependency
+    uid: jffs2nandfsscandir01
+  - role: build-dependency
+    uid: jffs2nandfssymlink
+  - role: build-dependency
+    uid: jffs2nandfstime
+  - role: build-dependency
+    uid: mdosfsfserror
+  - role: build-dependency
+    uid: mdosfsfspatheval
+  - role: build-dependency
+    uid: mdosfsfsrdwr
+  - role: build-dependency
+    uid: mdosfsfsrename
+  - role: build-dependency
+    uid: mdosfsfsrenameexisting
+  - role: build-dependency
+    uid: mdosfsfsrenamelongname
+  - role: build-dependency
+    uid: mdosfsfsrenamemaxlinks
+  - role: build-dependency
+    uid: mdosfsfsrmdirparent
+  - role: build-dependency
+    uid: mdosfsfsscandir01
+  - role: build-dependency
+    uid: mdosfsfsstatvfs
+  - role: build-dependency
+    uid: mdosfsfstime
+  - role: build-dependency
+    uid: mimfsfserror
+  - role: build-dependency
+    uid: mimfsfslink
+  - role: build-dependency
+    uid: mimfsfspatheval
+  - role: build-dependency
+    uid: mimfsfspermission
+  - role: build-dependency
+    uid: mimfsfsrdwr
+  - role: build-dependency
+    uid: mimfsfsrename
+  - role: build-dependency
+    uid: mimfsfsrenameexisting
+  - role: build-dependency
+    uid: mimfsfsrenamelongname
+  - role: build-dependency
+    uid: mimfsfsrenamemaxlinks
+  - role: build-dependency
+    uid: mimfsfsrenamepermexisting
+  - role: build-dependency
+    uid: mimfsfsrmdirparent
+  - role: build-dependency
+    uid: mimfsfsscandir01
+  - role: build-dependency
+    uid: mimfsfssymlink
+  - role: build-dependency
+    uid: mimfsfstime
+  - role: build-dependency
+    uid: mrfsfserror
+  - role: build-dependency
+    uid: mrfsfsfpathconf
+  - role: build-dependency
+    uid: mrfsfslink
+  - role: build-dependency
+    uid: mrfsfspatheval
+  - role: build-dependency
+    uid: mrfsfspermission
+  - role: build-dependency
+    uid: mrfsfsrdwr
+  - role: build-dependency
+    uid: mrfsfsrename
+  - role: build-dependency
+    uid: mrfsfsrenameexisting
+  - role: build-dependency
+    uid: mrfsfsrenamelongname
+  - role: build-dependency
+    uid: mrfsfsrenamemaxlinks
+  - role: build-dependency
+    uid: mrfsfsrenamepermexisting
+  - role: build-dependency
+    uid: mrfsfsrmdirparent
+  - role: build-dependency
+    uid: mrfsfsscandir01
+  - role: build-dependency
+    uid: mrfsfssymlink
+  - role: build-dependency
+    uid: mrfsfstime
+  - role: build-dependency
+    uid: tftpfs
+  - role: build-dependency
+    uid: fsfatfsformat01
+  - role: build-dependency
+    uid: fatfsfsrdwr
+  - role: build-dependency
+    uid: fatfsfserror
+  - role: build-dependency
+    uid: fatfsfspatheval
+  - role: build-dependency
+    uid: fatfsfsrename
+  - role: build-dependency
+    uid: fatfsfsrenameexisting
+  - role: build-dependency
+    uid: fatfsfsrenamelongname
+  - role: build-dependency
+    uid: fatfsfsrenamemaxlinks
+  - role: build-dependency
+    uid: fatfsfsrmdirparent
+  - role: build-dependency
+    uid: fatfsfsscandir01
+  - role: build-dependency
+    uid: fatfsfsstatvfs
+  - role: build-dependency
+    uid: fatfsfstime
 type: build
 use-after: []
 use-before:
-- rtemstest
+  - rtemstest

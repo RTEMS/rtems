@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: group
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -10,68 +10,68 @@ includes: []
 install: []
 ldflags: []
 links:
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objgrlib
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../../optclang
-- role: build-dependency
-  uid: ../../optconsolebaud
-- role: build-dependency
-  uid: ../../optgcc
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../optrambegin
-- role: build-dependency
-  uid: ../optramsize
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: obj
-- role: build-dependency
-  uid: objsmp
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../optextirqmax
-- role: build-dependency
-  uid: ../optplicprobeprio
-- role: build-dependency
-  uid: ../../optconsoleirq
-- role: build-dependency
-  uid: ../linkcmds
-- role: build-dependency
-  uid: ../linkcmdsbase
-- role: build-dependency
-  uid: ../start
-- role: build-dependency
-  uid: ../optstartsavesp
-- role: build-dependency
-  uid: optapbuartbase
-- role: build-dependency
-  uid: optapbuartirq
-- role: build-dependency
-  uid: optapbuartmax
-- role: build-dependency
-  uid: optclintbase
-- role: build-dependency
-  uid: optconirq
-- role: build-dependency
-  uid: optgptimerbase
-- role: build-dependency
-  uid: opthartcount
-- role: build-dependency
-  uid: optplbfreq
-- role: build-dependency
-  uid: optplicbase
-- role: build-dependency
-  uid: ../../bspopts
-- role: build-dependency
-  uid: optincludes
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objgrlib
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../../optclang
+  - role: build-dependency
+    uid: ../../optconsolebaud
+  - role: build-dependency
+    uid: ../../optgcc
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../optrambegin
+  - role: build-dependency
+    uid: ../optramsize
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: obj
+  - role: build-dependency
+    uid: objsmp
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../optextirqmax
+  - role: build-dependency
+    uid: ../optplicprobeprio
+  - role: build-dependency
+    uid: ../../optconsoleirq
+  - role: build-dependency
+    uid: ../linkcmds
+  - role: build-dependency
+    uid: ../linkcmdsbase
+  - role: build-dependency
+    uid: ../start
+  - role: build-dependency
+    uid: ../optstartsavesp
+  - role: build-dependency
+    uid: optapbuartbase
+  - role: build-dependency
+    uid: optapbuartirq
+  - role: build-dependency
+    uid: optapbuartmax
+  - role: build-dependency
+    uid: optclintbase
+  - role: build-dependency
+    uid: optconirq
+  - role: build-dependency
+    uid: optgptimerbase
+  - role: build-dependency
+    uid: opthartcount
+  - role: build-dependency
+    uid: optplbfreq
+  - role: build-dependency
+    uid: optplicbase
+  - role: build-dependency
+    uid: ../../bspopts
+  - role: build-dependency
+    uid: optincludes
 type: build
 use-after: []
 use-before: []

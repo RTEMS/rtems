@@ -3,7 +3,7 @@ asflags: []
 build-type: script
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 do-build: |
   from waflib import TaskGen
@@ -40,12 +40,12 @@ do-build: |
   bic.objects.append(self.uid)
 do-configure: null
 enabled-by:
-- RTEMS_SMP
+  - RTEMS_SMP
 includes: []
 ldflags: []
 links:
-- role: build-dependency
-  uid: ../../optobjcopy
+  - role: build-dependency
+    uid: ../../optobjcopy
 prepare-build: null
 prepare-configure: null
 stlib: []

@@ -2,55 +2,55 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2024 Matheus Pecoraro
+  - Copyright (C) 2024 Matheus Pecoraro
 cppflags: []
 cxxflags: []
 enabled-by: true
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/x86_64/amd64/include/apic.h
-  - bsps/x86_64/amd64/include/bsp.h
-  - bsps/x86_64/amd64/include/clock.h
-  - bsps/x86_64/amd64/include/freebsd_loader.h
-  - bsps/x86_64/amd64/include/gdt.h
-  - bsps/x86_64/amd64/include/pic.h
-  - bsps/x86_64/amd64/include/pvh.h
-  - bsps/x86_64/amd64/include/start.h
-- destination: ${BSP_INCLUDEDIR}/acpi
-  source:
-  - bsps/x86_64/amd64/include/acpi/acpi.h
-- destination: ${BSP_INCLUDEDIR}/acpi/acpica/platform
-  source:
-  - bsps/x86_64/amd64/include/acpi/acpica/platform/acrtems.h
-- destination: ${BSP_LIBDIR}
-  source:
-  - bsps/x86_64/amd64/start/linkcmds
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/x86_64/amd64/include/apic.h
+      - bsps/x86_64/amd64/include/bsp.h
+      - bsps/x86_64/amd64/include/clock.h
+      - bsps/x86_64/amd64/include/freebsd_loader.h
+      - bsps/x86_64/amd64/include/gdt.h
+      - bsps/x86_64/amd64/include/pic.h
+      - bsps/x86_64/amd64/include/pvh.h
+      - bsps/x86_64/amd64/include/start.h
+  - destination: ${BSP_INCLUDEDIR}/acpi
+    source:
+      - bsps/x86_64/amd64/include/acpi/acpi.h
+  - destination: ${BSP_INCLUDEDIR}/acpi/acpica/platform
+    source:
+      - bsps/x86_64/amd64/include/acpi/acpica/platform/acrtems.h
+  - destination: ${BSP_LIBDIR}
+    source:
+      - bsps/x86_64/amd64/start/linkcmds
 links: []
 source:
-- bsps/shared/cache/nocache.c
-- bsps/shared/dev/btimer/btimer-cpucounter.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/serial/console-termios-init.c
-- bsps/shared/dev/serial/console-termios.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
-- bsps/x86_64/amd64/acpi/acpi.c
-- bsps/x86_64/amd64/acpi/osl/osl_environment.c
-- bsps/x86_64/amd64/acpi/osl/osl_hardware.c
-- bsps/x86_64/amd64/acpi/osl/osl_interrupts.c
-- bsps/x86_64/amd64/acpi/osl/osl_memory.c
-- bsps/x86_64/amd64/acpi/osl/osl_tables.c
-- bsps/x86_64/amd64/interrupts/apic.c
-- bsps/x86_64/amd64/interrupts/exception.S
-- bsps/x86_64/amd64/interrupts/idt.c
-- bsps/x86_64/amd64/interrupts/isr_handler.S
-- bsps/x86_64/amd64/interrupts/pic.c
-- bsps/x86_64/amd64/start/bspstart.c
-- bsps/x86_64/amd64/start/bspreset.c
-- bsps/x86_64/amd64/start/cpucounter.c
-- bsps/x86_64/amd64/start/gdt.c
-- bsps/x86_64/amd64/start/page.c
+  - bsps/shared/cache/nocache.c
+  - bsps/shared/dev/btimer/btimer-cpucounter.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/serial/console-termios-init.c
+  - bsps/shared/dev/serial/console-termios.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
+  - bsps/x86_64/amd64/acpi/acpi.c
+  - bsps/x86_64/amd64/acpi/osl/osl_environment.c
+  - bsps/x86_64/amd64/acpi/osl/osl_hardware.c
+  - bsps/x86_64/amd64/acpi/osl/osl_interrupts.c
+  - bsps/x86_64/amd64/acpi/osl/osl_memory.c
+  - bsps/x86_64/amd64/acpi/osl/osl_tables.c
+  - bsps/x86_64/amd64/interrupts/apic.c
+  - bsps/x86_64/amd64/interrupts/exception.S
+  - bsps/x86_64/amd64/interrupts/idt.c
+  - bsps/x86_64/amd64/interrupts/isr_handler.S
+  - bsps/x86_64/amd64/interrupts/pic.c
+  - bsps/x86_64/amd64/start/bspstart.c
+  - bsps/x86_64/amd64/start/bspreset.c
+  - bsps/x86_64/amd64/start/cpucounter.c
+  - bsps/x86_64/amd64/start/gdt.c
+  - bsps/x86_64/amd64/start/page.c
 type: build

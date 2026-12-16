@@ -4,58 +4,58 @@ bsp: csb336
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: csb336
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/arm/csb336/include/bsp.h
-  - bsps/arm/csb336/include/mc9328mxl.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/arm/csb336/include/bsp/irq.h
-- destination: ${BSP_LIBDIR}
-  source:
-  - bsps/arm/csb336/start/linkcmds
-  - bsps/arm/csb336/start/linkcmds
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/arm/csb336/include/bsp.h
+      - bsps/arm/csb336/include/mc9328mxl.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/arm/csb336/include/bsp/irq.h
+  - destination: ${BSP_LIBDIR}
+    source:
+      - bsps/arm/csb336/start/linkcmds
+      - bsps/arm/csb336/start/linkcmds
 links:
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: start
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../objarm920mmu
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: ../../bspopts
-- role: build-dependency
-  uid: ../optsyncdmblinkflags
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: start
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../objarm920mmu
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: ../../bspopts
+  - role: build-dependency
+    uid: ../optsyncdmblinkflags
 source:
-- bsps/arm/csb336/btimer/btimer.c
-- bsps/arm/csb336/clock/clockdrv.c
-- bsps/arm/csb336/console/uart.c
-- bsps/arm/csb336/irq/irq.c
-- bsps/arm/csb336/start/bspstart.c
-- bsps/arm/csb336/start/memmap.c
-- bsps/arm/shared/cache/cache-cp15.c
-- bsps/shared/dev/cpucounter/cpucounterfrequency.c
-- bsps/shared/dev/cpucounter/cpucounterread.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/start/bspreset-loop.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
-- bsps/shared/atomics/__atomic_test_and_set.c
+  - bsps/arm/csb336/btimer/btimer.c
+  - bsps/arm/csb336/clock/clockdrv.c
+  - bsps/arm/csb336/console/uart.c
+  - bsps/arm/csb336/irq/irq.c
+  - bsps/arm/csb336/start/bspstart.c
+  - bsps/arm/csb336/start/memmap.c
+  - bsps/arm/shared/cache/cache-cp15.c
+  - bsps/shared/dev/cpucounter/cpucounterfrequency.c
+  - bsps/shared/dev/cpucounter/cpucounterread.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/start/bspreset-loop.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
+  - bsps/shared/atomics/__atomic_test_and_set.c
 type: build

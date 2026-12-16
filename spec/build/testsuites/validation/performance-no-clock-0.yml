@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
@@ -12,15 +12,15 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/validation/tc-barrier-performance.c
-- testsuites/validation/tc-cpu-performance.c
-- testsuites/validation/tc-event-performance.c
-- testsuites/validation/tc-message-performance.c
-- testsuites/validation/tc-part-performance.c
-- testsuites/validation/tc-score-rbtree-performance.c
-- testsuites/validation/tc-sem-performance.c
-- testsuites/validation/tc-task-performance.c
-- testsuites/validation/ts-performance-no-clock-0.c
+  - testsuites/validation/tc-barrier-performance.c
+  - testsuites/validation/tc-cpu-performance.c
+  - testsuites/validation/tc-event-performance.c
+  - testsuites/validation/tc-message-performance.c
+  - testsuites/validation/tc-part-performance.c
+  - testsuites/validation/tc-score-rbtree-performance.c
+  - testsuites/validation/tc-sem-performance.c
+  - testsuites/validation/tc-task-performance.c
+  - testsuites/validation/ts-performance-no-clock-0.c
 stlib: []
 target: testsuites/validation/ts-performance-no-clock-0.exe
 type: build

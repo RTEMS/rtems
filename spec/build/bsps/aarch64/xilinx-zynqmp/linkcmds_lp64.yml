@@ -106,8 +106,8 @@ content: |
 
   INCLUDE linkcmds.base
 copyrights:
-- Copyright (C) 2020 On-Line Applications Research (OAR)
-- Copyright (C) 2024 Contemporary Software (Chris Johns)
+  - Copyright (C) 2020 On-Line Applications Research (OAR)
+  - Copyright (C) 2024 Contemporary Software (Chris Johns)
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

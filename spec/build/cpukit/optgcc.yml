@@ -1,64 +1,64 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- set-value: ${PROGRAM_PREFIX}gcc
-- substitute: null
-- find-program: null
-- env-assign: AS
-- env-assign: CC
-- env-assign: LINK_CC
-- set-value: ${PROGRAM_PREFIX}g++
-- substitute: null
-- find-program: null
-- env-assign: CXX
-- env-assign: LINK_CXX
-- set-value: ${PROGRAM_PREFIX}ar
-- substitute: null
-- find-program: null
-- env-assign: AR
-- set-value: ${PROGRAM_PREFIX}ld
-- substitute: null
-- find-program: null
-- env-assign: LD
-- script: |
-    from waflib import Context
+  - set-value: ${PROGRAM_PREFIX}gcc
+  - substitute: null
+  - find-program: null
+  - env-assign: AS
+  - env-assign: CC
+  - env-assign: LINK_CC
+  - set-value: ${PROGRAM_PREFIX}g++
+  - substitute: null
+  - find-program: null
+  - env-assign: CXX
+  - env-assign: LINK_CXX
+  - set-value: ${PROGRAM_PREFIX}ar
+  - substitute: null
+  - find-program: null
+  - env-assign: AR
+  - set-value: ${PROGRAM_PREFIX}ld
+  - substitute: null
+  - find-program: null
+  - env-assign: LD
+  - script: |
+      from waflib import Context
 
-    conf.load("ar g++ gas gcc gccdeps")
+      conf.load("ar g++ gas gcc gccdeps")
 
-    # Obtain the GCC build key
-    out = conf.cmd_and_log([conf.env.CC[0], "--version"],
-                           output=Context.STDOUT,
-                           quiet=Context.BOTH)
-    mobj = re.search(r"Build (\d{4}\.\d{2}.\d{2})", out)
-    if mobj:
-        key = mobj.group(1)
-        msg = "is too old"
-        conf.msg("GCC build key", key)
-    else:
-        key = "0000.00.00"
-        msg = "is not present"
-        conf.msg("GCC build key", "not present")
+      # Obtain the GCC build key
+      out = conf.cmd_and_log([conf.env.CC[0], "--version"],
+                             output=Context.STDOUT,
+                             quiet=Context.BOTH)
+      mobj = re.search(r"Build (\d{4}\.\d{2}.\d{2})", out)
+      if mobj:
+          key = mobj.group(1)
+          msg = "is too old"
+          conf.msg("GCC build key", key)
+      else:
+          key = "0000.00.00"
+          msg = "is not present"
+          conf.msg("GCC build key", "not present")
 
-    # Check the GCC build key
-    required_key = "2026.06.12"
-    if key < required_key:
-        policy = conf.env["GCC_BUILD_KEY_POLICY"]
-        if policy != "IGNORE":
-            msg = (f"GCC build key {msg} "
-                   "(see GCC_BUILD_KEY_POLICY option), expected at least")
-            if policy == "ERROR":
-                conf.fatal(f"{msg}: {required_key}")
-            else:
-                conf.msg(msg, required_key, color="RED")
-- set-value: -qrtems
-- env-append: LDFLAGS
-- env-append: PKGCONFIG_LDFLAGS
+      # Check the GCC build key
+      required_key = "2026.06.12"
+      if key < required_key:
+          policy = conf.env["GCC_BUILD_KEY_POLICY"]
+          if policy != "IGNORE":
+              msg = (f"GCC build key {msg} "
+                     "(see GCC_BUILD_KEY_POLICY option), expected at least")
+              if policy == "ERROR":
+                  conf.fatal(f"{msg}: {required_key}")
+              else:
+                  conf.msg(msg, required_key, color="RED")
+  - set-value: -qrtems
+  - env-append: LDFLAGS
+  - env-append: PKGCONFIG_LDFLAGS
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default: []
 description: ''
 enabled-by:
-- gcc
+  - gcc
 links: []
 name: GCC
 type: build

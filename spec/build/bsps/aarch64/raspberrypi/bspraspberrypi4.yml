@@ -4,97 +4,97 @@ bsp: raspberrypi4b
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2022 Mohd Noor Aman
+  - Copyright (C) 2022 Mohd Noor Aman
 cppflags: []
 enabled-by: true
 family: raspberrypi
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/aarch64/raspberrypi/include/bsp.h
-  - bsps/aarch64/raspberrypi/include/tm27.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/aarch64/raspberrypi/include/bsp/irq.h
-  - bsps/aarch64/raspberrypi/include/bsp/raspberrypi.h
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/aarch64/raspberrypi/include/bsp.h
+      - bsps/aarch64/raspberrypi/include/tm27.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/aarch64/raspberrypi/include/bsp/irq.h
+      - bsps/aarch64/raspberrypi/include/bsp/raspberrypi.h
 links:
-- role: build-dependency
-  uid: optcorerate
-- role: build-dependency
-  uid: optspiirq
-- role: build-dependency
-  uid: opti2cirq
-- role: build-dependency
-  uid: objclock
-- role: build-dependency
-  uid: objsmp
-- role: build-dependency
-  uid: objsystemtimer
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../start
-- role: build-dependency
-  uid: ../optmmupages
-- role: build-dependency
-  uid: ../optgtusevirt
-- role: build-dependency
-  uid: ../optgtuseps
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: ../../optcachedata
-- role: build-dependency
-  uid: ../../optcacheinst
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: ../../bspopts
-- role: build-dependency
-  uid: linkercmds
-- role: build-dependency
-  uid: ../../dev/irq/objarmgicv2
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: objconsole
-- role: build-dependency
-  uid: objgpio
-- role: build-dependency
-  uid: objspi
-- role: build-dependency
-  uid: objwatchdog
-- role: build-dependency
-  uid: objpwm
-- role: build-dependency
-  uid: obji2c
-- role: build-dependency
-  uid: objdma
-- role: build-dependency
-  uid: objmbox
-- role: build-dependency
-  uid: objfb
+  - role: build-dependency
+    uid: optcorerate
+  - role: build-dependency
+    uid: optspiirq
+  - role: build-dependency
+    uid: opti2cirq
+  - role: build-dependency
+    uid: objclock
+  - role: build-dependency
+    uid: objsmp
+  - role: build-dependency
+    uid: objsystemtimer
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../start
+  - role: build-dependency
+    uid: ../optmmupages
+  - role: build-dependency
+    uid: ../optgtusevirt
+  - role: build-dependency
+    uid: ../optgtuseps
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: ../../optcachedata
+  - role: build-dependency
+    uid: ../../optcacheinst
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: ../../bspopts
+  - role: build-dependency
+    uid: linkercmds
+  - role: build-dependency
+    uid: ../../dev/irq/objarmgicv2
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: objconsole
+  - role: build-dependency
+    uid: objgpio
+  - role: build-dependency
+    uid: objspi
+  - role: build-dependency
+    uid: objwatchdog
+  - role: build-dependency
+    uid: objpwm
+  - role: build-dependency
+    uid: obji2c
+  - role: build-dependency
+    uid: objdma
+  - role: build-dependency
+    uid: objmbox
+  - role: build-dependency
+    uid: objfb
 source:
-- bsps/aarch64/raspberrypi/fdt/bsp_fdt.c
-- bsps/aarch64/raspberrypi/fdt/rpi4b_dtb.c
-- bsps/aarch64/raspberrypi/start/bspreset.c
-- bsps/aarch64/raspberrypi/start/bspstart.c
-- bsps/aarch64/raspberrypi/start/bspstarthooks.c
-- bsps/aarch64/raspberrypi/start/bspstartmmu.c
-- bsps/aarch64/shared/cache/cache.c
-- bsps/aarch64/shared/mmu/mmu-setup.c
-- bsps/aarch64/shared/mmu/vmsav8-64.c
-- bsps/aarch64/shared/start/start-cpu-mpidr.S
-- bsps/shared/dev/irq/arm-gicv2-get-attributes.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/btimer/btimer-cpucounter.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
-- bsps/shared/start/wkspaceinitone.c
-- bsps/shared/start/mallocinitmulti.c
-- bsps/shared/start/bspgetworkarea-default.c
+  - bsps/aarch64/raspberrypi/fdt/bsp_fdt.c
+  - bsps/aarch64/raspberrypi/fdt/rpi4b_dtb.c
+  - bsps/aarch64/raspberrypi/start/bspreset.c
+  - bsps/aarch64/raspberrypi/start/bspstart.c
+  - bsps/aarch64/raspberrypi/start/bspstarthooks.c
+  - bsps/aarch64/raspberrypi/start/bspstartmmu.c
+  - bsps/aarch64/shared/cache/cache.c
+  - bsps/aarch64/shared/mmu/mmu-setup.c
+  - bsps/aarch64/shared/mmu/vmsav8-64.c
+  - bsps/aarch64/shared/start/start-cpu-mpidr.S
+  - bsps/shared/dev/irq/arm-gicv2-get-attributes.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/btimer/btimer-cpucounter.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
+  - bsps/shared/start/wkspaceinitone.c
+  - bsps/shared/start/mallocinitmulti.c
+  - bsps/shared/start/bspgetworkarea-default.c
 type: build

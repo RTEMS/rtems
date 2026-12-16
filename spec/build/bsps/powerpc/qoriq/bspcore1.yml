@@ -4,18 +4,18 @@ bsp: qoriq_core_1
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: qoriq
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: grp
-- role: build-dependency
-  uid: ../../tstnolibdl
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: grp
+  - role: build-dependency
+    uid: ../../tstnolibdl
 source: []
 type: build

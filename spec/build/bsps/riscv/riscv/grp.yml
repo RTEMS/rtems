@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: group
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -10,86 +10,86 @@ includes: []
 install: []
 ldflags: []
 links:
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../../optclang
-- role: build-dependency
-  uid: ../../optconsolebaud
-- role: build-dependency
-  uid: ../../optgcc
-- role: build-dependency
-  uid: ../optextirqmax
-- role: build-dependency
-  uid: ../optplicprobeprio
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../optrambegin
-- role: build-dependency
-  uid: ../optramsize
-- role: build-dependency
-  uid: ../optriscvmmuvirtualaddressbits
-- role: build-dependency
-  uid: ../optrnmivecregister
-- role: build-dependency
-  uid: ../optrnmivecaddress
-- role: build-dependency
-  uid: ../optrnmiveccsr
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: obj
-- role: build-dependency
-  uid: objmmu
-- role: build-dependency
-  uid: objsmp
-- role: build-dependency
-  uid: objsmrnmi
-- role: build-dependency
-  uid: ../objsbi
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../../optfdtcpyro
-- role: build-dependency
-  uid: ../../optfdtmxsz
-- role: build-dependency
-  uid: ../../optfdtro
-- role: build-dependency
-  uid: ../../optfdtuboot
-- role: build-dependency
-  uid: ../../optdtb
-- role: build-dependency
-  uid: ../../optdtbheaderpath
-- role: build-dependency
-  uid: optfrdme310arty
-- role: build-dependency
-  uid: optkendrytek210
-- role: build-dependency
-  uid: opthtif
-- role: build-dependency
-  uid: optmpfs
-- role: build-dependency
-  uid: optsifiveuart
-- role: build-dependency
-  uid: optns16550max
-- role: build-dependency
-  uid: ../linkcmds
-- role: build-dependency
-  uid: ../linkcmdssmrnmi
-- role: build-dependency
-  uid: ../linkcmdsbase
-- role: build-dependency
-  uid: ../start
-- role: build-dependency
-  uid: ../optstartsavesp
-- role: build-dependency
-  uid: ../../bspopts
-- role: build-dependency
-  uid: optincludes
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../../optclang
+  - role: build-dependency
+    uid: ../../optconsolebaud
+  - role: build-dependency
+    uid: ../../optgcc
+  - role: build-dependency
+    uid: ../optextirqmax
+  - role: build-dependency
+    uid: ../optplicprobeprio
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../optrambegin
+  - role: build-dependency
+    uid: ../optramsize
+  - role: build-dependency
+    uid: ../optriscvmmuvirtualaddressbits
+  - role: build-dependency
+    uid: ../optrnmivecregister
+  - role: build-dependency
+    uid: ../optrnmivecaddress
+  - role: build-dependency
+    uid: ../optrnmiveccsr
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: obj
+  - role: build-dependency
+    uid: objmmu
+  - role: build-dependency
+    uid: objsmp
+  - role: build-dependency
+    uid: objsmrnmi
+  - role: build-dependency
+    uid: ../objsbi
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../../optfdtcpyro
+  - role: build-dependency
+    uid: ../../optfdtmxsz
+  - role: build-dependency
+    uid: ../../optfdtro
+  - role: build-dependency
+    uid: ../../optfdtuboot
+  - role: build-dependency
+    uid: ../../optdtb
+  - role: build-dependency
+    uid: ../../optdtbheaderpath
+  - role: build-dependency
+    uid: optfrdme310arty
+  - role: build-dependency
+    uid: optkendrytek210
+  - role: build-dependency
+    uid: opthtif
+  - role: build-dependency
+    uid: optmpfs
+  - role: build-dependency
+    uid: optsifiveuart
+  - role: build-dependency
+    uid: optns16550max
+  - role: build-dependency
+    uid: ../linkcmds
+  - role: build-dependency
+    uid: ../linkcmdssmrnmi
+  - role: build-dependency
+    uid: ../linkcmdsbase
+  - role: build-dependency
+    uid: ../start
+  - role: build-dependency
+    uid: ../optstartsavesp
+  - role: build-dependency
+    uid: ../../bspopts
+  - role: build-dependency
+    uid: optincludes
 type: build
 use-after: []
 use-before: []

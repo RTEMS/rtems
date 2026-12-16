@@ -4,46 +4,46 @@ bsp: nios2_iss
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: nios2_iss
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/nios2/nios2_iss/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/nios2/nios2_iss/include/bsp/irq.h
-- destination: ${BSP_LIBDIR}
-  source:
-  - bsps/nios2/nios2_iss/start/linkcmds
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/nios2/nios2_iss/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/nios2/nios2_iss/include/bsp/irq.h
+  - destination: ${BSP_LIBDIR}
+    source:
+      - bsps/nios2/nios2_iss/start/linkcmds
 links:
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: start
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirqdflt
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../../opto0
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: start
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirqdflt
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../../opto0
+  - role: build-dependency
+    uid: ../../bspopts
 source:
-- bsps/nios2/nios2_iss/btimer/btimer.c
-- bsps/nios2/nios2_iss/clock/clock.c
-- bsps/nios2/nios2_iss/console/console.c
-- bsps/nios2/nios2_iss/start/bspstart.c
-- bsps/shared/cache/nocache.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/serial/console-polled.c
-- bsps/shared/start/bspreset-loop.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
-- bsps/shared/atomics/__atomic_test_and_set.c
+  - bsps/nios2/nios2_iss/btimer/btimer.c
+  - bsps/nios2/nios2_iss/clock/clock.c
+  - bsps/nios2/nios2_iss/console/console.c
+  - bsps/nios2/nios2_iss/start/bspstart.c
+  - bsps/shared/cache/nocache.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/serial/console-polled.c
+  - bsps/shared/start/bspreset-loop.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
+  - bsps/shared/atomics/__atomic_test_and_set.c
 type: build

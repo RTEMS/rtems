@@ -3,12 +3,12 @@ ada-main: testsuites/ada/tmtests/tm14/tm14.adb
 ada-object-directory: testsuites/ada/tmtests/tm14
 adaflags: []
 adaincludes:
-- cpukit/include/adainclude
-- testsuites/ada/support
+  - cpukit/include/adainclude
+  - testsuites/ada/support
 build-type: ada-test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -16,7 +16,7 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/ada/tmtests/tm14/init.c
+  - testsuites/ada/tmtests/tm14/init.c
 stlib: []
 target: testsuites/ada/ada_tm14.exe
 type: build

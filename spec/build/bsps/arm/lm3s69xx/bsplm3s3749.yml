@@ -4,18 +4,18 @@ bsp: lm3s3749
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: lm3s69xx
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: tstlm3s3749
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: grp
+  - role: build-dependency
+    uid: tstlm3s3749
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: grp
 source: []
 type: build

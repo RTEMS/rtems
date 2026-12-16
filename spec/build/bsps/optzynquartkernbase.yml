@@ -1,20 +1,20 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- define-unquoted: null
+  - get-string: null
+  - define-unquoted: null
 build-type: option
 copyrights:
-- Copyright (C) 2024 embedded brains GmbH & Co. KG
+  - Copyright (C) 2024 embedded brains GmbH & Co. KG
 default:
-- enabled-by: ZYNQMP_RPU_SPLIT_INDEX_1
-  value: ZYNQ_UART_1_BASE_ADDR
-- enabled-by:
-  - bsps/aarch64/xilinx-zynqmp
-  - bsps/arm/xilinx-zynqmp-rpu
-  - ZYNQMP_RPU_SPLIT_INDEX_0
-  value: ZYNQ_UART_0_BASE_ADDR
-- enabled-by: true
-  value: ZYNQ_UART_1_BASE_ADDR
+  - enabled-by: ZYNQMP_RPU_SPLIT_INDEX_1
+    value: ZYNQ_UART_1_BASE_ADDR
+  - enabled-by:
+      - bsps/aarch64/xilinx-zynqmp
+      - bsps/arm/xilinx-zynqmp-rpu
+      - ZYNQMP_RPU_SPLIT_INDEX_0
+    value: ZYNQ_UART_0_BASE_ADDR
+  - enabled-by: true
+    value: ZYNQ_UART_1_BASE_ADDR
 description: |
   This option defines the Xilinx Zynq UART base address used by the kernel I/O
   device.

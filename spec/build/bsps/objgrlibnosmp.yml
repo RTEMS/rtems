@@ -2,14 +2,14 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- not: RTEMS_SMP
+  - not: RTEMS_SMP
 includes: []
 install: []
 links: []
 source:
-- bsps/shared/grlib/spw/grspw.c
+  - bsps/shared/grlib/spw/grspw.c
 type: build

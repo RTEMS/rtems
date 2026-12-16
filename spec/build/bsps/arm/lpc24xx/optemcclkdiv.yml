@@ -1,19 +1,19 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - arm/lpc17xx_ea_ram
-  - arm/lpc17xx_ea_rom_int
-  - arm/lpc40xx_ea_ram
-  - arm/lpc40xx_ea_rom_int
-  value: 2
-- enabled-by: true
-  value: 1
+  - enabled-by:
+      - arm/lpc17xx_ea_ram
+      - arm/lpc17xx_ea_rom_int
+      - arm/lpc40xx_ea_ram
+      - arm/lpc40xx_ea_rom_int
+    value: 2
+  - enabled-by: true
+    value: 1
 description: |
   clock divider for EMCCLK (EMCCLK = CCLK / EMCCLKDIV)
 enabled-by: true

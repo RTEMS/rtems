@@ -76,7 +76,7 @@ content: |
 
   INCLUDE linkcmds.base
 copyrights:
-- Copyright (C) 2026 Preetam Das
+  - Copyright (C) 2026 Preetam Das
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

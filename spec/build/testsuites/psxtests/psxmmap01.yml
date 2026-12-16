@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -11,9 +11,9 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/psxtests/psxmmap01/init.c
-- testsuites/psxtests/psxmmap01/test_driver.c
-- testsuites/psxtests/psxmmap01/test_helper.c
+  - testsuites/psxtests/psxmmap01/init.c
+  - testsuites/psxtests/psxmmap01/test_driver.c
+  - testsuites/psxtests/psxmmap01/test_helper.c
 stlib: []
 target: testsuites/psxtests/psxmmap01.exe
 type: build

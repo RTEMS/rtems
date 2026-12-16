@@ -1,16 +1,15 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-boolean: null
-- define-condition: null
+  - get-boolean: null
+  - define-condition: null
 build-type: option
 copyrights:
-- Copyright (C) 2026 UChicago Argonne LLC, as operator of
-  Argonne National Laboratory
+  - Copyright (C) 2026 UChicago Argonne LLC, as operator of Argonne National Laboratory
 default:
-- enabled-by: powerpc/mvme5100
-  value: true
-- enabled-by: true
-  value: false
+  - enabled-by: powerpc/mvme5100
+    value: true
+  - enabled-by: true
+    value: false
 description: |
   Defined for MVME5100 -- undefined for others
 enabled-by: true

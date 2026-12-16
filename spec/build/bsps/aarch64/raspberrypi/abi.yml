@@ -1,17 +1,17 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-append: null
+  - get-string: null
+  - split: null
+  - env-append: null
 build-type: option
 copyrights:
-- Copyright (C) 2022 Mohd Noor Aman
+  - Copyright (C) 2022 Mohd Noor Aman
 default:
-- enabled-by: true
-  value:
-  - -mcpu=cortex-a72
-  - -march=armv8-a
-  - -mno-outline-atomics
+  - enabled-by: true
+    value:
+      - -mcpu=cortex-a72
+      - -march=armv8-a
+      - -mno-outline-atomics
 description: |
   ABI flags
 enabled-by: true

@@ -410,7 +410,7 @@ content: |
     .unexpected_sections : { *(*) } > UNEXPECTED_SECTIONS
   }
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

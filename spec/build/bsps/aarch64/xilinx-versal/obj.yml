@@ -2,41 +2,41 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2021 Gedare Bloom <gedare@rtems.org>
+  - Copyright (C) 2021 Gedare Bloom <gedare@rtems.org>
 cppflags: []
 cxxflags: []
 enabled-by: true
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/aarch64/xilinx-versal/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/aarch64/xilinx-versal/include/bsp/irq.h
-  - bsps/aarch64/xilinx-versal/include/bsp/xil-compat.h
-  - bsps/aarch64/include/bsp/aarch64-mmu.h
-  - bsps/include/bsp/xil-compat-common.h
-- destination: ${BSP_INCLUDEDIR}/dev/serial
-  source:
-  - bsps/include/dev/serial/versal-uart.h
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/aarch64/xilinx-versal/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/aarch64/xilinx-versal/include/bsp/irq.h
+      - bsps/aarch64/xilinx-versal/include/bsp/xil-compat.h
+      - bsps/aarch64/include/bsp/aarch64-mmu.h
+      - bsps/include/bsp/xil-compat-common.h
+  - destination: ${BSP_INCLUDEDIR}/dev/serial
+    source:
+      - bsps/include/dev/serial/versal-uart.h
 links: []
 source:
-- bsps/aarch64/shared/cache/cache.c
-- bsps/aarch64/shared/mmu/mmu-setup.c
-- bsps/aarch64/shared/mmu/vmsav8-64.c
-- bsps/aarch64/shared/start/start-cpu-mpidr.S
-- bsps/aarch64/xilinx-versal/console/console.c
-- bsps/shared/dev/serial/versal-uart.c
-- bsps/aarch64/xilinx-versal/start/bspstart.c
-- bsps/aarch64/xilinx-versal/start/bspstarthooks.c
-- bsps/aarch64/xilinx-versal/start/bspstartmmu.c
-- bsps/shared/dev/btimer/btimer-cpucounter.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/serial/console-termios-init.c
-- bsps/shared/dev/serial/console-termios.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/start/bspreset-arm-psci.S
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
+  - bsps/aarch64/shared/cache/cache.c
+  - bsps/aarch64/shared/mmu/mmu-setup.c
+  - bsps/aarch64/shared/mmu/vmsav8-64.c
+  - bsps/aarch64/shared/start/start-cpu-mpidr.S
+  - bsps/aarch64/xilinx-versal/console/console.c
+  - bsps/shared/dev/serial/versal-uart.c
+  - bsps/aarch64/xilinx-versal/start/bspstart.c
+  - bsps/aarch64/xilinx-versal/start/bspstarthooks.c
+  - bsps/aarch64/xilinx-versal/start/bspstartmmu.c
+  - bsps/shared/dev/btimer/btimer-cpucounter.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/serial/console-termios-init.c
+  - bsps/shared/dev/serial/console-termios.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/start/bspreset-arm-psci.S
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
 type: build

@@ -1,22 +1,22 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- assert-uint64: null
-- env-assign: null
-- format-and-define: null
+  - get-integer: null
+  - assert-uint64: null
+  - env-assign: null
+  - format-and-define: null
 build-type: option
 copyrights:
-- Copyright (C) 2024 Ning Yang
+  - Copyright (C) 2024 Ning Yang
 default:
-- enabled-by:
-  - aarch64/versal_aiedge
-  - aarch64/versal_qemu
-  - aarch64/versal_vck190
-  value: 64
-- enabled-by:
-  - aarch64/raspberrypi4b
-  - aarch64/raspberrypi5
-  value: 32
+  - enabled-by:
+      - aarch64/versal_aiedge
+      - aarch64/versal_qemu
+      - aarch64/versal_vck190
+    value: 64
+  - enabled-by:
+      - aarch64/raspberrypi4b
+      - aarch64/raspberrypi5
+    value: 32
 description: |
   Set the size of UART FIFO
 enabled-by: true

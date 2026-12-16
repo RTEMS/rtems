@@ -1,21 +1,21 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - riscv/frdme310arty
-  - riscv/kendrytek210
-  value: null
-- enabled-by: riscv/beaglevfire
-  value: 1
-- enabled-by: riscv/mpfs64imafdc
-  value: 1
-- enabled-by: true
-  value: 2
+  - enabled-by:
+      - riscv/frdme310arty
+      - riscv/kendrytek210
+    value: null
+  - enabled-by: riscv/beaglevfire
+    value: 1
+  - enabled-by: riscv/mpfs64imafdc
+    value: 1
+  - enabled-by: true
+    value: 2
 description: |
   maximum number of NS16550 devices supported by the console driver (2 by default)
 enabled-by: true

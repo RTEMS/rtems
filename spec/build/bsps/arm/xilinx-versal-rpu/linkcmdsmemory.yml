@@ -34,7 +34,7 @@ content: |
   versal_memory_ocm_end = ORIGIN (OCM) + LENGTH (OCM);
   versal_memory_ocm_size = LENGTH (OCM);
 copyrights:
-- Copyright (C) 2026 Airbus Defence and Space
+  - Copyright (C) 2026 Airbus Defence and Space
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

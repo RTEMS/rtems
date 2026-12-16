@@ -1,30 +1,30 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-boolean: null
-- env-enable: null
-- define-condition: null
+  - get-boolean: null
+  - env-enable: null
+  - define-condition: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by:
-  - aarch64/a53_ilp32_qemu
-  - aarch64/a53_lp64_qemu
-  - aarch64/a72_ilp32_qemu
-  - aarch64/a72_lp64_qemu
-  - aarch64/versal_qemu
-  - aarch64/zynqmp_qemu_ilp32
-  - aarch64/zynqmp_qemu
-  - arm/lm3s6965_qemu
-  - arm/realview_pbx_a9_qemu
-  - arm/xilinx_zynq_a9_qemu
-  - microblaze/kcu105_qemu
-  - powerpc/qemuppc
-  - powerpc/qemuprep
-  - powerpc/qemuprep-altivec
-  value: false
-- enabled-by: true
-  value: true
+  - enabled-by:
+      - aarch64/a53_ilp32_qemu
+      - aarch64/a53_lp64_qemu
+      - aarch64/a72_ilp32_qemu
+      - aarch64/a72_lp64_qemu
+      - aarch64/versal_qemu
+      - aarch64/zynqmp_qemu_ilp32
+      - aarch64/zynqmp_qemu
+      - arm/lm3s6965_qemu
+      - arm/realview_pbx_a9_qemu
+      - arm/xilinx_zynq_a9_qemu
+      - microblaze/kcu105_qemu
+      - powerpc/qemuppc
+      - powerpc/qemuprep
+      - powerpc/qemuprep-altivec
+    value: false
+  - enabled-by: true
+    value: true
 description: |
   Enable instruction cache
 enabled-by: true

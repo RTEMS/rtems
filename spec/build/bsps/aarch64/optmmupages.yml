@@ -1,16 +1,16 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- assert-ge: 1
-- assert-le: 2048
-- env-assign: null
-- format-and-define: null
+  - get-integer: null
+  - assert-ge: 1
+  - assert-le: 2048
+  - env-assign: null
+  - format-and-define: null
 build-type: option
 copyrights:
-- Copyright (C) 2021 On-Line Applications Research (OAR)
+  - Copyright (C) 2021 On-Line Applications Research (OAR)
 default:
-- enabled-by: true
-  value: 64
+  - enabled-by: true
+    value: 64
 description: |
   Defines the number of MMU translation table pages to provide.
 enabled-by: true

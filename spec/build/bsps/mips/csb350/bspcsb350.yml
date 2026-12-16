@@ -4,56 +4,56 @@ bsp: csb350
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: csb350
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/mips/csb350/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/mips/csb350/include/bsp/irq.h
-- destination: ${BSP_LIBDIR}
-  source:
-  - bsps/mips/csb350/start/linkcmds
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/mips/csb350/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/mips/csb350/include/bsp/irq.h
+  - destination: ${BSP_LIBDIR}
+    source:
+      - bsps/mips/csb350/start/linkcmds
 links:
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: start
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: start
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: ../../bspopts
 source:
-- bsps/mips/csb350/btimer/btimer.c
-- bsps/mips/csb350/clock/clockdrv.c
-- bsps/mips/csb350/console/console-io.c
-- bsps/mips/csb350/irq/vectorisrs.c
-- bsps/mips/csb350/start/bspreset.c
-- bsps/mips/csb350/start/bspstart.c
-- bsps/mips/shared/irq/installisrentries.c
-- bsps/mips/shared/irq/interruptmask.c
-- bsps/mips/shared/irq/irq.c
-- bsps/mips/shared/irq/irqstubs.c
-- bsps/mips/shared/irq/isr_entries.S
-- bsps/mips/shared/irq/vectorexceptions.c
-- bsps/shared/cache/nocache.c
-- bsps/shared/dev/cpucounter/cpucounterfrequency.c
-- bsps/shared/dev/cpucounter/cpucounterread.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/dev/serial/console-polled.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
+  - bsps/mips/csb350/btimer/btimer.c
+  - bsps/mips/csb350/clock/clockdrv.c
+  - bsps/mips/csb350/console/console-io.c
+  - bsps/mips/csb350/irq/vectorisrs.c
+  - bsps/mips/csb350/start/bspreset.c
+  - bsps/mips/csb350/start/bspstart.c
+  - bsps/mips/shared/irq/installisrentries.c
+  - bsps/mips/shared/irq/interruptmask.c
+  - bsps/mips/shared/irq/irq.c
+  - bsps/mips/shared/irq/irqstubs.c
+  - bsps/mips/shared/irq/isr_entries.S
+  - bsps/mips/shared/irq/vectorexceptions.c
+  - bsps/shared/cache/nocache.c
+  - bsps/shared/dev/cpucounter/cpucounterfrequency.c
+  - bsps/shared/dev/cpucounter/cpucounterread.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/dev/serial/console-polled.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
 type: build

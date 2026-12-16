@@ -1,45 +1,45 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- split: null
-- env-append: null
+  - get-string: null
+  - split: null
+  - env-append: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 Hesham Almatary <Hesham.Almatary@cl.cam.ac.uk>
+  - Copyright (C) 2020 Hesham Almatary <Hesham.Almatary@cl.cam.ac.uk>
 default:
-- enabled-by:
-  - riscv/beaglevfire
-  - riscv/mpfs64imafdc
-  - riscv/noelgp64
-  - riscv/noelmcl64
-  - riscv/gr765
-  - riscv/gr801
-  - riscv/rv64imac
-  - riscv/rv64imafd
-  - riscv/rv64imafdc
-  - riscv/rv64imafdc_smrnmi
-  value:
-  - '64'
-- enabled-by:
-  - riscv/griscv
-  - riscv/noelgp32
-  - riscv/noelmcl32
-  - riscv/rv32i
-  - riscv/rv32iac
-  - riscv/rv32im
-  - riscv/rv32imac
-  - riscv/rv32imafc
-  - riscv/rv32imafd
-  - riscv/rv32imafdc
-  value:
-  - '32'
-- enabled-by: true
-  value: ''
+  - enabled-by:
+      - riscv/beaglevfire
+      - riscv/mpfs64imafdc
+      - riscv/noelgp64
+      - riscv/noelmcl64
+      - riscv/gr765
+      - riscv/gr801
+      - riscv/rv64imac
+      - riscv/rv64imafd
+      - riscv/rv64imafdc
+      - riscv/rv64imafdc_smrnmi
+    value:
+      - '64'
+  - enabled-by:
+      - riscv/griscv
+      - riscv/noelgp32
+      - riscv/noelmcl32
+      - riscv/rv32i
+      - riscv/rv32iac
+      - riscv/rv32im
+      - riscv/rv32imac
+      - riscv/rv32imafc
+      - riscv/rv32imafd
+      - riscv/rv32imafdc
+    value:
+      - '32'
+  - enabled-by: true
+    value: ''
 description: The architecture word bits for the clang target triple.
 enabled-by:
-- and:
-  - riscv
-  - clang
+  - and:
+      - riscv
+      - clang
 format: '{}'
 links: []
 name: ARCH_BITS

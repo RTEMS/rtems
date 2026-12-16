@@ -1,20 +1,20 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 copyrights:
-- Copyright (C) 2021 embedded brains GmbH & Co. KG
+  - Copyright (C) 2021 embedded brains GmbH & Co. KG
 actions:
-- get-boolean: null
-- define-condition: null
+  - get-boolean: null
+  - define-condition: null
 build-type: option
 default:
-- enabled-by:
-  - sparc/gr712rc
-  - sparc/gr740
-  - sparc/gr765
-  - sparc/ut699
-  - sparc/ut700
-  value: false
-- enabled-by: true
-  value: true
+  - enabled-by:
+      - sparc/gr712rc
+      - sparc/gr740
+      - sparc/gr765
+      - sparc/ut699
+      - sparc/ut700
+    value: false
+  - enabled-by: true
+    value: true
 enabled-by: true
 links: []
 name: LEON3_IRQAMP_PROBE_TIMESTAMP

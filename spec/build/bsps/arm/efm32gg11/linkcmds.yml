@@ -3,7 +3,7 @@ build-type: config-file
 content: |
   INCLUDE ${EFM32GG11_DEFAULT_LINKCMDS}
 copyrights:
-- Copyright (C) 2025 Allan N. Hessenflow
+  - Copyright (C) 2025 Allan N. Hessenflow
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

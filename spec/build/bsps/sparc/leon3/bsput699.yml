@@ -4,17 +4,17 @@ bsp: ut699
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: leon3
 includes: []
 install: []
 links:
-- role: build-dependency
-  uid: ../../opto2
-- role: build-dependency
-  uid: grp
+  - role: build-dependency
+    uid: ../../opto2
+  - role: build-dependency
+    uid: grp
 source:
-- bsps/shared/atomics/__atomic_test_and_set.c
+  - bsps/shared/atomics/__atomic_test_and_set.c
 type: build

@@ -5,8 +5,8 @@ enabled-by: []
 header: ''
 level: 1.82
 links:
-- config-file: null
-- gcc: null
+  - config-file: null
+  - gcc: null
 normative: true
 order: 0
 ref: ''

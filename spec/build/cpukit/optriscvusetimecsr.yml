@@ -1,16 +1,16 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-boolean: null
-- env-enable: null
-- define-condition: null
+  - get-boolean: null
+  - env-enable: null
+  - define-condition: null
 build-type: option
 copyrights:
-- Copyright (C) 2026 embedded brains GmbH & Co. KG
+  - Copyright (C) 2026 embedded brains GmbH & Co. KG
 default:
-- enabled-by: riscv/gr765
-  value: true
-- enabled-by: true
-  value: false
+  - enabled-by: riscv/gr765
+    value: true
+  - enabled-by: true
+    value: false
 description: |
   If set to true, then the CPU counter and the clock driver read the time CSR.
   Set it only if the processor executes a read of the time CSR without a trap

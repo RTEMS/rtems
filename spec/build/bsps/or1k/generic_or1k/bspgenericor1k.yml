@@ -4,61 +4,61 @@ bsp: generic_or1k
 build-type: bsp
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 enabled-by: true
 family: generic_or1k
 includes: []
 install:
-- destination: ${BSP_INCLUDEDIR}
-  source:
-  - bsps/or1k/generic_or1k/include/bsp.h
-- destination: ${BSP_INCLUDEDIR}/bsp
-  source:
-  - bsps/or1k/generic_or1k/include/bsp/generic_or1k.h
-  - bsps/or1k/generic_or1k/include/bsp/irq.h
-  - bsps/or1k/generic_or1k/include/bsp/uart.h
-- destination: ${BSP_LIBDIR}
-  source:
-  - bsps/or1k/generic_or1k/start/linkcmds
-  - bsps/or1k/shared/start/linkcmds.base
+  - destination: ${BSP_INCLUDEDIR}
+    source:
+      - bsps/or1k/generic_or1k/include/bsp.h
+  - destination: ${BSP_INCLUDEDIR}/bsp
+    source:
+      - bsps/or1k/generic_or1k/include/bsp/generic_or1k.h
+      - bsps/or1k/generic_or1k/include/bsp/irq.h
+      - bsps/or1k/generic_or1k/include/bsp/uart.h
+  - destination: ${BSP_LIBDIR}
+    source:
+      - bsps/or1k/generic_or1k/start/linkcmds
+      - bsps/or1k/shared/start/linkcmds.base
 links:
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../../opto0
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: optperiphclk
-- role: build-dependency
-  uid: optresetvec
-- role: build-dependency
-  uid: start
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../../opto0
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: optperiphclk
+  - role: build-dependency
+    uid: optresetvec
+  - role: build-dependency
+    uid: start
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../../bspopts
 source:
-- bsps/or1k/generic_or1k/btimer/btimer.c
-- bsps/or1k/generic_or1k/clock/clockdrv.c
-- bsps/or1k/generic_or1k/console/console-config.c
-- bsps/or1k/generic_or1k/console/uart.c
-- bsps/or1k/generic_or1k/irq/irq-dispatch.c
-- bsps/or1k/generic_or1k/irq/irq.c
-- bsps/or1k/generic_or1k/start/bspstart.c
-- bsps/or1k/shared/cache/cache.c
-- bsps/shared/dev/getentropy/getentropy-cpucounter.c
-- bsps/shared/irq/irq-default-handler.c
-- bsps/shared/dev/serial/legacy-console-control.c
-- bsps/shared/dev/serial/legacy-console-select.c
-- bsps/shared/dev/serial/legacy-console.c
-- bsps/or1k/generic_or1k/start/bspreset.c
-- bsps/shared/start/gettargethash-default.c
-- bsps/shared/start/sbrk.c
-- bsps/shared/start/stackalloc.c
+  - bsps/or1k/generic_or1k/btimer/btimer.c
+  - bsps/or1k/generic_or1k/clock/clockdrv.c
+  - bsps/or1k/generic_or1k/console/console-config.c
+  - bsps/or1k/generic_or1k/console/uart.c
+  - bsps/or1k/generic_or1k/irq/irq-dispatch.c
+  - bsps/or1k/generic_or1k/irq/irq.c
+  - bsps/or1k/generic_or1k/start/bspstart.c
+  - bsps/or1k/shared/cache/cache.c
+  - bsps/shared/dev/getentropy/getentropy-cpucounter.c
+  - bsps/shared/irq/irq-default-handler.c
+  - bsps/shared/dev/serial/legacy-console-control.c
+  - bsps/shared/dev/serial/legacy-console-select.c
+  - bsps/shared/dev/serial/legacy-console.c
+  - bsps/or1k/generic_or1k/start/bspreset.c
+  - bsps/shared/start/gettargethash-default.c
+  - bsps/shared/start/sbrk.c
+  - bsps/shared/start/stackalloc.c
 type: build

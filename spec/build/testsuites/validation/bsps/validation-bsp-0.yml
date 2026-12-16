@@ -2,33 +2,33 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2023 embedded brains GmbH & Co. KG
+  - Copyright (C) 2023 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- bsps/arm/xilinx-zynqmp-rpu
-- bsps/sparc/leon3
+  - bsps/arm/xilinx-zynqmp-rpu
+  - bsps/sparc/leon3
 features: c cprogram
 includes: []
 ldflags:
-- -Wl,--wrap=_IO_Relax
+  - -Wl,--wrap=_IO_Relax
 links:
-- role: build-dependency
-  uid: objclockxilttc
-- role: build-dependency
-  uid: objgrlib
-- role: build-dependency
-  uid: objsparcleon3extirq
-- role: build-dependency
-  uid: objsparcgr712rc
-- role: build-dependency
-  uid: objsparcgr740
-- role: build-dependency
-  uid: objsparcleon3irq
-- role: build-dependency
-  uid: objsparcleon3irqmap
+  - role: build-dependency
+    uid: objclockxilttc
+  - role: build-dependency
+    uid: objgrlib
+  - role: build-dependency
+    uid: objsparcleon3extirq
+  - role: build-dependency
+    uid: objsparcgr712rc
+  - role: build-dependency
+    uid: objsparcgr740
+  - role: build-dependency
+    uid: objsparcleon3irq
+  - role: build-dependency
+    uid: objsparcleon3irqmap
 source:
-- testsuites/validation/bsps/ts-validation-bsp-0.c
+  - testsuites/validation/bsps/ts-validation-bsp-0.c
 stlib: []
 target: testsuites/validation/bsps/ts-validation-bsp-0.exe
 type: build

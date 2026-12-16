@@ -1,33 +1,33 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: library
 cflags:
-- ${COVERAGE_COMPILER_FLAGS}
+  - ${COVERAGE_COMPILER_FLAGS}
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags:
-- ${COVERAGE_COMPILER_FLAGS}
+  - ${COVERAGE_COMPILER_FLAGS}
 enabled-by: true
 includes:
-- cpukit/libfs/src/jffs2/include
-- cpukit/libfs/src/jffs2/src
-- contrib/cpukit/jffs2/include
-- contrib/cpukit/jffs2
-- contrib/cpukit/zlib
+  - cpukit/libfs/src/jffs2/include
+  - cpukit/libfs/src/jffs2/src
+  - contrib/cpukit/jffs2/include
+  - contrib/cpukit/jffs2
+  - contrib/cpukit/zlib
 install:
-- destination: ${BSP_INCLUDEDIR}/rtems
-  source:
-  - cpukit/include/rtems/jffs2.h
+  - destination: ${BSP_INCLUDEDIR}/rtems
+    source:
+      - cpukit/include/rtems/jffs2.h
 install-path: ${BSP_LIBDIR}
 links:
-- role: build-dependency
-  uid: objjffs2contrib
-- role: build-dependency
-  uid: objjffs2summary
+  - role: build-dependency
+    uid: objjffs2contrib
+  - role: build-dependency
+    uid: objjffs2summary
 source:
-- cpukit/libfs/src/jffs2/src/dir-rtems.c
-- cpukit/libfs/src/jffs2/src/flashio.c
-- cpukit/libfs/src/jffs2/src/fs-rtems.c
-- cpukit/libfs/src/jffs2/src/malloc-rtems.c
+  - cpukit/libfs/src/jffs2/src/dir-rtems.c
+  - cpukit/libfs/src/jffs2/src/flashio.c
+  - cpukit/libfs/src/jffs2/src/fs-rtems.c
+  - cpukit/libfs/src/jffs2/src/malloc-rtems.c
 target: jffs2
 type: build

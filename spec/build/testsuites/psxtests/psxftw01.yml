@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: script
 cflags: []
 copyrights:
-- Copyright (C) 2020 Eshan Dhawan
+  - Copyright (C) 2020 Eshan Dhawan
 cppflags: []
 do-build: |
   path = "testsuites/psxtests/psxftw01/"
@@ -22,7 +22,7 @@ do-build: |
 do-configure: null
 enabled-by: true
 includes:
-- testsuites/psxtests/psxftw01
+  - testsuites/psxtests/psxftw01
 ldflags: []
 links: []
 prepare-build: null
@@ -31,5 +31,5 @@ stlib: []
 target: testsuites/psxtests/psxftw01.exe
 type: build
 use-after:
-- z
+  - z
 use-before: []

@@ -39,7 +39,7 @@ content: |
   zynqmp_memory_ocm_end = ORIGIN (OCM) + LENGTH (OCM);
   zynqmp_memory_ocm_size = LENGTH (OCM);
 copyrights:
-- Copyright (C) 2024 embedded brains GmbH & Co. KG
+  - Copyright (C) 2024 embedded brains GmbH & Co. KG
 enabled-by: true
 install-path: ${BSP_LIBDIR}
 links: []

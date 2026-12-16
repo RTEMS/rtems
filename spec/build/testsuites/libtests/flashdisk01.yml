@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -11,8 +11,8 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/libtests/flashdisk01/init.c
-- testsuites/libtests/flashdisk01/test-file-system.c
+  - testsuites/libtests/flashdisk01/init.c
+  - testsuites/libtests/flashdisk01/test-file-system.c
 stlib: []
 target: testsuites/libtests/flashdisk01.exe
 type: build

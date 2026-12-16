@@ -1,17 +1,17 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- assert-uint32: null
-- env-assign: null
-- format-and-define: null
+  - get-integer: null
+  - assert-uint32: null
+  - env-assign: null
+  - format-and-define: null
 build-type: option
 copyrights:
-- Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
+  - Copyright (C) 2021 On-Line Applications Research Corporation (OAR)
 default:
-- enabled-by: microblaze/petalogix_s3adsp1800
-  value: 0x84000000
-- enabled-by: true
-  value: 0x40600000
+  - enabled-by: microblaze/petalogix_s3adsp1800
+    value: 0x84000000
+  - enabled-by: true
+    value: 0x40600000
 description: |
   base address of the AXI UART Lite
 enabled-by: true

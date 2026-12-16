@@ -2,17 +2,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2025 Sepehr Ganji <sepehrganji79@gmail.com>
+  - Copyright (C) 2025 Sepehr Ganji <sepehrganji79@gmail.com>
 cppflags: []
 cxxflags: []
 enabled-by: true
 features: c cprogram
 includes:
-- contrib/cpukit/fatfs
+  - contrib/cpukit/fatfs
 ldflags: []
 links: []
 source:
-- testsuites/fstests/fsfatfsformat01/init.c
+  - testsuites/fstests/fsfatfsformat01/init.c
 stlib: []
 target: testsuites/fstests/fsfatfsformat01.exe
 type: build

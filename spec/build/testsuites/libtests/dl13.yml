@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: script
 cflags: []
 copyrights:
-- Copyright (C) 2024 On-Line Applications Research (OAR)
+  - Copyright (C) 2024 On-Line Applications Research (OAR)
 cppflags: []
 do-build: |
   path = "testsuites/libtests/dl13/"
@@ -24,21 +24,21 @@ do-build: |
   self.link_cc(bld, bic, objs, "testsuites/libtests/dl13.exe")
 do-configure: null
 enabled-by:
-- and:
-  - not: TEST_dl13_EXCLUDE
-  - BUILD_LIBDL
-  - arm
-  - not: bsps/arm/atsam
-  - not: bsps/arm/efm32gg11
-  - not: bsps/arm/imxrt
-  - not: bsps/arm/lm3s69xx
-  - not: bsps/arm/lpc176x
-  - not: bsps/arm/lpc24xx
-  - not: bsps/arm/stm32h7
-  - not: bsps/arm/stm32f4
-  - not: bsps/arm/stm32u5
+  - and:
+      - not: TEST_dl13_EXCLUDE
+      - BUILD_LIBDL
+      - arm
+      - not: bsps/arm/atsam
+      - not: bsps/arm/efm32gg11
+      - not: bsps/arm/imxrt
+      - not: bsps/arm/lm3s69xx
+      - not: bsps/arm/lpc176x
+      - not: bsps/arm/lpc24xx
+      - not: bsps/arm/stm32h7
+      - not: bsps/arm/stm32f4
+      - not: bsps/arm/stm32u5
 includes:
-- testsuites/libtests/dl13
+  - testsuites/libtests/dl13
 ldflags: []
 links: []
 prepare-build: null

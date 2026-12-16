@@ -1,19 +1,19 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: powerpc/gwlcfm
-  value: 10
-- enabled-by: powerpc/mpc5668g
-  value: 6
-- enabled-by: powerpc/mpc5674fevb
-  value: 5
-- enabled-by: true
-  value: 0
+  - enabled-by: powerpc/gwlcfm
+    value: 10
+  - enabled-by: powerpc/mpc5668g
+    value: 6
+  - enabled-by: powerpc/mpc5674fevb
+    value: 5
+  - enabled-by: true
+    value: 0
 description: |
   Must be defined to be the PLL predivider factor for clock generation
 enabled-by: true

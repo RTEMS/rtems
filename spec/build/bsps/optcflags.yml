@@ -1,13 +1,13 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- set-value: |
-    ${BSP_OPTIMIZATION_FLAGS} ${COVERAGE_COMPILER_FLAGS}
-- substitute: null
-- split: null
-- env-assign: null
+  - set-value: |
+      ${BSP_OPTIMIZATION_FLAGS} ${COVERAGE_COMPILER_FLAGS}
+  - substitute: null
+  - split: null
+  - env-assign: null
 build-type: option
 copyrights:
-- Copyright (C) 2022 embedded brains GmbH & Co. KG
+  - Copyright (C) 2022 embedded brains GmbH & Co. KG
 default: []
 description: ''
 enabled-by: true

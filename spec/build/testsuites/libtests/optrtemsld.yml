@@ -1,11 +1,11 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- set-value: rtems-ld
-- find-program: null
-- env-assign: RTEMS_LD
+  - set-value: rtems-ld
+  - find-program: null
+  - env-assign: RTEMS_LD
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default: []
 description: ''
 enabled-by: true

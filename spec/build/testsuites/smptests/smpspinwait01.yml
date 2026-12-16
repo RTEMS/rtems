@@ -2,24 +2,24 @@ SPDX-License-Identifier: BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2026 Wayne Michael Thornton <wmthornton-dev@outlook.com>
+  - Copyright (C) 2026 Wayne Michael Thornton <wmthornton-dev@outlook.com>
 cppflags: []
 cxxflags: []
 enabled-by:
   and:
-  - RTEMS_SMP
-  - or:
-    - x86_64
-    - arm
-    - aarch64
-    - riscv
-    - i386
+    - RTEMS_SMP
+    - or:
+        - x86_64
+        - arm
+        - aarch64
+        - riscv
+        - i386
 features: c cprogram
 includes: []
 ldflags: []
 links: []
 source:
-- testsuites/smptests/smpspinwait01/init.c
+  - testsuites/smptests/smpspinwait01/init.c
 stlib: []
 target: testsuites/smptests/smpspinwait01.exe
 type: build

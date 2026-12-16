@@ -15,10 +15,10 @@ text: ''
 type: build
 default: ZYZ
 default-by-variant:
-- value: DEF
-  variants:
-  - .*go.*d
+  - value: DEF
+    variants:
+      - .*go.*d
 actions:
-- get-string: null
-- env-assign: null
-- define: null
+  - get-string: null
+  - env-assign: null
+  - define: null

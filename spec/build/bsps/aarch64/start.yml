@@ -2,17 +2,17 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 asflags: []
 build-type: start-file
 copyrights:
-- Copyright (C) 2020 On-Line Applications Research (OAR)
+  - Copyright (C) 2020 On-Line Applications Research (OAR)
 cppflags: []
 enabled-by: true
 includes: []
 install-path: ${BSP_LIBDIR}
 links:
-- role: build-dependency
-  uid: optstartel2
-- role: build-dependency
-  uid: optstartel3
+  - role: build-dependency
+    uid: optstartel2
+  - role: build-dependency
+    uid: optstartel3
 source:
-- bsps/aarch64/shared/start/start.S
+  - bsps/aarch64/shared/start/start.S
 target: start.o
 type: build

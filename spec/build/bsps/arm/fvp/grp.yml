@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: group
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -10,54 +10,54 @@ includes: []
 install: []
 ldflags: []
 links:
-- role: build-dependency
-  uid: ../grp
-- role: build-dependency
-  uid: ../start
-- role: build-dependency
-  uid: abi
-- role: build-dependency
-  uid: obj
-- role: build-dependency
-  uid: objsmp
-- role: build-dependency
-  uid: ../../obj
-- role: build-dependency
-  uid: ../../objirq
-- role: build-dependency
-  uid: ../../dev/irq/objarmgicv3
-- role: build-dependency
-  uid: ../../objmem
-- role: build-dependency
-  uid: ../optgicspicount
-- role: build-dependency
-  uid: ../optgicdist
-- role: build-dependency
-  uid: ../optgicredist
-- role: build-dependency
-  uid: ../optgtfreq
-- role: build-dependency
-  uid: ../optgtsysbase
-- role: build-dependency
-  uid: ../optgtsyscntcr
-- role: build-dependency
-  uid: ../optgtusevirt
-- role: build-dependency
-  uid: ../../optstarthyp
-- role: build-dependency
-  uid: optnullsize
-- role: build-dependency
-  uid: optdrambegin
-- role: build-dependency
-  uid: optdramsize
-- role: build-dependency
-  uid: optdevbegin
-- role: build-dependency
-  uid: optdevsize
-- role: build-dependency
-  uid: linkcmds
-- role: build-dependency
-  uid: ../../bspopts
+  - role: build-dependency
+    uid: ../grp
+  - role: build-dependency
+    uid: ../start
+  - role: build-dependency
+    uid: abi
+  - role: build-dependency
+    uid: obj
+  - role: build-dependency
+    uid: objsmp
+  - role: build-dependency
+    uid: ../../obj
+  - role: build-dependency
+    uid: ../../objirq
+  - role: build-dependency
+    uid: ../../dev/irq/objarmgicv3
+  - role: build-dependency
+    uid: ../../objmem
+  - role: build-dependency
+    uid: ../optgicspicount
+  - role: build-dependency
+    uid: ../optgicdist
+  - role: build-dependency
+    uid: ../optgicredist
+  - role: build-dependency
+    uid: ../optgtfreq
+  - role: build-dependency
+    uid: ../optgtsysbase
+  - role: build-dependency
+    uid: ../optgtsyscntcr
+  - role: build-dependency
+    uid: ../optgtusevirt
+  - role: build-dependency
+    uid: ../../optstarthyp
+  - role: build-dependency
+    uid: optnullsize
+  - role: build-dependency
+    uid: optdrambegin
+  - role: build-dependency
+    uid: optdramsize
+  - role: build-dependency
+    uid: optdevbegin
+  - role: build-dependency
+    uid: optdevsize
+  - role: build-dependency
+    uid: linkcmds
+  - role: build-dependency
+    uid: ../../bspopts
 type: build
 use-after: []
 use-before: []

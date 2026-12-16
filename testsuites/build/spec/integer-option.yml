@@ -16,10 +16,10 @@ type: build
 default: 1
 default-by-variant: []
 actions:
-- get-integer: null
-- assert-in-interval:
-  - 1
-  - 16
-- assert-power-of-two: null
-- env-assign: null
-- format-and-define: null
+  - get-integer: null
+  - assert-in-interval:
+      - 1
+      - 16
+  - assert-power-of-two: null
+  - env-assign: null
+  - format-and-define: null

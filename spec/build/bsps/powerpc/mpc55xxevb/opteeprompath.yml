@@ -1,15 +1,15 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-string: null
-- define: null
+  - get-string: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 default:
-- enabled-by: powerpc/gwlcfm
-  value: /dev/i2c1.eeprom
-- enabled-by: true
-  value: false
+  - enabled-by: powerpc/gwlcfm
+    value: /dev/i2c1.eeprom
+  - enabled-by: true
+    value: false
 description: |
   EEPROM device file path
 enabled-by: true

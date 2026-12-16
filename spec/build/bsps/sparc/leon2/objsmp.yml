@@ -2,15 +2,15 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: objects
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by:
-- RTEMS_SMP
+  - RTEMS_SMP
 includes: []
 install: []
 links: []
 source:
-- bsps/shared/start/bspsmp-dummy.c
-- bsps/shared/start/getcurrentprocessor-zero.c
+  - bsps/shared/start/bspsmp-dummy.c
+  - bsps/shared/start/getcurrentprocessor-zero.c
 type: build

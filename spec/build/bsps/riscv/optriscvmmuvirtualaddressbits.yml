@@ -1,22 +1,22 @@
 SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 actions:
-- get-integer: null
-- define: null
+  - get-integer: null
+  - define: null
 build-type: option
 copyrights:
-- Copyright (C) 2026 Gedare Bloom
+  - Copyright (C) 2026 Gedare Bloom
 default:
-- enabled-by:
-  - riscv/rv32i
-  - riscv/rv32iac
-  - riscv/rv32im
-  - riscv/rv32imac
-  - riscv/rv32imafc
-  - riscv/rv32imafd
-  - riscv/rv32imafdc
-  value: 32
-- enabled-by: true
-  value: 39
+  - enabled-by:
+      - riscv/rv32i
+      - riscv/rv32iac
+      - riscv/rv32im
+      - riscv/rv32imac
+      - riscv/rv32imafc
+      - riscv/rv32imafd
+      - riscv/rv32imafdc
+    value: 32
+  - enabled-by: true
+    value: 39
 description: |
   Set the number of bits to use in the virtual address. Must be 32 for rv32,
   and can be 39, 48, or 57 for rv64.

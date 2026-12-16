@@ -2,7 +2,7 @@ SPDX-License-Identifier: CC-BY-SA-4.0 OR BSD-2-Clause
 build-type: test-program
 cflags: []
 copyrights:
-- Copyright (C) 2020 embedded brains GmbH & Co. KG
+  - Copyright (C) 2020 embedded brains GmbH & Co. KG
 cppflags: []
 cxxflags: []
 enabled-by: true
@@ -11,8 +11,8 @@ includes: []
 ldflags: []
 links: []
 source:
-- testsuites/support/src/tmtests_empty_function.c
-- testsuites/tmtests/tm35/task1.c
+  - testsuites/support/src/tmtests_empty_function.c
+  - testsuites/tmtests/tm35/task1.c
 stlib: []
 target: testsuites/tmtests/tm35.exe
 type: build
