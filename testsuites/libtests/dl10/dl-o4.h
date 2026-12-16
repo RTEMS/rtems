@@ -37,7 +37,7 @@
  */
 
 extern int         dl04_unresolv_1;
-extern float       dl04_unresolv_2;
+extern double      dl04_unresolv_2;
 extern char        dl04_unresolv_3;
 extern char       *dl04_unresolv_4;
 extern const int   dl04_unresolv_5;

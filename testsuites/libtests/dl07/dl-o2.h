@@ -33,10 +33,10 @@
  * A set of variables in dl-o2 reference by dl-03.
  */
 
-extern int   dl02_bss1;
-extern float dl02_bss2[ 7 ];
-extern char  dl02_bss3[ 21 ];
-extern int   dl02_data1;
-extern float dl02_data2;
+extern int    dl02_bss1;
+extern double dl02_bss2[ 7 ];
+extern char   dl02_bss3[ 21 ];
+extern int    dl02_data1;
+extern double dl02_data2;
 
 #endif

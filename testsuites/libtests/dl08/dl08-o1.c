@@ -40,14 +40,15 @@
  * separated text and data and this means there is no actual section in the ELF
  * file, the details for this are in the symbols.
  */
-int         dl01_bss1;           /* unitialised, .bss */
-float       dl01_bss2[ 30 ];     /* unitialised, .bss */
-char        dl01_bss3[ 10 ];     /* unitialised, .bss */
-int         dl01_data1 = 1;      /* initialised, .data */
-float       dl01_data2 = 0.3333; /* initialised, .data */
-const int   dl01_const1 = 3;     /* read-only, .const */
-const float dl01_const2 = 0.666; /* read-only, .const */
-int         dl01_func1( void )   /* code, .text */
+int          dl01_bss1;           /* uninitialised, .bss */
+double       dl01_bss2[ 30 ];     /* uninitialised, .bss */
+char         dl01_bss3[ 10 ];     /* uninitialised, .bss */
+int          dl01_data1 = 1;      /* initialised, .data */
+double       dl01_data2 = 0.3333; /* initialised, .data */
+const int    dl01_const1 = 3;     /* read-only, .const */
+const double dl01_const2 = 0.666; /* read-only, .const */
+
+int dl01_func1( void )   /* code, .text */
 {
   return 4;
 }

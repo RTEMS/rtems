@@ -34,7 +34,7 @@
 #define printf( ... ) rtems_printf( &rtems_test_printer, __VA_ARGS__ );
 
 int         dl04_unresolv_1;
-float       dl04_unresolv_2;
+double      dl04_unresolv_2;
 char        dl04_unresolv_3;
 char       *dl04_unresolv_4;
 const int   dl04_unresolv_5 = 4;

@@ -33,12 +33,12 @@
 
 #define printf( ... ) rtems_printf( &rtems_test_printer, __VA_ARGS__ );
 
-int         dl04_unresolv_1 = 12345;
-float       dl04_unresolv_2;
-char        dl04_unresolv_3 = 'z';
-char       *dl04_unresolv_4 = "aBcDeF";
-const int   dl04_unresolv_5 = 4;
-const char *dl04_unresolv_6 = "dl-O4";
+int          dl04_unresolv_1 = 12345;
+double       dl04_unresolv_2;
+char         dl04_unresolv_3 = 'z';
+char        *dl04_unresolv_4 = "aBcDeF";
+const int    dl04_unresolv_5 = 4;
+const char  *dl04_unresolv_6 = "dl-O4";
 
 #define DL_NAME         "dlo4"
 #define PAINT_VAR( _v ) sizeof( _v ), &_v, _v

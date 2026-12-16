@@ -33,11 +33,11 @@
 
 #define printf( ... ) rtems_printf( &rtems_test_printer, __VA_ARGS__ );
 
-int   dl02_bss1;
-float dl02_bss2[ 7 ];
-char  dl02_bss3[ 21 ];
-int   dl02_data1;
-float dl02_data2;
+int    dl02_bss1;
+double dl02_bss2[ 7 ];
+char   dl02_bss3[ 21 ];
+int    dl02_data1;
+double dl02_data2;
 
 /*
  * Yes a decl in the source. This is a modules main and I could not find which
