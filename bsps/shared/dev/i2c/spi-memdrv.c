@@ -180,7 +180,7 @@ rtems_status_code spi_memdrv_write
     curr_cnt = cnt - bytes_sent;
     if ((mem_param_ptr->page_size > 0) &&
 	(off              / mem_param_ptr->page_size) !=
-	((off+curr_cnt+1) / mem_param_ptr->page_size)) {
+	((off+curr_cnt-1) / mem_param_ptr->page_size)) {
       curr_cnt = mem_param_ptr->page_size - (off % mem_param_ptr->page_size);
     }
     /*
