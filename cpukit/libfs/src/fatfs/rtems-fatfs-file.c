@@ -62,6 +62,16 @@ ssize_t rtems_fatfs_file_read( rtems_libio_t *iop, void *buffer, size_t count )
 
   rtems_fatfs_lock( iop->pathinfo.mt_entry );
 
+  /*
+   * A read at or beyond the end of the file returns no data.  Do not seek
+   * there: on a file opened for writing, f_lseek() extends the file with
+   * clusters that are not cleared.
+   */
+  if ( iop->offset >= (off_t) f_size( &node->handle.file ) ) {
+    rtems_fatfs_unlock( iop->pathinfo.mt_entry );
+    return 0;
+  }
+
   fr = f_lseek( &node->handle.file, (FSIZE_t) iop->offset );
   if ( fr != FR_OK ) {
     rtems_fatfs_unlock( iop->pathinfo.mt_entry );
