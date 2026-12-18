@@ -367,15 +367,16 @@ static void test( void )
   rv = unlink( dev_name );
   rtems_test_assert( rv == 0 );
 
-  /* Format some disks from 1MB up to 128GB - let FatFS choose appropriate FAT
-   * type */
+  /* Format some disks from 2MB up to 128GB - let FatFS choose appropriate FAT
+   * type.  A 1MB disk has less than 32 clusters of 64 sectors, which is
+   * the minimum of FatFs R0.16 with patch 1. */
   rqdata.fmt = FM_ANY;
   rqdata.num_fat = 2;
   rqdata.align = 0;
   rqdata.n_root = 0;
   rqdata.auto_cluster_size = 64;
   for (
-    media_block_count = 1 * 1024 * ( 1024 / SECTOR_SIZE );
+    media_block_count = 2 * 1024 * ( 1024 / SECTOR_SIZE );
     media_block_count <= 128 * 1024 * 1024 * ( 1024 / SECTOR_SIZE );
     media_block_count *= 2
   ) {
