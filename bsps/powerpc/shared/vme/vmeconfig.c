@@ -88,9 +88,6 @@
 #define _VME_A16_ON_VME 0x00000000
 #endif
 
-extern int BSP_VMEInit(void);
-extern int BSP_VMEIrqMgrInstall(void);
-
 /* Use a weak alias for the VME configuration.
  * This permits individual applications to override
  * this routine.
