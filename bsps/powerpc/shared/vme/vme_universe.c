@@ -322,8 +322,6 @@ static unsigned short tsi_clear_errors(int quiet) {
 #define VME_CLEAR_BRIDGE_ERRORS tsi_clear_errors
 #endif
 
-extern unsigned short (*_BSP_clear_vmebridge_errors)(int);
-
 int BSP_VMEInit(void) {
 #if defined(_VME_DRIVER_UNIVERSE)
   if (0 == vmeUniverseInit()) {
