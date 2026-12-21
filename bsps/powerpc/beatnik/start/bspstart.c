@@ -61,7 +61,6 @@ BSP_polling_getchar_function_type BSP_poll_char = NULL;
 
 extern Triv121PgTbl BSP_pgtbl_setup(unsigned int *);
 extern void BSP_pgtbl_activate(Triv121PgTbl);
-extern void BSP_motload_pci_fixup(void);
 
 #define CC_MEMORY 0
 #if CC_MEMORY
@@ -74,8 +73,6 @@ static char cc_memory[PPC_MIN_BAT_SIZE] RTEMS_ALIGNED(PPC_MIN_BAT_SIZE);
  */
 extern void MMUoff(void);
 extern void MMUon(void);
-
-extern uint32_t probeMemoryEnd(void);
 
 SPR_RW(SPRG0)
 SPR_RW(SPRG1)
