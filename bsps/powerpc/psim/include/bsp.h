@@ -98,6 +98,8 @@ int rtems_ifsim_attach(struct rtems_bsdnet_ifconfig *ifcfg, int attaching);
  */
 int BSP_disconnect_clock_handler(void);
 int BSP_connect_clock_handler(void);
+extern unsigned int BSP_bus_frequency;
+extern unsigned int BSP_time_base_divisor;
 
 #ifdef __cplusplus
 }

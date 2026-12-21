@@ -55,23 +55,4 @@ extern void clockIsr	(void* unused);
 extern void clockIsrBookE (void *unused);
 extern int  clockIsOn	(void* unused);
 
-/*
- *  These functions and variables represent the assumptions of this
- *  driver on the BSP.
- */
-
-extern int BSP_disconnect_clock_handler (void);
-/*
- * PCI Bus Frequency
- */
-extern unsigned int BSP_bus_frequency;
-/*
- * processor clock frequency
- */
-extern unsigned int BSP_processor_frequency;
-/*
- * Time base divisior (how many tick for 1 second).
- */
-extern unsigned int BSP_time_base_divisor;
-
 #endif

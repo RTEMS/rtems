@@ -42,6 +42,7 @@
 #include <rtems/clockdrv.h>
 #include <stdlib.h> /* for atexit() */
 #include <assert.h>
+#include <bsp.h>
 #include <libcpu/c_clock.h>
 #include <libcpu/cpuIdent.h>
 #include <libcpu/spr.h>
