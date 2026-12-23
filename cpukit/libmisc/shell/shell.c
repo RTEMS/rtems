@@ -663,7 +663,7 @@ static int rtems_shell_line_editor(
         default:
           if ((col < (size - 1)) && (c >= ' ') && (c <= '~')) {
             int end = strlen (line);
-            if (inserting && (col < end) && (end < size)) {
+            if (inserting && (col < end) && (end < (size - 1))) {
               int ch, bs;
               for (ch = end + 1; ch > col; ch--)
                 line[ch] = line[ch - 1];
